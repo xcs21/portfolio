@@ -1,0 +1,34 @@
+@import url("fonts.css");
+/* 在线演示统一外观：与「作品集」展示版一致的墨绿 / 象牙纸 / 黄铜 */
+:root{
+  --pc:#1F3D33!important; --pc-soft:#E7EFEA!important; --pc-line:#C7D8CF!important;
+  --acc:#1F3D33!important; --acc-soft:#E7EFEA!important; --acc-line:#C7D8CF!important;
+  --dark:#101512!important; --dark2:#18211D!important;
+  --bg:#F3F0E9!important; --panel:#FAF8F3!important; --panel-2:#F4F1E8!important; --paper:#FBF9F4!important;
+  --ink:#12110E!important; --ink-2:#3B3832!important; --body:#3B3832!important; --muted:#8C8577!important;
+  --line:#D8D2C5!important; --line-2:#E7E2D7!important; --line2:#E7E2D7!important;
+  --green:#1F3D33!important; --green-soft:#E7EFEA!important;
+  --red:#A8402F!important; --red-soft:#F4E4DF!important;
+  --amber:#9A7A45!important; --amber-soft:#F1EADD!important;
+  --blue:#2F4A6B!important; --blue-soft:#E6EBF1!important;
+  --gold:#AD8E5C!important;
+  --serif:"Times New Roman","MiSans","Noto Sans SC",serif!important;
+  --sans:"Times New Roman","MiSans","Noto Sans SC",sans-serif!important;
+  --num:"Times New Roman","MiSans",serif!important;
+  --r:8px!important; --shadow:0 20px 40px -30px rgba(20,18,12,.35)!important;
+}
+body{font-family:var(--sans)!important;background:#F3F0E9!important;color:#12110E!important;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.phead h1,.brand b,.bigidea h2{font-family:"Times New Roman","MiSans","Noto Sans SC",serif!important;font-weight:600!important;letter-spacing:.01em}
+.pbar{background:rgba(243,240,233,.94)!important;border-bottom:1px solid #D8D2C5!important;box-shadow:none!important}
+.top{box-shadow:none!important;border-bottom-color:#20332B!important}
+.pbar .mk,.logo{background:#1F3D33!important;color:#F3EEE2!important}
+.pbar .pill{border-color:#C7D8CF!important;color:#1F3D33!important;background:#E7EFEA!important;border-radius:4px!important}
+.phead .eyebrow{color:#AD8E5C!important}
+.tabs button.on{color:#1F3D33!important;border-bottom-color:#1F3D33!important}
+.bigidea{background:linear-gradient(135deg,#1F3D33 0%,#2C5547 100%)!important}
+.card,.panel,.box{border-radius:8px!important}
+button,.tbtn,.btn{border-radius:5px!important}
+::selection{background:#1F3D33!important;color:#fff!important}
+
+/* 数值列居中 */
+.tbl td.n,.tbl th.n,table td.n,table th.n,.tbl td.num,.tbl th.num{text-align:center!important}
