@@ -138,6 +138,26 @@ a{color:inherit;text-decoration:none}
 @media(max-width:760px){.wrap{padding:14px 12px 40px}.top{flex-wrap:wrap;height:auto;padding:9px 12px}.ds{display:none}.top a.ghost{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(2n){border-right:0}.phead h1{font-size:23px}.grid3{grid-template-columns:1fr}.hbars .row,.hbar .row{grid-template-columns:120px 1fr 34px}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
+<style id="scene-css">
+.scene-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch;background:#FAF8F3;border:1px solid #D8D2C5;border-left:4px solid #1F3D33;border-radius:12px;padding:18px 22px;margin:0 0 16px;font-family:"Times New Roman","MiSans",serif;color:#3B3832}
+.scene-main{min-width:0}
+.scene-eyebrow{font-size:10.5px;letter-spacing:.14em;color:#AD8E5C;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-hero h1{font-family:"Times New Roman","MiSans",serif;font-size:23px;line-height:1.36;font-weight:600;color:#12110E;margin:0 0 8px;letter-spacing:.005em}
+.scene-story{margin:0;font-size:13.5px;line-height:1.8;color:#3B3832;font-family:"Times New Roman","MiSans",serif}
+.scene-story b{color:#12110E}
+.scene-needs{background:#F4F1E8;border:1px solid #E7E2D7;border-radius:9px;padding:12px 15px 11px;display:flex;flex-direction:column;min-width:0}
+.scene-needs .nk{font-size:10.5px;letter-spacing:.12em;color:#1F3D33;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs ul{margin:0 0 9px;padding-left:17px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs li{font-size:12.5px;line-height:1.7;color:#3B3832;margin:0 0 4px}
+.scene-needs li b{color:#12110E;font-weight:700}
+.scene-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;padding-top:4px}
+.scene-start{font-size:11.5px;line-height:1.55;color:#1F3D33;background:#E7EFEA;border-radius:5px;padding:3px 8px}
+.scene-more{font-size:11.5px;color:#1F3D33;text-decoration:none;border-bottom:1px solid #1F3D33;white-space:nowrap}
+.scene-more:hover{color:#AD8E5C;border-color:#AD8E5C}
+.scene-top{padding:18px 22px 0;max-width:1460px;margin:0 auto}
+@media(max-width:860px){.scene-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px 15px 14px;margin-bottom:14px}.scene-hero h1{font-size:20px}.scene-story{font-size:13px}.scene-needs{padding:11px 13px}.scene-top{padding:14px 12px 0}}
+@media(max-width:520px){.scene-hero h1{font-size:18.5px}.scene-hero{padding:14px 13px}.scene-foot{align-items:flex-start}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -150,14 +170,18 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <div class="wrap">
-  <div class="phead">
-    <div>
-      <div class="eb">A1 · 智能客服 · AI 产品经理作品</div>
-      <h1>让 AI 先回答常见问题，答不准就转人工</h1>
-      <p>下面每一条都是 CLINC150 测试集里的真实用户提问。点一条、调一下「自动回答的把握门槛」，看看 AI 会直接回答、给人确认，还是转人工。我们先用 5,500 条问题做了真实评测：<b>常见问题答对 91.1%，但没见过的「范围外问题」只识别出 16.3%</b>——所以不能一上来就全自动。</p>
-    </div>
-    <div class="tagline">评测：TF-IDF + 线性分类器 · 本机训练<br>数据：GitHub clinc/oos-eval（公开数据集）</div>
+  <section class="scene-hero" aria-label="场景与需求">
+  <div class="scene-main">
+    <div class="scene-eyebrow">A1 · 智能客服 · 场景与需求</div>
+    <h1>客服团队想上 AI 自动回复，又怕它不会装会</h1>
+    <p class="scene-story">客服团队每天收到大量重复咨询，想用 AI 先接住常见问题。真正上线前，产品经理必须拿准两件事：哪些问题可以放心让它自己答？遇到不在业务范围内的请求，它能不能识别出来并交给人？下面用 5,500 条真实测试问题，把这件事测清楚。</p>
   </div>
+  <aside class="scene-needs">
+    <div class="nk">需求 · 这个工作台要回答什么</div>
+    <ul><li><b>业务处境：</b>重复咨询占满人工，自动回复上线前缺少可信依据</li><li><b>要回答：</b>常见问题准确率、范围外请求会不会被硬答、把握门槛定在哪</li><li><b>要落地：</b>高置信度先自动答、其余转人工，并写成能评审的 PRD</li></ul>
+    <div class="scene-foot"><span class="scene-start">从这里开始：选一条真实工单，再调「自动回答的把握门槛」</span><a class="scene-more" href="case.html">完整案例说明 →</a></div>
+  </aside>
+</section>
 
   <nav class="tabs" id="tabs">
     <button class="on" data-tab="work">工单工作台</button>

@@ -125,6 +125,26 @@ textarea:focus{border-color:var(--pine);box-shadow:0 0 0 2px rgba(31,61,51,.08)}
 @media(max-width:860px){.layout{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.ds{display:none}.top{flex-wrap:wrap;height:auto;padding:9px 12px}.main{padding:14px 12px 40px}.top a.ghost{display:none}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
+<style id="scene-css">
+.scene-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch;background:#FAF8F3;border:1px solid #D8D2C5;border-left:4px solid #1F3D33;border-radius:12px;padding:18px 22px;margin:0 0 16px;font-family:"Times New Roman","MiSans",serif;color:#3B3832}
+.scene-main{min-width:0}
+.scene-eyebrow{font-size:10.5px;letter-spacing:.14em;color:#AD8E5C;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-hero h1{font-family:"Times New Roman","MiSans",serif;font-size:23px;line-height:1.36;font-weight:600;color:#12110E;margin:0 0 8px;letter-spacing:.005em}
+.scene-story{margin:0;font-size:13.5px;line-height:1.8;color:#3B3832;font-family:"Times New Roman","MiSans",serif}
+.scene-story b{color:#12110E}
+.scene-needs{background:#F4F1E8;border:1px solid #E7E2D7;border-radius:9px;padding:12px 15px 11px;display:flex;flex-direction:column;min-width:0}
+.scene-needs .nk{font-size:10.5px;letter-spacing:.12em;color:#1F3D33;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs ul{margin:0 0 9px;padding-left:17px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs li{font-size:12.5px;line-height:1.7;color:#3B3832;margin:0 0 4px}
+.scene-needs li b{color:#12110E;font-weight:700}
+.scene-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;padding-top:4px}
+.scene-start{font-size:11.5px;line-height:1.55;color:#1F3D33;background:#E7EFEA;border-radius:5px;padding:3px 8px}
+.scene-more{font-size:11.5px;color:#1F3D33;text-decoration:none;border-bottom:1px solid #1F3D33;white-space:nowrap}
+.scene-more:hover{color:#AD8E5C;border-color:#AD8E5C}
+.scene-top{padding:18px 22px 0;max-width:1460px;margin:0 auto}
+@media(max-width:860px){.scene-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px 15px 14px;margin-bottom:14px}.scene-hero h1{font-size:20px}.scene-story{font-size:13px}.scene-needs{padding:11px 13px}.scene-top{padding:14px 12px 0}}
+@media(max-width:520px){.scene-hero h1{font-size:18.5px}.scene-hero{padding:14px 13px}.scene-foot{align-items:flex-start}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -136,6 +156,21 @@ textarea:focus{border-color:var(--pine);box-shadow:0 0 0 2px rgba(31,61,51,.08)}
   <button class="ghost" id="btnDlSyn2">导出 .sps</button>
   <button class="primary" id="btnExport">导出结果 HTML</button>
 </header>
+
+<div class="scene-top">
+<section class="scene-hero" aria-label="场景与需求">
+  <div class="scene-main">
+    <div class="scene-eyebrow">B1 · 问卷统计 · 场景与需求</div>
+    <h1>手上有 312 份问卷，怎么用一句中文跑完 SPSS 分析？</h1>
+    <p class="scene-story">用户研究项目收回 312 份问卷、27 个变量，明天就要在汇报里给出信度、差异检验和回归结论。你会提分析需求，但不想在 SPSS 菜单里来回点、再手工抄结果。把问题用中文说出来，就能得到可粘贴到 SPSS 的 .sps 语法、现场结果和可汇报的口径。</p>
+  </div>
+  <aside class="scene-needs">
+    <div class="nk">需求 · 这个工作台要回答什么</div>
+    <ul><li><b>业务处境：</b>问卷数据在手，SPSS 操作和语法编写耗时、容易漏步骤</li><li><b>要回答：</b>量表信度如何、高频与低频用户有没有差异、哪些因素影响使用意愿</li><li><b>要落地：</b>生成可复跑的 .sps 语法，给出统计表和可汇报结论</li></ul>
+    <div class="scene-foot"><span class="scene-start">从这里开始：在左侧输入一句分析问题，或点一条常用分析</span><a class="scene-more" href="case.html">完整案例说明 →</a></div>
+  </aside>
+</section>
+</div>
 
 <div class="layout">
   <aside class="side">

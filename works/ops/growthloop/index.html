@@ -49,6 +49,26 @@
 </style>
 <link rel="stylesheet" href="../../shared/app-skin.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
+<style id="scene-css">
+.scene-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch;background:#FAF8F3;border:1px solid #D8D2C5;border-left:4px solid #1F3D33;border-radius:12px;padding:18px 22px;margin:0 0 16px;font-family:"Times New Roman","MiSans",serif;color:#3B3832}
+.scene-main{min-width:0}
+.scene-eyebrow{font-size:10.5px;letter-spacing:.14em;color:#AD8E5C;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-hero h1{font-family:"Times New Roman","MiSans",serif;font-size:23px;line-height:1.36;font-weight:600;color:#12110E;margin:0 0 8px;letter-spacing:.005em}
+.scene-story{margin:0;font-size:13.5px;line-height:1.8;color:#3B3832;font-family:"Times New Roman","MiSans",serif}
+.scene-story b{color:#12110E}
+.scene-needs{background:#F4F1E8;border:1px solid #E7E2D7;border-radius:9px;padding:12px 15px 11px;display:flex;flex-direction:column;min-width:0}
+.scene-needs .nk{font-size:10.5px;letter-spacing:.12em;color:#1F3D33;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs ul{margin:0 0 9px;padding-left:17px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs li{font-size:12.5px;line-height:1.7;color:#3B3832;margin:0 0 4px}
+.scene-needs li b{color:#12110E;font-weight:700}
+.scene-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;padding-top:4px}
+.scene-start{font-size:11.5px;line-height:1.55;color:#1F3D33;background:#E7EFEA;border-radius:5px;padding:3px 8px}
+.scene-more{font-size:11.5px;color:#1F3D33;text-decoration:none;border-bottom:1px solid #1F3D33;white-space:nowrap}
+.scene-more:hover{color:#AD8E5C;border-color:#AD8E5C}
+.scene-top{padding:18px 22px 0;max-width:1460px;margin:0 auto}
+@media(max-width:860px){.scene-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px 15px 14px;margin-bottom:14px}.scene-hero h1{font-size:20px}.scene-story{font-size:13px}.scene-needs{padding:11px 13px}.scene-top{padding:14px 12px 0}}
+@media(max-width:520px){.scene-hero h1{font-size:18.5px}.scene-hero{padding:14px 13px}.scene-foot{align-items:flex-start}}
+</style>
 </head>
 <body>
 <header class="pbar">
@@ -60,13 +80,18 @@
 </header>
 
 <main class="pwrap">
-  <div class="phead">
-    <div>
-      <div class="eyebrow">D1 · 增长运营 · 漏斗、留存、渠道回报与分层</div>
-      <h1>GrowthLoop · 增长不是拉新越多越好，而是把留存放进漏斗里算账</h1>
-      <p>用虚构 AI 笔记 App「记灵」6,000 名注册用户、12 周队列的数据，把增长运营的四件事串成闭环：看漏斗漏在哪 → 看留存队列 → 算每个渠道的投入回报 → 按行为给用户分层并配上触达文案。数据为合成数据，计算为真实计算。</p>
-    </div>
+  <section class="scene-hero" aria-label="场景与需求">
+  <div class="scene-main">
+    <div class="scene-eyebrow">D1 · 增长运营 · 场景与需求</div>
+    <h1>6,000 名注册用户里，谁在真正贡献增长？</h1>
+    <p class="scene-story">一款 AI 笔记 App 已经积累了 6,000 名注册用户和 12 周行为数据，但增长团队发现：拉新成本在涨，渠道回报却说不清；注册后不少人只来一次；大家习惯按「最近活跃」一刀切发券。现在需要把漏斗、留存、渠道回报和用户分层放进同一本账里看。</p>
   </div>
+  <aside class="scene-needs">
+    <div class="nk">需求 · 这个工作台要回答什么</div>
+    <ul><li><b>业务处境：</b>只盯拉新会忽略留存和单位经济，运营动作靠感觉</li><li><b>要回答：</b>漏斗哪一步漏得最多、哪些渠道值得加投、哪些用户贡献主要付费</li><li><b>要落地：</b>用 RFM 分层配触达策略，并能量化每个动作的预估回报</li></ul>
+    <div class="scene-foot"><span class="scene-start">从这里开始：从「增长总览」看漏斗，再切到「留存队列」和「用户分层」</span><a class="scene-more" href="case.html">完整案例说明 →</a></div>
+  </aside>
+</section>
 
   <nav class="tabs">
     <button data-view="overview" class="on">增长总览</button>

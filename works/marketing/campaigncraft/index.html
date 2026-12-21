@@ -67,6 +67,26 @@
 </style>
 <link rel="stylesheet" href="../../shared/app-skin.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
+<style id="scene-css">
+.scene-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch;background:#FAF8F3;border:1px solid #D8D2C5;border-left:4px solid #1F3D33;border-radius:12px;padding:18px 22px;margin:0 0 16px;font-family:"Times New Roman","MiSans",serif;color:#3B3832}
+.scene-main{min-width:0}
+.scene-eyebrow{font-size:10.5px;letter-spacing:.14em;color:#AD8E5C;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-hero h1{font-family:"Times New Roman","MiSans",serif;font-size:23px;line-height:1.36;font-weight:600;color:#12110E;margin:0 0 8px;letter-spacing:.005em}
+.scene-story{margin:0;font-size:13.5px;line-height:1.8;color:#3B3832;font-family:"Times New Roman","MiSans",serif}
+.scene-story b{color:#12110E}
+.scene-needs{background:#F4F1E8;border:1px solid #E7E2D7;border-radius:9px;padding:12px 15px 11px;display:flex;flex-direction:column;min-width:0}
+.scene-needs .nk{font-size:10.5px;letter-spacing:.12em;color:#1F3D33;font-weight:700;margin-bottom:6px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs ul{margin:0 0 9px;padding-left:17px;font-family:"Times New Roman","MiSans",serif}
+.scene-needs li{font-size:12.5px;line-height:1.7;color:#3B3832;margin:0 0 4px}
+.scene-needs li b{color:#12110E;font-weight:700}
+.scene-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;padding-top:4px}
+.scene-start{font-size:11.5px;line-height:1.55;color:#1F3D33;background:#E7EFEA;border-radius:5px;padding:3px 8px}
+.scene-more{font-size:11.5px;color:#1F3D33;text-decoration:none;border-bottom:1px solid #1F3D33;white-space:nowrap}
+.scene-more:hover{color:#AD8E5C;border-color:#AD8E5C}
+.scene-top{padding:18px 22px 0;max-width:1460px;margin:0 auto}
+@media(max-width:860px){.scene-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:15px 15px 14px;margin-bottom:14px}.scene-hero h1{font-size:20px}.scene-story{font-size:13px}.scene-needs{padding:11px 13px}.scene-top{padding:14px 12px 0}}
+@media(max-width:520px){.scene-hero h1{font-size:18.5px}.scene-hero{padding:14px 13px}.scene-foot{align-items:flex-start}}
+</style>
 </head>
 <body>
 <header class="pbar">
@@ -78,13 +98,18 @@
 </header>
 
 <main class="pwrap">
-  <div class="phead">
-    <div>
-      <div class="eyebrow">E1 · 整合营销 · 500 万预算怎么花</div>
-      <h1>CampaignCraft · 把春天装进这一口里，也装进 500 万预算里</h1>
-      <p>为虚构茶饮品牌「山野茶饮」的春季限定「青岚龙井」做一整套上市方案：核心创意与信息屋、三类人群、可拖动的 6 渠道预算模型（改预算，实时算首购、成交额与投入产出比）、8 周排期与 4 城快闪，以及指标与风险清单。品牌与参数为演练设定。</p>
-    </div>
+  <section class="scene-hero" aria-label="场景与需求">
+  <div class="scene-main">
+    <div class="scene-eyebrow">E1 · 整合营销 · 场景与需求</div>
+    <h1>500 万预算，怎么把春季限定卖成一场上市战役？</h1>
+    <p class="scene-story">虚构茶饮品牌「山野茶饮」准备在 3 月 8 日推出春季限定「青岚龙井」，预算 500 万，时间 8 周。市场部要在上市前把核心创意、目标人群、媒介预算、城市快闪和考核指标一次讲清楚，还要能回答老板：如果预算增减 100 万，首购和成交额会怎样变化？</p>
   </div>
+  <aside class="scene-needs">
+    <div class="nk">需求 · 这个工作台要回答什么</div>
+    <ul><li><b>业务处境：</b>创意、预算、排期和指标分散，投放比例靠拍脑袋，难以现场调整</li><li><b>要回答：</b>核心创意是什么、预算怎么分到 6 个渠道、预期首购和 ROI 多少</li><li><b>要落地：</b>给出 8 周排期与 4 城快闪方案，并能拖动预算看边际变化</li></ul>
+    <div class="scene-foot"><span class="scene-start">从这里开始：从「策略简报」看创意与人群，再切到「媒介与预算」拖预算</span><a class="scene-more" href="case.html">完整案例说明 →</a></div>
+  </aside>
+</section>
 
   <nav class="tabs">
     <button data-view="brief" class="on">策略简报</button>
