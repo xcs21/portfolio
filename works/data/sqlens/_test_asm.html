@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><pre id="out">loading</pre>
+<script src="data/vendor/sql-asm.js"></script>
+<script>
+window.__status = 'start';
+try {
+  initSqlJs({}).then(function(SQL){
+    try { var db = new SQL.Database(); db.run("CREATE TABLE t(a,b); INSERT INTO t VALUES (1,'x'),(2,'y')"); var st=db.exec("SELECT a, b FROM t"); window.__status='OK:'+JSON.stringify(st); document.getElementById('out').textContent=window.__status; }
+    catch(e){ window.__status='ERR2:'+e; document.getElementById('out').textContent=window.__status; }
+  }).catch(function(e){ window.__status='ERR1:'+e; document.getElementById('out').textContent=window.__status; });
+} catch(e){ window.__status='SYNCERR:'+e; document.getElementById('out').textContent=window.__status; }
+</script>

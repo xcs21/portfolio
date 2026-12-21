@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricLens — 销售额涨了 52%，利润为什么没跟上？ · 作品集</title>
+<link rel="stylesheet" href="../../shared/showcase.css">
+</head>
+<body>
+<header class="mast"><div class="in">
+  <a class="mk" href="../../../index.html"><span class="zh">作品集</span><span class="en">Selected Work</span></a>
+  <nav class="mnav"><a class="on" href="../../../index.html#works">作品</a><a class="" href="../../../index.html#directions">方向</a><a class="" href="../../../index.html#method">方法</a><a class="" href="../../../index.html#data">数据</a><a class="mback" href="../../../index.html">← 首页</a></nav>
+</div></header>
+<section class="chead"><div class="wrap">
+  <div class="crumbs"><a href="../../../index.html">作品集</a><i>/</i><a href="../../../roles/data/index.html">C · 数据分析 / 数据产品</a><i>/</i>C1 MetricLens</div>
+  <div class="eyebrow">作品 C1 · 数据分析 / 数据产品 · 经营分析 · 零售数据</div>
+  <h1>销售额涨了 52%，<br>利润为什么没跟上？</h1>
+  <p class="lead">用 9,994 行真实零售订单做一次经营复盘：从四年的年度趋势、2018 年 11 月的单月异动瀑布，到 17 个子品类的增长矩阵，最后落到指标口径与数据质量——每个数字都能用 SQL 和 Excel 复核。</p>
+  <div class="meta"><span><b>数据</b>Sample Superstore 真实订单 9,994 行（原始 10,800 行）</span><span><b>岗位</b>数据分析 / 数据产品</span><span><b>形式</b>经营分析报告 · 8 条 SQL · 公式模型 · 在线看板</span></div>
+</div></section>
+
+<section class="chero"><div class="wrap">
+  <div class="frame">
+    <div class="bar"><span class="u"><span class="dots"><i></i><i></i><i></i></span><b>MetricLens · 在线工作台</b></span><a href="app.html">打开在线工作台 ↗</a></div>
+    <img src="previews/app.png" alt="MetricLens 在线工作台界面">
+  </div>
+  <div class="cap">在线工作台界面截图 · C1 MetricLens — 经营分析 · 零售数据</div>
+  <div class="cfigs"><div class="cf"><b>9,994<small>行</small></b><span>真实订单明细</span><i>去重后 48 个月、5,009 个订单、793 个客户</i></div><div class="cf"><b>$2.30M<small></small></b><span>四年累计销售额</span><i>利润 $286.4K，整体利润率 12.5%</i></div><div class="cf"><b>1.4<small>%</small></b><span>Furniture 2018 利润率</span><i>销售额 $215K，利润仅 $3.0K</i></div><div class="cf"><b>+52.3<small>%</small></b><span>2018 年 11 月销售环比</span><i>增加 $40,671，但利润只增长 4.5%</i></div></div>
+</div></section>
+
+<div class="wrap">
+  <div class="cmain">
+    <aside class="caside"><div class="sticky">
+      <div class="lbl">本页目录</div>
+      <a href="#bg">背景与问题</a>
+      <a href="#how">怎么做的</a>
+      <a href="#find">发现了什么</a>
+      <a href="#look">翻开看看</a>
+      <a href="#limit">边界与说明</a>
+      <a href="#files">文件与源数据</a>
+      <a class="applink" href="app.html">打开经营分析看板 →</a>
+    </div></aside>
+    <main>
+      <section class="csec" id="bg"><span class="k">01 — CONTEXT</span><h2>为什么做这件作品</h2><p class="lead-p">这是一份典型的零售经营复盘。公司四年销售额 230 万美元，但管理层感觉「越卖越忙，利润没见涨」。数据里其实藏着答案：增长质量在分化，有的品类卖得多却不赚钱，有的月份冲得很高但利润没跟上。</p><p class="">数据来自公开的 Sample Superstore：2015 年 1 月到 2018 年 12 月的订单商品行。原始 10,800 行按 Row ID 去重后是 9,994 行，金额单位美元。</p></section>
+      <section class="csec" id="how"><span class="k">02 — APPROACH</span><h2>怎么做的</h2><div class="csteps"><div class="cstep"><span class="no">01</span><div><h3>先清洗，再定口径</h3><p>检查主键、关键字段缺失和异常值，去重后保留 9,994 行；所有比率都按「先汇总、再相除」计算，避免把比率的平均当成整体比率。导出一张 SQLite 表和一份清洗后的 CSV。</p></div></div><div class="cstep"><span class="no">02</span><div><h3>写 8 条 SQL 回答问题</h3><p>年度核心指标、品类利润率、地区利润率、月度环比（窗口函数 LAG）、2018 年 11 月异动归因、子品类增长、折扣与负利润、数据质量检查——全部在 SQLite 实跑，结果写进 SQL 结果文档。</p></div></div><div class="cstep"><span class="no">03</span><div><h3>用瀑布图拆解单月异动</h3><p>2018 年 11 月销售额比 10 月多了 $40,671。拆成三类客户群：Consumer +$26,596、Corporate +$19,767、Home Office −$5,692；再看 12 月为什么立刻跌回去。</p></div></div><div class="cstep"><span class="no">04</span><div><h3>落到行动与口径治理</h3><p>17 个子品类按「规模、增速、利润率」放到一张矩阵里；建立指标字典（每个指标的口径、公式、负责人）和数据质量检查清单；Excel 模型用公式重算全部结论。</p></div></div></div></section>
+      <section class="csec" id="find"><span class="k">03 — FINDINGS</span><h2>发现了什么</h2><div class="cfind"><div><h3>2018 年销售创新高，但利润率反而下降了</h3><p>四年销售额：484,248 → 470,533 → 609,206 → 733,215 美元；利润：49,544 → 61,619 → 81,795 → 93,439 美元。2018 年利润率 12.7%，低于 2017 年的 13.4%——增长是靠折扣和低毛利品类换来的。</p></div><div class="ev"><div><b>12.7%<small></small></b><span>2018 年利润率（2017 为 13.4%）</span></div></div></div><div class="cfind"><div><h3>2018 年 11 月的爆发，被折扣吃掉了利润</h3><p>11 月销售额环比 +52.3%（+$40,671），但利润只增长 4.5%；12 月销售额立刻回落 29.2%（减少 $34.6K）。这不像可持续增长，更像一次促销透支。</p></div><div class="ev"><div><b>+4.5%<small></small></b><span>11 月利润环比（销售 +52.3%）</span></div><div><b>−29.2%<small></small></b><span>12 月销售环比</span></div></div></div><div class="cfind"><div><h3>Furniture 是利润黑洞，地区分化同样明显</h3><p>2018 年 Furniture 销售额 $215K，占公司 29%，利润只有 $3.0K，利润率 1.4%；同期 Technology 利润率 18.7%、Office Supplies 16.1%。地区看，West 17.5%、East 15.6%，而 South 只有 7.2%、Central 5.1%。子品类里，Copiers 四年年复合增长 79.6%、Appliances 41.0%，Machines −11.1%。</p></div><div class="ev"><div><b>1.4%<small></small></b><span>Furniture 2018 利润率</span></div><div><b>17.5% vs 5.1%<small></small></b><span>West 与 Central 的利润率</span></div></div></div><blockquote class="cquote">这份数据里最值钱的不是「销售额 +51%」，而是「增长质量在分化」。先修 Furniture 的毛利，再谈规模。<small>经营分析报告 · 核心结论</small></blockquote></section>
+      <section class="csec" id="look"><span class="k">04 — INSIDE</span><h2>翻开看看</h2><div class="cgal"><figure><div class="im " data-cap="报告 · 四个核心判断 · 先给结论，再给证据：增长质量、利润黑洞与地区分化"><img src="report_pages/page_02.png" alt="报告 · 四个核心判断 · 先给结论，再给证据：增长质量、利润黑洞与地区分化"></div><figcaption><b>报告 · 四个核心判断</b><span>先给结论，再给证据：增长质量、利润黑洞与地区分化</span></figcaption></figure><figure><div class="im chart" data-cap="2018 年 11 月销售环比归因 · Consumer 与 Corporate 拉起增量，Home Office 拖累 $5,692"><img src="charts/c_waterfall.png" alt="2018 年 11 月销售环比归因 · Consumer 与 Corporate 拉起增量，Home Office 拖累 $5,692"></div><figcaption><b>2018 年 11 月销售环比归因</b><span>Consumer 与 Corporate 拉起增量，Home Office 拖累 $5,692</span></figcaption></figure><figure><div class="im " data-cap="报告 · SQL 示例 · 用窗口函数 LAG 算月度环比，查询可直接运行"><img src="report_pages/page_05.png" alt="报告 · SQL 示例 · 用窗口函数 LAG 算月度环比，查询可直接运行"></div><figcaption><b>报告 · SQL 示例</b><span>用窗口函数 LAG 算月度环比，查询可直接运行</span></figcaption></figure><figure><div class="im " data-cap="报告 · 品类销售额与利润 · Furniture 销售额 $215K，利润仅 $3.0K"><img src="report_pages/page_06.png" alt="报告 · 品类销售额与利润 · Furniture 销售额 $215K，利润仅 $3.0K"></div><figcaption><b>报告 · 品类销售额与利润</b><span>Furniture 销售额 $215K，利润仅 $3.0K</span></figcaption></figure><figure><div class="im " data-cap="报告 · 子品类增长矩阵 · Copiers 年复合 +79.6%，Machines −11.1%"><img src="report_pages/page_09.png" alt="报告 · 子品类增长矩阵 · Copiers 年复合 +79.6%，Machines −11.1%"></div><figcaption><b>报告 · 子品类增长矩阵</b><span>Copiers 年复合 +79.6%，Machines −11.1%</span></figcaption></figure><figure><div class="im " data-cap="报告 · 行动建议 · Furniture 专项毛利诊断 + 负利润订单审批阈值"><img src="report_pages/page_10.png" alt="报告 · 行动建议 · Furniture 专项毛利诊断 + 负利润订单审批阈值"></div><figcaption><b>报告 · 行动建议</b><span>Furniture 专项毛利诊断 + 负利润订单审批阈值</span></figcaption></figure></div></section>
+      <section class="csec" id="limit"><span class="k">05 — SCOPE</span><h2>边界与说明</h2><div class="climit"><b>数据与适用范围</b>数据集不含成本、退货和营销费用，归因只能基于看得到的字段（折扣、品类、客户群、地区）；9,994 行里有 18.7% 的订单行利润为负，需要业务确认是真实退货还是录入问题。所有金额为美元。</div></section>
+      <section class="csec" id="files"><span class="k">06 — FILES</span><div class="cassets">
+        <h3>附：文件与源数据</h3>
+        <p class="hint">以下文件仅作复核与取用，不影响在线浏览。</p>
+        <div class="alist"><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/MetricLens_经营分析汇报.pdf" download>MetricLens_经营分析汇报.pdf</a></span></div><div class="arow"><span class="ty">PPT</span><span><a href="deliverables/MetricLens_经营分析汇报.pptx" download>MetricLens_经营分析汇报.pptx</a></span></div><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/零售经营分析报告_2015-2018.docx" download>零售经营分析报告_2015-2018.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/零售经营分析报告_2015-2018.pdf" download>零售经营分析报告_2015-2018.pdf</a></span></div><div class="arow"><span class="ty">EXCEL</span><span><a href="deliverables/零售经营分析模型.xlsx" download>零售经营分析模型.xlsx</a></span></div><div class="arow"><span class="ty">清洗数据</span><span><a href="data/superstore_clean.csv" download>data/superstore_clean.csv</a></span></div><div class="arow"><span class="ty">SQL 脚本</span><span><a href="sql/retail_analysis.sql" download>sql/retail_analysis.sql</a></span></div><div class="arow"><span class="ty">SQL 运行结果</span><span><a href="sql/query_results.md" download>sql/query_results.md</a></span></div><div class="arow"><span class="ty">在线工作台</span><span><a href="app.html">打开经营分析看板</a></span></div></div>
+        <div class="zipline">整套文件：<a href="deliverables/C1_MetricLens_整套交付包.zip" download>C1_MetricLens_整套交付包.zip</a></div>
+      </div></section>
+    </main>
+  </div>
+  <nav class="pn"><a href="../../ux-research/surveyforge/index.html"><div class="s">← 上一件 · B3</div><div class="t">SurveyForge — 不用装 SPSS，在浏览器里做完问卷统计</div></a><a class="n" href="../../data/ablab/index.html"><div class="s">下一件 · C2 →</div><div class="t">ABLab — 转化率涨了 7%，为什么结论是「先别全量」？</div></a></nav>
+</div>
+<footer class="mfoot"><div class="wrap">
+  <div class="top">
+    <div class="wm">作品集<small>ROLE-BASED WORK · 2026</small></div>
+    <div class="mlinks"><a href="../../../roles/ai-pm/index.html">A AI 产品经理</a> · <a href="../../../roles/ux-research/index.html">B 用户研究 / 市场调研</a> · <a href="../../../roles/data/index.html">C 数据分析 / 数据产品</a> · <a href="../../../roles/ops/index.html">D AI 产品运营 / 增长运营</a> · <a href="../../../roles/marketing/index.html">E 市场策划 / 品牌营销</a> · <a href="../../../index.html">首页</a></div>
+  </div>
+  <div>按 5 个岗位、654 条真实招聘要求做的 12 件作品。能拿到真实开源数据的就用真实数据；拿不到的，用固定随机种子的合成数据把方法跑通，并在页面、报告与表格里明确标注。所有统计、模型与表格计算均可复核。</div>
+  <div class="row"><span>AI 产品经理 · 用户研究 / 市场调研 · 数据分析 / 数据产品 · AI 产品运营 / 增长运营 · 市场策划 / 品牌营销</span><span><a href="../../../index.html">回到首页 ↑</a></span></div>
+</div></footer>
+<div class="lb" id="lb"><button class="x" aria-label="关闭">×</button><img alt=""><div class="cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cp=lb.querySelector('.cap');
+  document.querySelectorAll('.cgal .im').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      if(el.classList.contains('chart')){ window.open(i.src,'_blank'); return; }
+      im.src=i.src; cp.textContent=el.dataset.cap||''; lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(e){ if(e.target!==im) lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>

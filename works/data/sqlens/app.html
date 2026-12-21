@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLens · Olist 电商 SQL 分析工作台 — 数据分析 / 数据产品作品</title>
+<link rel="stylesheet" href="../../shared/product.css">
+<link rel="stylesheet" href="../../shared/app-skin.css">
+<style>
+:root{--gold:#AD8E5C;--green-2:#2F4A6B}
+.lib-grid{display:grid;grid-template-columns:296px minmax(0,1fr);gap:16px;align-items:start}
+.ed-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+.q-side{padding:12px 10px 12px 12px;position:sticky;top:74px;max-height:calc(100vh - 94px);overflow:auto}
+.q-side .card-hd{padding:2px 4px 0 2px;margin-bottom:8px}
+.qswap{width:100%;border:1px solid var(--line);background:var(--panel-2);border-radius:7px;padding:7px 10px;font-size:12px;color:var(--ink);outline:none}
+.qswap:focus{border-color:var(--pc);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 2px 4px}
+.chip{border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);font-size:10.5px;line-height:1.5;padding:2px 7px;border-radius:999px}
+.chip:hover{border-color:var(--pc);color:var(--pc)}
+.chip.on{background:var(--pc);border-color:var(--pc);color:#fff}
+.qgroup-title{font-size:10px;letter-spacing:.13em;color:var(--gold);font-weight:700;margin:12px 4px 3px;font-family:var(--sans)}
+.qitem{display:flex;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;font-size:12px;line-height:1.45;color:var(--ink-2);align-items:flex-start}
+.qitem:hover{background:var(--panel-2);color:var(--ink)}
+.qitem.on{background:var(--pc-soft);color:var(--pc);font-weight:700}
+.qitem b{font-family:var(--num);font-size:10.5px;color:var(--gold);flex:none;line-height:1.65;font-weight:700}
+.qitem.on b{color:var(--pc)}
+.q-detail{padding:18px 22px 20px}
+.qd-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.qd-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.qid{font-family:var(--num);font-weight:700;font-size:12px;background:var(--pc);color:#fff;border-radius:4px;padding:1px 7px;letter-spacing:.03em}
+.qgroup{font-size:11px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;background:var(--panel-2)}
+.qd-actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:6px;padding:5px 10px;font-size:11.5px;line-height:1.5;white-space:nowrap}
+.btn:hover{border-color:var(--pc);color:var(--pc)}
+.btn.primary{background:var(--pc);border-color:var(--pc);color:#fff}
+.btn.primary:hover{background:#182F28;color:#fff}
+.btn.ghost{background:transparent}
+.btn kbd{font-family:var(--num);font-size:10px;background:rgba(255,255,255,.18);padding:0 4px;border-radius:3px;margin-left:2px}
+.q-detail h2{font-size:22px;line-height:1.35;margin:6px 0 4px;color:var(--ink);font-weight:600}
+.qq{margin:0 0 8px;font-size:13px;color:var(--ink-2)}
+.qconcepts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.qconcepts span{font-size:10.5px;color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line-2);border-radius:5px;padding:1px 7px}
+.codebox{border:1px solid #243A32;border-radius:8px;overflow:hidden;background:#16251F;margin:0 0 12px}
+.codehd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:#1D322A;color:#D8D2C5;font-size:10.5px;letter-spacing:.04em}
+.codehd button{border:0;background:transparent;color:#D8D2C5;font-size:10.5px;padding:0}
+.codehd button:hover{color:#fff}
+.codebox pre{margin:0;padding:12px 14px;overflow:auto;max-height:290px;font-family:"Times New Roman","MiSans",serif;font-size:12.5px;line-height:1.66;color:#F1EDE3;white-space:pre;tab-size:2}
+.insight{background:var(--pc-soft);border-left:3px solid var(--pc);border-radius:6px;padding:10px 13px;margin:0 0 14px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.insight b{color:var(--pc);font-size:11.5px;display:block;margin-bottom:2px;letter-spacing:.04em}
+.chartcard{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 14px;padding:10px 12px 4px}
+.chartcard .chd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:0 2px 2px}
+.chartcard .chd b{font-size:12.5px;color:var(--ink);font-weight:700}
+.chartcard .chd span{font-size:10.5px;color:var(--muted)}
+#qChart{width:100%;height:292px}
+.tablecard{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.tablehd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line-2);background:var(--panel-2)}
+.tablehd b{font-size:12.5px;color:var(--ink)}
+.tablehd span{font-size:11px;color:var(--muted)}
+.tblwrap{overflow:auto;max-height:430px}
+.rtable{border-collapse:collapse;width:100%;font-size:12px}
+.rtable th{position:sticky;top:0;z-index:2;background:var(--pc);color:#F7F3EA;font-weight:600;padding:7px 10px;text-align:center;white-space:nowrap;font-size:11.5px;letter-spacing:.02em}
+.rtable td{padding:6px 10px;border-bottom:1px solid var(--line-2);color:var(--ink-2);text-align:center;white-space:nowrap;font-size:12px;line-height:1.55}
+.rtable tr:nth-child(even) td{background:#F7F4EC}
+.rtable tr:hover td{background:var(--pc-soft)}
+.rtable td.txt,.rtable th.txt{text-align:left}
+.rtable td.num,.rtable th.num{font-family:var(--num);text-align:center}
+.rtable td.long{white-space:normal;min-width:260px;text-align:left}
+.kpi .v{font-family:var(--num)}
+.kpis{margin-bottom:16px}
+.ed-side{padding:12px}
+.ed-side .card-hd{margin-bottom:8px}
+.sch-item{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line-2);background:transparent;padding:6px 5px;font-size:12px;color:var(--ink-2)}
+.sch-item:hover{color:var(--pc)}
+.sch-item.on{color:var(--pc);font-weight:700;background:var(--pc-soft)}
+.sch-item code,.sch-item span{font-family:var(--num);font-size:10.5px;color:var(--muted);font-weight:400}
+.sch-cols{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.sch-cols .t{font-size:11px;color:var(--ink);font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between}
+.sch-cols .t span{color:var(--muted);font-weight:400;font-family:var(--num)}
+.sch-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sch-cols li{font-family:var(--num);font-size:11px;color:var(--ink-2);line-height:1.55;display:flex;justify-content:space-between;gap:8px}
+.sch-cols li em{font-style:normal;color:var(--muted);font-size:10px;font-family:var(--sans)}
+.ed-card{padding:14px 16px;margin-bottom:14px}
+.ed-toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:8px}
+.ed-toolbar .spacer{flex:1;min-width:4px}
+.sampler{font-size:11px;color:var(--ink-2);border:1px solid var(--line-2);background:var(--panel-2);border-radius:999px;padding:2px 8px}
+.sampler:hover{border-color:var(--pc);color:var(--pc)}
+#sqlEditor{width:100%;min-height:168px;resize:vertical;border:1px solid var(--line);border-radius:7px;padding:10px 12px;background:#16251F;color:#F1EDE3;font-family:"Times New Roman","MiSans",serif;font-size:13px;line-height:1.65;outline:none;tab-size:2}
+#sqlEditor:focus{border-color:var(--gold)}
+.ed-note{font-size:11px;color:var(--muted);line-height:1.65;margin-top:7px}
+.ed-status{font-size:11.5px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);display:inline-block}
+.dot.ok{background:var(--green)} .dot.wait{background:var(--gold)}
+.empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+.errbox{border:1px solid #E3BDB5;background:#FBF0ED;border-radius:7px;padding:10px 12px;color:#8E3326;font-size:12px;line-height:1.7;margin:0 0 8px;font-family:var(--num),sans-serif}
+.res-note{font-size:11px;color:var(--muted);line-height:1.65;padding:8px 2px 2px}
+.data-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.data-grid .card{padding:18px 20px}
+.defrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12px;line-height:1.65}
+.defrow:last-child{border-bottom:0}
+.defrow b{color:var(--ink);font-weight:700}
+.defrow span{color:var(--ink-2)}
+.qual{margin:0;padding-left:16px;font-size:12px;line-height:1.75;color:var(--ink-2)}
+.qual li{margin-bottom:4px}
+.filelinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.filelinks a{font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:4px 10px;background:var(--panel-2)}
+.filelinks a:hover{border-color:var(--pc);color:var(--pc)}
+.footquiet{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:980px){
+  .lib-grid,.ed-grid,.data-grid{grid-template-columns:minmax(0,1fr)}
+  .q-side{position:static;max-height:300px;overflow:auto;padding:10px}
+  .q-detail{padding:16px}
+  .q-detail h2{font-size:19px}
+  #qChart{height:250px}
+}
+@media(max-width:620px){
+  .pwrap{padding:18px 14px 48px}
+  .phead h1{font-size:22px}
+  .tabs{gap:0;margin-bottom:14px}
+  .tabs button{padding:8px 11px 10px;font-size:12.5px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:10px 11px}
+  .kpi .v{font-size:22px}
+  .codebox pre{font-size:11.5px;max-height:230px}
+  .rtable td,.rtable th{padding:6px 8px}
+  .defrow{grid-template-columns:92px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="pbar">
+  <span class="mk">SQ</span>
+  <div class="nm">SQLens<small>Olist 电商 SQL 分析 · 24 条查询与在线试跑</small></div>
+  <span class="pill">数据分析 / 数据产品 · 作品 C3</span>
+  <span class="sp"></span>
+  <span class="crumb"><a href="../../../roles/data/index.html">← 数据分析 / 数据产品 方向页</a> &nbsp;·&nbsp; <a href="../../../index.html">作品集</a></span>
+</header>
+
+<main class="pwrap">
+  <div class="phead">
+    <div>
+      <div class="eyebrow">C3 · SQL 电商分析 · 从问题到查询到决策</div>
+      <h1>SQLens · 用 24 条 SQL 把 9.9 万单电商经营拆开看</h1>
+      <p>基于 Olist 巴西电商公开数据（99,441 笔订单；已完成 96,478 笔，2016-09 至 2018-08）。24 条 SQLite 查询覆盖基础聚合、多表连接、CTE、窗口函数与递归 CTE：每条都给出业务问题、SQL、结果表和业务判断；「SQL 自由查询」可对 8,000 单在线试跑库写自己的 SQL。</p>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="k">已完成订单</div><div class="v">96,478<small>单</small></div><div class="s">全量 99,441 笔 · 2016-09 至 2018-08</div></div>
+    <div class="kpi acc"><div class="k">已完成订单 GMV</div><div class="v">1,541.98<small>万元</small></div><div class="s">客单价 159.83 元 · 含运费</div></div>
+    <div class="kpi"><div class="k">SP 州 GMV 份额</div><div class="v">37.42<small>%</small></div><div class="s">Top 3 州 62.5% · Top 7 州 80.9%</div></div>
+    <div class="kpi"><div class="k">延迟交付率</div><div class="v">8.1<small>%</small></div><div class="s">晚到订单差评率 54.0% · 准时 9.2%</div></div>
+  </div>
+
+  <nav class="tabs">
+    <button data-view="lib" class="on">查询库 <span style="font-family:var(--num);opacity:.65;font-size:11px">24</span></button>
+    <button data-view="editor">SQL 自由查询</button>
+    <button data-view="data">数据与口径</button>
+  </nav>
+
+  <!-- ============ 查询库 ============ -->
+  <section class="view on" id="v-lib">
+    <div class="lib-grid">
+      <aside class="card q-side">
+        <div class="card-hd"><h3>24 条查询</h3><span class="r" id="qCount">24 / 24</span></div>
+        <input class="qswap" id="qSearch" type="search" placeholder="搜索编号、主题或语法…" aria-label="搜索查询">
+        <div class="chips" id="groupChips"></div>
+        <div id="qList"></div>
+      </aside>
+      <div class="q-main">
+        <article class="card q-detail" id="qDetail"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SQL 自由查询 ============ -->
+  <section class="view" id="v-editor">
+    <div class="ed-grid">
+      <aside class="card ed-side">
+        <div class="card-hd"><h3>表与视图</h3><span class="r">点击看字段</span></div>
+        <div id="schemaList"></div>
+        <div class="sch-cols" id="schemaCols"></div>
+      </aside>
+      <div>
+        <div class="card ed-card">
+          <div class="card-hd"><h3>SQL 编辑器</h3><span class="ed-status"><i class="dot wait" id="sqlDot"></i><span id="sqlStatus">在线试跑库加载中…</span></span></div>
+          <div class="ed-toolbar">
+            <button class="btn primary" id="btnRun" type="button">运行 SQL <kbd>Ctrl ↵</kbd></button>
+            <button class="btn" id="btnCopySql" type="button">复制 SQL</button>
+            <button class="btn ghost" id="btnClear" type="button">清空</button>
+            <span class="spacer"></span>
+            <button class="sampler" type="button" data-sample="topcat">热销品类 Top 8</button>
+            <button class="sampler" type="button" data-sample="late">各州延迟率</button>
+            <button class="sampler" type="button" data-sample="monthly">月度 GMV</button>
+          </div>
+          <textarea id="sqlEditor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SQL 编辑器"></textarea>
+          <div class="ed-note">在线试跑库：8,000 单抽样（2017–2018 已完成 / 发货订单），表结构与完整库一致；「查询库」的 24 条标准结果取自完整库 99,441 单，口径一致、数值为抽样。</div>
+        </div>
+        <div class="card" style="padding:14px 16px">
+          <div class="card-hd"><h3>运行结果</h3><span class="r" id="edMeta">等待运行</span></div>
+          <div id="edResult"><div class="empty">点「运行 SQL」或按 Ctrl + Enter 执行编辑器里的查询。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 数据与口径 ============ -->
+  <section class="view" id="v-data">
+    <div class="data-grid">
+      <div class="card">
+        <div class="card-hd"><h3>数据来源与范围</h3><span class="r">完整库 99,441 单</span></div>
+        <p style="margin:0 0 10px;font-size:12.5px;line-height:1.8;color:var(--ink-2)">Olist Brazilian E-Commerce Public Dataset（Kaggle，CC BY-NC-SA 4.0）：巴西电商平台 2016-09-04 至 2018-10-17 的脱敏订单数据。已完成订单 96,478 笔（2016-09-15 至 2018-08-29），覆盖 27 个州、74 个品类、2,970 个有成交卖家、93,358 名去重客户；订单明细 110,197 行，评价 99,224 条。</p>
+        <div class="filelinks">
+          <a href="sql/olist_analysis.sql">sql/olist_analysis.sql</a>
+          <a href="sql/query_results.md">sql/query_results.md</a>
+          <a href="deliverables/SQLens_电商SQL分析报告.pdf">分析报告 PDF</a>
+          <a href="deliverables/SQLens_电商SQL分析报告.docx">分析报告 DOCX</a>
+          <a href="deliverables/SQLens_SQL分析汇报.pptx">汇报 PPTX</a>
+          <a href="deliverables/SQLens_电商SQL分析模型.xlsx">Excel 模型</a>
+        </div>
+        <hr class="hr">
+        <div class="card-hd" style="margin-bottom:4px"><h3>数据质量：四条先处理再分析</h3></div>
+        <ul class="qual">
+          <li><b>评价多条：</b>99,224 行评价只对应 98,673 个订单（547 单多条、814 个重复 review_id）。评分分析先按订单取最新一条（视图 <code>v_order_review</code>）。</li>
+          <li><b>签收缺失：</b>96,478 笔已完成订单中 8 笔缺签收时间，不纳入延迟率；延迟率分母为 96,470，延迟订单 7,820 笔（8.1%）。</li>
+          <li><b>时间不完整：</b>2016 年只有 9–12 月，2018 年已完成订单只到 8 月；跨年比较统一用 1–8 月同窗口。2016-11、2018-09、2018-10 无已完成订单，Q20 用递归 CTE 补 0。</li>
+          <li><b>一单多行：</b>9,803 笔订单包含多行商品，GMV 与客单价先汇总到订单级；平均每单 1.14 行。已交付订单商品收入 1,322.15 万 + 运费 219.83 万 = GMV 1,541.98 万。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>指标口径</h3><span class="r">与 SQL / Excel 一致</span></div>
+        <div class="defrow"><b>GMV</b><span>已完成订单的 SUM(price + freight_value)，含运费；先按订单汇总再算订单级指标。</span></div>
+        <div class="defrow"><b>客单价 AOV</b><span>Σ订单级 GMV ÷ 去重订单数。不能用 SUM(price) ÷ COUNT(*) 代替。</span></div>
+        <div class="defrow"><b>延迟交付率</b><span>late_days &gt; 0 的订单 ÷ 有签收时间的已完成订单（96,470）；全站 7,820 笔 = 8.1%。</span></div>
+        <div class="defrow"><b>差评 / 晚到</b><span>差评 = review_score ≤ 2；晚到订单差评率 54.0%（7,655 单有评价） vs 准时 9.2%；差评订单中 33.7% 为晚到。</span></div>
+        <div class="defrow"><b>复购客户</b><span>已完成订单中 distinct order_id ≥ 2 的 customer_unique_id；2,801 人（3.0%），贡献 5.6% GMV。</span></div>
+        <div class="defrow"><b>复购间隔</b><span>同一客户相邻两单的日期差；全部 3,120 次均值 79.1 天，其中 28.5% 为同日拆单（0 天），正间隔均值 110.7 天。</span></div>
+        <div class="defrow"><b>RFM 分层</b><span>R 与 M 用 NTILE(4)；F 按是否 ≥2 单显式标记（97% 客户只买 1 次），再按规则分为 6 群。</span></div>
+        <div class="defrow"><b>帕累托</b><span>客户按 GMV 降序累计：Top 1% 贡献 10.35%，前 10% 贡献 38.25%，80% 临界点在 45,605 人（48.85%）。</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;padding:18px 20px">
+      <div class="card-hd"><h3>数据表与视图</h3><span class="r">完整库 · data/olist.sqlite</span></div>
+      <div class="tblwrap" style="max-height:none;border:1px solid var(--line-2);border-radius:8px">
+        <table class="rtable" id="schemaTable"></table>
+      </div>
+      <p class="res-note">在线试跑库（data/olist_demo.sqlite）为 8,000 单抽样，表结构相同，用于「SQL 自由查询」；24 条标准查询均以完整库实跑，结果见查询库与 sql/query_results.md。</p>
+    </div>
+  </section>
+
+  <div class="footquiet">
+    <span>SQLens · Olist 电商 SQL 分析 ｜ 岗位作品库 · 数据分析 / 数据产品 · 作品 C3</span>
+    <span>数据：Olist Brazilian E-Commerce Public Dataset（Kaggle，CC BY-NC-SA 4.0） ｜ 24 条 SQL 完整库实跑</span>
+  </div>
+</main>
+
+<script src="data/olist_results.js"></script>
+<script src="../../shared/echarts.min.js"></script>
+<script src="../../shared/p.js"></script>
+<script src="data/vendor/sql-asm.js"></script>
+<script src="data/olist_demo_b64.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = window.OLIST_DATA || {queries:[], tables:[], views:[], meta:{}};
+  var Q = {}; D.queries.forEach(function(q){ Q[q.id] = q; });
+  var GROUPS = ['基础聚合','多表连接','子查询与 CTE','窗口函数','高级 SQL'];
+  var state = { qid: 'Q01', group: '全部', search: '', chart: null, tableFor: null };
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var fmtNum = function(v){
+    if (v == null) return '—';
+    if (typeof v === 'number') {
+      if (Math.abs(v) >= 1000) return v.toLocaleString('en-US', {maximumFractionDigits: 2});
+      return (Math.abs(v) < 1 && v !== 0) ? String(Math.round(v * 10000) / 10000) : String(v);
+    }
+    return String(v);
+  };
+
+  // ---------- build sidebar filters & list ----------
+  function renderChips(){
+    var html = '<button type="button" class="chip' + (state.group === '全部' ? ' on' : '') + '" data-g="全部">全部 24</button>';
+    GROUPS.forEach(function(g){
+      var n = D.queries.filter(function(q){ return q.group === g; }).length;
+      html += '<button type="button" class="chip' + (state.group === g ? ' on' : '') + '" data-g="' + esc(g) + '">' + esc(g) + ' ' + n + '</button>';
+    });
+    $('#groupChips').innerHTML = html;
+    $$('#groupChips .chip').forEach(function(b){ b.onclick = function(){ state.group = b.dataset.g; renderChips(); renderList(); }; });
+  }
+  function renderList(){
+    var kw = state.search.trim().toLowerCase();
+    var list = D.queries.filter(function(q){
+      if (state.group !== '全部' && q.group !== state.group) return false;
+      if (!kw) return true;
+      return (q.id + ' ' + q.title + ' ' + q.concepts + ' ' + q.question + ' ' + q.group).toLowerCase().indexOf(kw) >= 0;
+    });
+    $('#qCount').textContent = list.length + ' / 24';
+    var html = '', last = '';
+    if (!list.length) { html = '<div class="empty" style="padding:18px 6px">没有匹配的查询，换个关键词试试。</div>'; }
+    list.forEach(function(q){
+      if (state.group === '全部' && q.group !== last) { html += '<div class="qgroup-title">' + esc(q.group) + '</div>'; last = q.group; }
+      html += '<button type="button" class="qitem' + (q.id === state.qid ? ' on' : '') + '" data-q="' + q.id + '"><b>' + q.id + '</b><span>' + esc(q.title) + '</span></button>';
+    });
+    $('#qList').innerHTML = html;
+    $$('#qList .qitem').forEach(function(b){ b.onclick = function(){ state.qid = b.dataset.q; renderList(); renderDetail(); }; });
+  }
+
+  // ---------- chart builders ----------
+  function chartMonthly(q){
+    var labels = q.rows.map(function(r){ return r[0]; });
+    var vals = q.rows.map(function(r){ return +(r[2] / 10000).toFixed(2); });
+    return { title: '月度 GMV（万元）', opt: {
+      grid: { left: 46, right: 22, top: 34, bottom: 38 },
+      tooltip: { trigger: 'axis', valueFormatter: function(v){ return Number(v).toFixed(2) + ' 万元'; } },
+      xAxis: { type: 'category', data: labels, axisTick: { show: false }, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisLabel: { color: '#6B665B', fontSize: 10, interval: 1, rotate: 38 } },
+      yAxis: { type: 'value', max: 120, interval: 30, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10 }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+      series: [{ name: '月度 GMV', type: 'line', data: vals, smooth: false, symbol: 'circle', symbolSize: 5, lineStyle: { width: 2.4, color: '#1F3D33' }, itemStyle: { color: '#1F3D33' }, areaStyle: { color: 'rgba(31,61,51,.08)' },
+        markPoint: { symbolSize: 44, itemStyle: { color: '#AD8E5C' }, label: { color: '#fff', fontSize: 10, formatter: function(p){ return Number(p.value).toFixed(0); } }, data: [{ type: 'max', name: '峰值' }] } }]
+    }};
+  }
+  function chartQ13(q){
+    var labels = q.rows.map(function(r){ return r[0]; });
+    var vals = q.rows.map(function(r){ return +(r[1] / 10000).toFixed(2); });
+    return { title: '月度 GMV（万元）', opt: {
+      grid: { left: 46, right: 22, top: 20, bottom: 38 },
+      tooltip: { trigger: 'axis', valueFormatter: function(v){ return Number(v).toFixed(2) + ' 万元'; } },
+      xAxis: { type: 'category', data: labels, axisTick: { show: false }, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisLabel: { color: '#6B665B', fontSize: 10, interval: 1, rotate: 38 } },
+      yAxis: { type: 'value', max: 120, interval: 30, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10 }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+      series: [{ name: '月度 GMV', type: 'line', data: vals, symbol: 'circle', symbolSize: 5, lineStyle: { width: 2.4, color: '#1F3D33' }, itemStyle: { color: '#1F3D33' }, areaStyle: { color: 'rgba(31,61,51,.08)' } }]
+    }};
+  }
+  function chartState(){
+    var q = Q['Q16']; var rows = q.rows.slice(0, 8);
+    var labels = rows.map(function(r){ return r[1]; });
+    var vals = rows.map(function(r){ return r[3]; });
+    var cols = rows.map(function(_, i){ return i === 0 ? '#1F3D33' : (i < 3 ? '#4F6F60' : '#C9C2B4'); });
+    return { title: '州 GMV 份额 Top 8（%）', opt: {
+      grid: { left: 42, right: 54, top: 10, bottom: 24 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function(v){ return Number(v).toFixed(1) + '%'; } },
+      xAxis: { type: 'value', max: 40, interval: 10, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10, formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+      yAxis: { type: 'category', inverse: true, data: labels, axisTick: { show: false }, axisLine: { show: false }, axisLabel: { color: '#3B3832', fontSize: 11 } },
+      series: [{ type: 'bar', data: vals.map(function(v, i){ return { value: v, itemStyle: { color: cols[i], borderRadius: [0, 3, 3, 0] } }; }), barWidth: '54%', label: { show: true, position: 'right', formatter: function(p){ return Number(p.value).toFixed(1) + '%'; }, fontSize: 10.5, color: '#3B3832' } }]
+    }};
+  }
+  function chartCohort(){
+    var q = Q['Q21']; var labels = q.rows.map(function(r){ return r[0].slice(2); });
+    var s1 = q.rows.map(function(r){ return r[3]; }); var s2 = q.rows.map(function(r){ return r[5]; }); var s3 = q.rows.map(function(r){ return r[7]; });
+    function ser(name, data, color){ return { name: name, type: 'line', data: data, symbol: 'circle', symbolSize: 4, lineStyle: { width: 2.1, color: color }, itemStyle: { color: color },
+      endLabel: { show: true, formatter: function(p){ return Number(p.value).toFixed(2) + '%'; }, fontSize: 10, color: color }, labelLayout: { moveOverlap: 'shiftY' } }; }
+    return { title: '首购月队列复购率（%）', opt: {
+      legend: { top: 0, left: 0, itemWidth: 16, itemHeight: 8, itemGap: 16, textStyle: { fontSize: 11, color: '#3B3832' } },
+      grid: { left: 42, right: 58, top: 42, bottom: 40 },
+      tooltip: { trigger: 'axis', valueFormatter: function(v){ return Number(v).toFixed(2) + '%'; } },
+      xAxis: { type: 'category', data: labels, axisTick: { show: false }, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisLabel: { color: '#6B665B', fontSize: 9.5, rotate: 42, interval: 0 } },
+      yAxis: { type: 'value', min: 0, max: 0.8, interval: 0.2, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10, formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+      series: [ser('第 1 个月', s1, '#1F3D33'), ser('第 2 个月', s2, '#AD8E5C'), ser('第 3 个月', s3, '#2F4A6B')]
+    }};
+  }
+  function chartReview(){
+    var q = Q['Q24']; var rows = q.rows.slice().sort(function(a, b){ return a[3] - b[3]; });
+    var order = { '差评（1–2 星）': 0, '中评（3 星）': 1, '好评（4–5 星）': 2 };
+    rows.sort(function(a, b){ return order[a[0]] - order[b[0]]; });
+    return { title: '各评分组的晚到订单占比（%）', opt: {
+      grid: { left: 46, right: 24, top: 24, bottom: 28 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function(v){ return Number(v).toFixed(1) + '%'; } },
+      xAxis: { type: 'category', data: rows.map(function(r){ return r[0]; }), axisTick: { show: false }, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisLabel: { color: '#3B3832', fontSize: 11 } },
+      yAxis: { type: 'value', max: 40, interval: 10, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10, formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+      series: [{ type: 'bar', barMaxWidth: 58, data: rows.map(function(r, i){ return { value: r[2], itemStyle: { color: ['#A8402F', '#AD8E5C', '#1F3D33'][i], borderRadius: [3, 3, 0, 0] } }; }), label: { show: true, position: 'top', formatter: function(p){ return Number(p.value).toFixed(1) + '%'; }, fontSize: 11, color: '#3B3832', fontWeight: 'bold' } }]
+    }};
+  }
+  function chartRFM(){
+    var q = Q['Q17'];
+    var map = { '一般 / 流失客户': '一般/流失', '重要挽留客户（高消费将流失）': '重要挽留', '重要发展客户（近期高消费）': '重要发展', '新客 / 潜力客户': '新客/潜力', '重要价值客户（复购 + 高消费）': '重要价值', '一般复购客户': '一般复购' };
+    var qrows = q.rows.slice().sort(function(a, b){ return b[1] - a[1]; });
+    return { title: 'RFM 分层：客户占比 vs GMV 占比（%）', opt: {
+      legend: { top: 0, left: 0, itemWidth: 14, itemHeight: 8, textStyle: { fontSize: 11, color: '#3B3832' } },
+      grid: { left: 44, right: 20, top: 42, bottom: 30 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function(v){ return Number(v).toFixed(1) + '%'; } },
+      xAxis: { type: 'category', data: qrows.map(function(r){ return map[r[0]] || r[0]; }), axisTick: { show: false }, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisLabel: { color: '#3B3832', fontSize: 11 } },
+      yAxis: { type: 'value', max: 80, interval: 20, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10, formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+      series: [
+        { name: '客户占比', type: 'bar', barGap: '12%', barCategoryGap: '38%', data: qrows.map(function(r){ return r[2]; }), itemStyle: { color: '#C9C2B4' }, barMaxWidth: 28 },
+        { name: 'GMV 占比', type: 'bar', data: qrows.map(function(r){ return r[7]; }), itemStyle: { color: '#1F3D33' }, barMaxWidth: 28, label: { show: true, position: 'top', formatter: function(p){ return Number(p.value).toFixed(1) + '%'; }, fontSize: 9.5, color: '#1F3D33' } }
+      ]
+    }};
+  }
+  function chartFor(qid){
+    if (qid === 'Q01') return chartMonthly(Q[qid]);
+    if (qid === 'Q13') return chartQ13(Q[qid]);
+    if (qid === 'Q02' || qid === 'Q16') return chartState();
+    if (qid === 'Q21') return chartCohort();
+    if (qid === 'Q24') return chartReview();
+    if (qid === 'Q17') return chartRFM();
+    return null;
+  }
+
+  function resultTable(q){
+    var cols = q.columns || [], rows = q.rows || [];
+    var numeric = cols.map(function(_, c){ var hit = rows.find(function(r){ return r[c] != null; }); return hit && typeof hit[c] === 'number'; });
+    var h = '<table class="rtable"><thead><tr>' + cols.map(function(c, i){ return '<th class="' + (numeric[i] ? 'num' : 'txt') + '">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr>' + r.map(function(v, i){
+        var cls = numeric[i] ? 'num' : 'txt'; var txt = fmtNum(v);
+        if (!numeric[i] && String(txt).length > 26) cls = 'long';
+        return '<td class="' + cls + '">' + esc(txt) + '</td>';
+      }).join('') + '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  function renderDetail(){
+    var q = Q[state.qid]; if (!q) return;
+    var ch = chartFor(q.id);
+    var html = '<div class="qd-top"><div class="qd-meta"><span class="qid">' + q.id + '</span><span class="qgroup">' + esc(q.group) + '</span></div>' +
+      '<div class="qd-actions"><button type="button" class="btn" id="btnCopyQ">复制 SQL</button><button type="button" class="btn ghost" id="btnTryQ">在自由查询中试跑 →</button></div></div>' +
+      '<h2>' + esc(q.title) + '</h2><p class="qq">' + esc(q.question) + '</p>' +
+      '<div class="qconcepts">' + q.concepts.split(' · ').map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
+      '<div class="codebox"><div class="codehd"><span>SQL · SQLite 3.25+ · 完整库结果</span><button type="button" id="btnCopyQ2">复制</button></div><pre><code>' + esc(q.sql) + '</code></pre></div>' +
+      '<div class="insight"><b>业务判断</b>' + esc(q.insight) + '</div>';
+    if (ch) html += '<div class="chartcard"><div class="chd"><b>' + esc(ch.title) + '</b><span>完整库 · ' + (q.id === 'Q02' ? 'Q16 同源' : q.id) + '</span></div><div id="qChart"></div></div>';
+    html += '<div class="tablecard"><div class="tablehd"><b>结果表</b><span>' + q.row_count + ' 行 · ' + q.columns.length + ' 列 · 完整库 99,441 单（已完成 96,478 单）</span></div><div class="tblwrap">' + resultTable(q) + '</div></div>';
+    $('#qDetail').innerHTML = html;
+    var copy = function(){ if (window.P) P.copy(q.sql); };
+    var b1 = $('#btnCopyQ'), b2 = $('#btnCopyQ2'); if (b1) b1.onclick = copy; if (b2) b2.onclick = copy;
+    var bt = $('#btnTryQ'); if (bt) bt.onclick = function(){ tryQuery(q); };
+    if (window.__chart) { try { window.__chart.dispose(); } catch(e){} window.__chart = null; }
+    if (ch && window.echarts) {
+      var el = document.getElementById('qChart');
+      window.__chart = echarts.init(el);
+      var opt = (window.P && P.baseOpt) ? Object.assign(P.baseOpt(), ch.opt) : ch.opt;
+      opt.textStyle = { fontFamily: '"Times New Roman", "MiSans", serif', color: '#3B3832', fontSize: 12 };
+      window.__chart.setOption(opt);
+    }
+  }
+
+  // ---------- data view schema table ----------
+  function renderData(){
+    var rows = D.tables.map(function(t){ return {name:t.name, type:'表', n:t.rows, cols:t.columns.map(function(c){ return c.name; }).join(', '), desc:'完整库'} ; });
+    D.views.forEach(function(v){ rows.push({name:v.name, type:'视图', n:'—', cols:'—', desc:v.desc}); });
+    var h = '<thead><tr><th class="txt">表 / 视图</th><th class="num">类型</th><th class="num">行数</th><th class="num">字段数</th><th class="txt">字段列表</th></tr></thead><tbody>';
+    D.tables.forEach(function(t){
+      h += '<tr><td class="txt"><b>' + esc(t.name) + '</b></td><td class="num">表</td><td class="num">' + t.rows.toLocaleString('en-US') + '</td><td class="num">' + t.columns.length + '</td><td class="long">' + esc(t.columns.map(function(c){ return c.name; }).join(', ')) + '</td></tr>';
+    });
+    D.views.forEach(function(v, i){
+      var n = v.name === 'v_order_review' ? '98,673' : '98,666';
+      var cols = v.name === 'v_order_review' ? 'order_id, review_score（每单只保留最新一条评价）' : 'order_id, customer_id, customer_unique_id, state, city, order_status, purchase_date, purchase_month, delivery_days, late_days, gmv, product_revenue, freight, n_items';
+      h += '<tr><td class="txt"><b>' + esc(v.name) + '</b></td><td class="num">视图</td><td class="num">' + n + '</td><td class="num">' + (i === 0 ? 2 : 14) + '</td><td class="long">' + esc(cols) + '</td></tr>';
+    });
+    $('#schemaTable').innerHTML = h + '</tbody>';
+  }
+
+  // ---------- SQL.js editor ----------
+  var db = null, sqlReady = false, sqlLoading = false;
+  var SAMPLE_SQL = {
+    topcat: "-- 热销品类 Top 8（商品收入，仅已完成订单）\nSELECT p.category_en,\n       COUNT(*) AS items_sold,\n       ROUND(SUM(it.price), 2) AS revenue,\n       ROUND(AVG(it.price), 2) AS avg_price\nFROM order_items it\nJOIN orders o ON o.order_id = it.order_id AND o.order_status = 'delivered'\nJOIN products p ON p.product_id = it.product_id\nGROUP BY p.category_en\nORDER BY revenue DESC\nLIMIT 8;",
+    late: "-- 各州延迟率（订单量 ≥ 100，在线试跑库抽样）\nSELECT c.state,\n       COUNT(*) AS orders,\n       ROUND(AVG(CASE WHEN o.late_days > 0 THEN 1.0 ELSE 0 END) * 100, 1) AS late_pct,\n       ROUND(AVG(o.delivery_days), 1) AS avg_days\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id\nWHERE o.order_status = 'delivered' AND o.late_days IS NOT NULL\nGROUP BY c.state\nHAVING COUNT(*) >= 100\nORDER BY late_pct DESC;",
+    monthly: "-- 月度 GMV（仅已完成订单）\nSELECT o.purchase_month AS month,\n       COUNT(DISTINCT o.order_id) AS orders,\n       ROUND(SUM(it.price + it.freight_value), 2) AS gmv\nFROM orders o\nJOIN order_items it ON it.order_id = o.order_id\nWHERE o.order_status = 'delivered'\nGROUP BY o.purchase_month\nORDER BY month;"
+  };
+
+  function setSqlStatus(text, cls){
+    $('#sqlStatus').textContent = text;
+    var d = $('#sqlDot'); d.className = 'dot ' + (cls || '');
+  }
+  function b64ToBytes(b64){
+    var bin = atob(b64), len = bin.length, out = new Uint8Array(len);
+    for (var i = 0; i < len; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function initSql(){
+    if (sqlReady || sqlLoading) return;
+    sqlLoading = true;
+    setSqlStatus('在线试跑库加载中…', 'wait');
+    if (typeof initSqlJs !== 'function' || !window.OLIST_DEMO_B64) { setSqlStatus('试跑库脚本未加载', ''); sqlLoading = false; return; }
+    initSqlJs({}).then(function(SQL){
+      db = new SQL.Database(b64ToBytes(window.OLIST_DEMO_B64));
+      sqlReady = true; sqlLoading = false;
+      setSqlStatus('在线试跑库就绪 · 8,000 单抽样', 'ok');
+      var btn = $('#btnRun'); btn.disabled = false;
+    }).catch(function(e){
+      sqlLoading = false; setSqlStatus('试跑库加载失败', '');
+      $('#edResult').innerHTML = '<div class="errbox">在线试跑库加载失败：' + esc(String(e && e.message || e)) + '</div>';
+    });
+  }
+  function runEditor(){
+    if (!sqlReady) {
+      if (sqlLoading) { setSqlStatus('试跑库还在加载，请稍等…', 'wait'); }
+      else initSql();
+      return;
+    }
+    var sql = $('#sqlEditor').value.trim();
+    if (!sql) { $('#edResult').innerHTML = '<div class="empty">编辑器是空的，先写一条 SELECT。</div>'; return; }
+    var t0 = performance.now();
+    try {
+      var res = db.exec(sql);
+      var ms = Math.max(1, Math.round(performance.now() - t0));
+      if (!res.length) {
+        $('#edResult').innerHTML = '<div class="empty">执行成功，没有返回结果集（如果是建表 / 插入，会修改当前浏览器会话里的试跑库）。</div>';
+        $('#edMeta').textContent = '执行成功 · ' + ms + ' ms'; return;
+      }
+      var r = res[res.length - 1];
+      var numeric = r.columns.map(function(_, c){ var hit = r.values.find(function(row){ return row[c] != null; }); return hit && typeof hit[c] === 'number'; });
+      var h = '<div class="tblwrap" style="border:1px solid var(--line-2);border-radius:8px"><table class="rtable"><thead><tr>' + r.columns.map(function(c, i){ return '<th class="' + (numeric[i] ? 'num' : 'txt') + '">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      r.values.forEach(function(row){
+        h += '<tr>' + row.map(function(v, i){
+          var txt = fmtNum(v); var cls = numeric[i] ? 'num' : 'txt'; if (!numeric[i] && String(txt).length > 26) cls = 'long';
+          return '<td class="' + cls + '">' + esc(txt) + '</td>';
+        }).join('') + '</tr>';
+      });
+      h += '</tbody></table></div><div class="res-note">在线试跑库（8,000 单抽样）返回 ' + r.values.length + ' 行 · ' + r.columns.length + ' 列 · ' + ms + ' ms。截断显示最多 300 行。' + (r.values.length > 300 ? ' 当前 ' + r.values.length + ' 行，仅显示前 300 行。' : '') + '</div>';
+      if (r.values.length > 300) { /* table already rendered; trim via DOM below */ }
+      $('#edResult').innerHTML = h;
+      if (r.values.length > 300) {
+        var tbody = $('#edResult tbody');
+        while (tbody.children.length > 300) tbody.removeChild(tbody.lastElementChild);
+      }
+      $('#edMeta').textContent = '返回 ' + r.values.length + ' 行 · ' + ms + ' ms';
+    } catch (err) {
+      $('#edResult').innerHTML = '<div class="errbox"><b>SQL 执行出错：</b>' + esc(String(err && err.message || err)) + '</div><div class="res-note">检查表名 / 字段名 / 引号；表结构可在左侧「表与视图」查看。' + (sql.indexOf('--') === 0 ? ' SQL 以注释开头时，确保注释后有 SELECT 语句。' : '') + '</div>';
+      $('#edMeta').textContent = '执行失败';
+    }
+  }
+  function tryQuery(q){
+    showView('editor');
+    $('#sqlEditor').value = q.sql;
+    if (sqlReady) { setTimeout(runEditor, 30); } else { initSql(); }
+  }
+  function showView(name){
+    $$('.tabs button[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view === name); });
+    $$('.view').forEach(function(v){ v.classList.toggle('on', v.id === 'v-' + name); });
+    if (name === 'editor') initSql();
+    if (name === 'lib' && window.__chart) { setTimeout(function(){ try { window.__chart.resize(); } catch(e){} }, 40); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---------- schema sidebar ----------
+  var schemaSel = 'orders';
+  function renderSchema(){
+    var list = D.tables.map(function(t){ return {name:t.name, n:t.rows, cols:t.columns, type:'表'}; });
+    var h = '';
+    list.forEach(function(t){
+      h += '<button type="button" class="sch-item' + (schemaSel === t.name ? ' on' : '') + '" data-t="' + esc(t.name) + '"><span style="font-family:var(--num);color:inherit;font-weight:700;font-size:12px">' + esc(t.name) + '</span><span>' + t.n.toLocaleString('en-US') + ' 行</span></button>';
+    });
+    h += '<div class="qgroup-title" style="margin:8px 4px 2px">视图</div>';
+    h += '<button type="button" class="sch-item' + (schemaSel === 'v_order_review' ? ' on' : '') + '" data-t="v_order_review"><span style="font-family:var(--num);color:inherit;font-weight:700;font-size:12px">v_order_review</span><span>98,673 行</span></button>';
+    h += '<button type="button" class="sch-item' + (schemaSel === 'v_order_value' ? ' on' : '') + '" data-t="v_order_value"><span style="font-family:var(--num);color:inherit;font-weight:700;font-size:12px">v_order_value</span><span>98,666 行</span></button>';
+    $('#schemaList').innerHTML = h;
+    $$('#schemaList .sch-item').forEach(function(b){ b.onclick = function(){ schemaSel = b.dataset.t; renderSchema(); renderSchemaCols(); }; });
+  }
+  function renderSchemaCols(){
+    if (!schemaSel) { $('#schemaCols').innerHTML = '<div class="t">字段</div><ul><li style="font-family:var(--sans);color:var(--muted);font-size:11px">点一张表或视图查看字段</li></ul>'; return; }
+    var cols;
+    if (schemaSel === 'v_order_review') cols = [{name:'order_id',type:'TEXT'},{name:'review_score',type:'INT'}];
+    else if (schemaSel === 'v_order_value') cols = 'order_id TEXT, customer_id TEXT, customer_unique_id TEXT, state TEXT, city TEXT, order_status TEXT, purchase_date TEXT, purchase_month TEXT, delivery_days REAL, late_days REAL, gmv REAL, product_revenue REAL, freight REAL, n_items INT'.split(', ').map(function(s){ var p = s.split(' '); return {name:p[0], type:p[1]}; });
+    else { var t = D.tables.find(function(x){ return x.name === schemaSel; }); cols = t ? t.columns : []; }
+    var h = '<div class="t">' + esc(schemaSel) + '<span>' + cols.length + ' 列</span></div><ul>' + cols.map(function(c){ return '<li><span>' + esc(c.name) + '</span><em>' + esc(c.type) + '</em></li>'; }).join('') + '</ul>';
+    $('#schemaCols').innerHTML = h;
+  }
+
+  // ---------- init ----------
+  function boot(){
+    renderChips(); renderList(); renderDetail(); renderData(); renderSchema(); renderSchemaCols();
+    $('#qSearch').addEventListener('input', function(e){ state.search = e.target.value; renderList(); });
+    $$('.tabs button[data-view]').forEach(function(b){ b.onclick = function(){ showView(b.dataset.view); }; });
+    $('#sqlEditor').value = SAMPLE_SQL.topcat;
+    $('#btnRun').onclick = runEditor;
+    $('#btnClear').onclick = function(){ $('#sqlEditor').value = ''; $('#sqlEditor').focus(); };
+    $('#btnCopySql').onclick = function(){ if (window.P) P.copy($('#sqlEditor').value); };
+    $$('.sampler').forEach(function(b){ b.onclick = function(){ var k = b.dataset.sample; $('#sqlEditor').value = SAMPLE_SQL[k] || SAMPLE_SQL.topcat; if (sqlReady) runEditor(); else initSql(); }; });
+    $('#sqlEditor').addEventListener('keydown', function(e){ if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runEditor(); } });
+    window.addEventListener('resize', function(){ if (window.__chart) { try { window.__chart.resize(); } catch(e){} } });
+    // background init for editor after first paint
+    setTimeout(initSql, 300);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</body>
+</html>
