@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABLab — 转化率涨了 7%，为什么结论是「先别全量」？ · 作品集</title>
+<link rel="stylesheet" href="../../shared/showcase.css">
+</head>
+<body>
+<header class="mast"><div class="in">
+  <a class="mk" href="../../../index.html"><span class="zh">作品集</span><span class="en">Selected Work</span></a>
+  <nav class="mnav"><a class="on" href="../../../index.html#works">作品</a><a class="" href="../../../index.html#directions">方向</a><a class="" href="../../../index.html#method">方法</a><a class="" href="../../../index.html#data">数据</a><a class="mback" href="../../../index.html">← 首页</a></nav>
+</div></header>
+<section class="chead"><div class="wrap">
+  <div class="crumbs"><a href="../../../index.html">作品集</a><i>/</i><a href="../../../roles/data/index.html">C · 数据分析 / 数据产品</a><i>/</i>C2 ABLab</div>
+  <div class="eyebrow">作品 C2 · 数据分析 / 数据产品 · 实验分析 · A/B 测试</div>
+  <h1>转化率涨了 7%，<br>为什么结论是「先别全量」？</h1>
+  <p class="lead">一次结算页「立减 2 元」的 A/B 实验：主指标显著提升，但页面加载速度同时显著变慢。完整走一遍实验设计、样本检查、主指标检验、分群、护栏、偷看模拟，最后给出「灰度 50% + 先修性能」的决策。</p>
+  <div class="meta"><span><b>数据</b>EXP-046：14 天、41,870 次会话（合成数据）</span><span><b>岗位</b>数据分析 / 数据产品</span><span><b>形式</b>实验分析报告 · 评审汇报 · 计算器表格 · Python 复算 · 在线工作台</span></div>
+</div></section>
+
+<section class="chero"><div class="wrap">
+  <div class="frame">
+    <div class="bar"><span class="u"><span class="dots"><i></i><i></i><i></i></span><b>ABLab · 在线工作台</b></span><a href="app.html">打开在线工作台 ↗</a></div>
+    <img src="previews/app.png" alt="ABLab 在线工作台界面">
+  </div>
+  <div class="cap">在线工作台界面截图 · C2 ABLab — 实验分析 · A/B 测试</div>
+  <div class="cfigs"><div class="cf"><b>41,870<small>次</small></b><span>实验会话（14 天）</span><i>对照组 20,965 / 实验组 20,905，50/50 分流</i></div><div class="cf"><b>+7.1<small>%</small></b><span>支付转化率相对提升</span><i>8.60% → 9.21%，绝对提升 +0.61 个百分点</i></div><div class="cf"><b>0.0277<small></small></b><span>主指标 p 值</span><i>z = 2.202，95% 置信区间 [+0.07, +1.16] 个百分点</i></div><div class="cf"><b>+18.3<small>ms</small></b><span>页面加载变慢（护栏）</span><i>418 → 436ms，p&lt;0.001，不能忽略</i></div></div>
+</div></section>
+
+<div class="wrap">
+  <div class="cmain">
+    <aside class="caside"><div class="sticky">
+      <div class="lbl">本页目录</div>
+      <a href="#bg">背景与问题</a>
+      <a href="#how">怎么做的</a>
+      <a href="#find">发现了什么</a>
+      <a href="#look">翻开看看</a>
+      <a href="#limit">边界与说明</a>
+      <a href="#files">文件与源数据</a>
+      <a class="applink" href="app.html">打开 A/B 实验工作台 →</a>
+    </div></aside>
+    <main>
+      <section class="csec" id="bg"><span class="k">01 — CONTEXT</span><h2>为什么做这件作品</h2><p class="lead-p">产品经理提议：在结算页主按钮上加「立减 2 元」，看能不能提高支付转化率。实验跑了 14 天，数据出来了，团队需要有人回答：这个功能到底能不能全量上线？</p><p class="">「显著」只说明差异不太可能来自运气，不等于可以上线。还要看实验本身是否健康、是不是只有某类用户受益、有没有伤害其他指标，以及如果中途偷看会怎样。</p></section>
+      <section class="csec" id="how"><span class="k">02 — APPROACH</span><h2>怎么做的</h2><div class="csteps"><div class="cstep"><span class="no">01</span><div><h3>先定假设、主指标和护栏</h3><p>主指标：支付转化率；护栏：页面加载时长、客单价、退款率。两组按 50/50 随机分流，计划跑满 14 天，不中途宣布结果。</p></div></div><div class="cstep"><span class="no">02</span><div><h3>检查实验健康度（SRM）</h3><p>看两组样本量是否接近计划比例：χ²=0.086，p=0.77，没有样本比例失衡，实验可以继续分析。</p></div></div><div class="cstep"><span class="no">03</span><div><h3>检验主指标与分群</h3><p>双比例 z 检验：8.60%（1,803 / 20,965）vs 9.21%（1,926 / 20,905），差 +0.61 个百分点，z=2.202，p=0.0277，95% 置信区间 [+0.07, +1.16] 个百分点；贝叶斯近似 P(实验组优于对照组)=98.6%。再按新老客拆开看。</p></div></div><div class="cstep"><span class="no">04</span><div><h3>检查护栏、模拟偷看、给出决策</h3><p>护栏用 Welch t 检验；逐日累计 p 值模拟「每天偷看一次会怎样」；把所有证据写成决策：灰度 50% + 性能修复，再核算补贴的投入产出。</p></div></div></div></section>
+      <section class="csec" id="find"><span class="k">03 — FINDINGS</span><h2>发现了什么</h2><div class="cfind"><div><h3>主指标显著，但只是刚过线</h3><p>支付转化率从 8.60% 升到 9.21%，相对提升 7.1%，p=0.0277，置信区间下界只有 +0.07 个百分点。效果是真的，但很薄；新客提升 17.8%（p&lt;0.001），老客反而下降 1.4%（p=0.748，不显著）——增量主要来自新客。</p></div><div class="ev"><div><b>+7.1%<small></small></b><span>支付转化率相对提升</span></div><div><b>+17.8%<small></small></b><span>新客转化提升（老客 −1.4%）</span></div></div></div><div class="cfind"><div><h3>护栏指标亮了红灯</h3><p>客单价（86.03 → 86.07，p=0.973）和退款率（1.66% → 1.71%，p=0.907）没有显著变化；但页面加载时长从 418ms 增到 436ms，变慢 18.3ms（p&lt;0.001，显著变差）。这是不能直接全量的直接原因。</p></div><div class="ev"><div><b>+18.3ms<small></small></b><span>页面加载变慢（p&lt;0.001）</span></div><div><b>418 → 436ms<small></small></b><span>对照组 → 实验组</span></div></div></div><div class="cfind"><div><h3>偷看会让结论变得很危险</h3><p>模拟每天做一次 z 检验：第 3 天累计 p 值已经到 0.014（看起来「显著，可以上线」），第 8 天又回到 0.054（看起来「没效果」）。如果没有跑满计划天数，很容易在错误的时间点做错误的决定。生产环境可以用序贯检验或 CUPED 降低方差。</p></div><div class="ev"><div><b>Day 3 · p=0.014<small></small></b><span>偷看时的「假胜利」</span></div><div><b>Day 8 · p=0.054<small></small></b><span>同一实验的「假失败」</span></div></div></div><blockquote class="cquote">决策不是「显著就全量」，而是灰度 50% + 修复性能 + 核算补贴 ROI：主指标 +7.1% 只刚过线，护栏加载时长显著变差。<small>实验分析报告 · 决策建议</small></blockquote></section>
+      <section class="csec" id="look"><span class="k">04 — INSIDE</span><h2>翻开看看</h2><div class="cgal"><figure><div class="im " data-cap="分析报告 · 结论摘要 · 显著，但还不能直接全量：主指标、护栏与建议一页看完"><img src="report_pages/page_02.png" alt="分析报告 · 结论摘要 · 显著，但还不能直接全量：主指标、护栏与建议一页看完"></div><figcaption><b>分析报告 · 结论摘要</b><span>显著，但还不能直接全量：主指标、护栏与建议一页看完</span></figcaption></figure><figure><div class="im chart" data-cap="主指标：支付转化率 · 8.60% → 9.21%，差 +0.61 个百分点"><img src="charts/c_main.png" alt="主指标：支付转化率 · 8.60% → 9.21%，差 +0.61 个百分点"></div><figcaption><b>主指标：支付转化率</b><span>8.60% → 9.21%，差 +0.61 个百分点</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 护栏指标 · 退款率、客单价无显著变化；加载时长 +18.3ms 显著变差"><img src="report_pages/page_06.png" alt="分析报告 · 护栏指标 · 退款率、客单价无显著变化；加载时长 +18.3ms 显著变差"></div><figcaption><b>分析报告 · 护栏指标</b><span>退款率、客单价无显著变化；加载时长 +18.3ms 显著变差</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 偷看模拟 · 每天看一次 p 值：Day 3 是 0.014，Day 8 是 0.054"><img src="report_pages/page_07.png" alt="分析报告 · 偷看模拟 · 每天看一次 p 值：Day 3 是 0.014，Day 8 是 0.054"></div><figcaption><b>分析报告 · 偷看模拟</b><span>每天看一次 p 值：Day 3 是 0.014，Day 8 是 0.054</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 分群拆解 · 新用户 +17.8%，老用户 −1.4%（不显著）"><img src="report_pages/page_05.png" alt="分析报告 · 分群拆解 · 新用户 +17.8%，老用户 −1.4%（不显著）"></div><figcaption><b>分析报告 · 分群拆解</b><span>新用户 +17.8%，老用户 −1.4%（不显著）</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 决策与复盘 · 灰度 50% + 性能优化；先修复再放量"><img src="report_pages/page_09.png" alt="分析报告 · 决策与复盘 · 灰度 50% + 性能优化；先修复再放量"></div><figcaption><b>分析报告 · 决策与复盘</b><span>灰度 50% + 性能优化；先修复再放量</span></figcaption></figure></div></section>
+      <section class="csec" id="limit"><span class="k">05 — SCOPE</span><h2>边界与说明</h2><div class="climit"><b>数据与适用范围</b>EXP-046 为按真实统计流程生成的合成数据（固定随机种子）；z 检验、置信区间、Welch t、SRM、偷看模拟为真实计算，Python 脚本、Excel 与报告三方数字一致。真实业务需要用实际埋点数据重跑。</div></section>
+      <section class="csec" id="files"><span class="k">06 — FILES</span><div class="cassets">
+        <h3>附：文件与源数据</h3>
+        <p class="hint">以下文件仅作复核与取用，不影响在线浏览。</p>
+        <div class="alist"><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/AB实验分析报告_EXP-046.docx" download>AB实验分析报告_EXP-046.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/AB实验分析报告_EXP-046.pdf" download>AB实验分析报告_EXP-046.pdf</a></span></div><div class="arow"><span class="ty">EXCEL</span><span><a href="deliverables/AB实验计算器与结果表.xlsx" download>AB实验计算器与结果表.xlsx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/AB实验评审汇报.pdf" download>AB实验评审汇报.pdf</a></span></div><div class="arow"><span class="ty">PPT</span><span><a href="deliverables/AB实验评审汇报.pptx" download>AB实验评审汇报.pptx</a></span></div><div class="arow"><span class="ty">实验数据</span><span><a href="data/experiment_exp046.csv" download>data/experiment_exp046.csv</a></span></div><div class="arow"><span class="ty">复算脚本</span><span><a href="analysis/ab_stats.py" download>analysis/ab_stats.py</a></span></div><div class="arow"><span class="ty">复算输出</span><span><a href="analysis/ab_stats_output.txt" download>analysis/ab_stats_output.txt</a></span></div><div class="arow"><span class="ty">在线工作台</span><span><a href="app.html">打开 A/B 实验工作台</a></span></div></div>
+        <div class="zipline">整套文件：<a href="deliverables/C2_ABLab_整套交付包.zip" download>C2_ABLab_整套交付包.zip</a></div>
+      </div></section>
+    </main>
+  </div>
+  <nav class="pn"><a href="../../data/metriclens/index.html"><div class="s">← 上一件 · C1</div><div class="t">MetricLens — 销售额涨了 52%，利润为什么没跟上？</div></a><a class="n" href="../../data/sqlens/index.html"><div class="s">下一件 · C3 →</div><div class="t">SQLens — 用 24 条 SQL，把 9.9 万单电商拆开看</div></a></nav>
+</div>
+<footer class="mfoot"><div class="wrap">
+  <div class="top">
+    <div class="wm">作品集<small>ROLE-BASED WORK · 2026</small></div>
+    <div class="mlinks"><a href="../../../roles/ai-pm/index.html">A AI 产品经理</a> · <a href="../../../roles/ux-research/index.html">B 用户研究 / 市场调研</a> · <a href="../../../roles/data/index.html">C 数据分析 / 数据产品</a> · <a href="../../../roles/ops/index.html">D AI 产品运营 / 增长运营</a> · <a href="../../../roles/marketing/index.html">E 市场策划 / 品牌营销</a> · <a href="../../../index.html">首页</a></div>
+  </div>
+  <div>按 5 个岗位、654 条真实招聘要求做的 12 件作品。能拿到真实开源数据的就用真实数据；拿不到的，用固定随机种子的合成数据把方法跑通，并在页面、报告与表格里明确标注。所有统计、模型与表格计算均可复核。</div>
+  <div class="row"><span>AI 产品经理 · 用户研究 / 市场调研 · 数据分析 / 数据产品 · AI 产品运营 / 增长运营 · 市场策划 / 品牌营销</span><span><a href="../../../index.html">回到首页 ↑</a></span></div>
+</div></footer>
+<div class="lb" id="lb"><button class="x" aria-label="关闭">×</button><img alt=""><div class="cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cp=lb.querySelector('.cap');
+  document.querySelectorAll('.cgal .im').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      if(el.classList.contains('chart')){ window.open(i.src,'_blank'); return; }
+      im.src=i.src; cp.textContent=el.dataset.cap||''; lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(e){ if(e.target!==im) lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
