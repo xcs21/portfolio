@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrandPulse · 品牌声量、情感与竞品监测看板 — 市场策划 / 品牌营销作品</title>
+<link rel="stylesheet" href="../../shared/product.css">
+<style>
+:root{--pc:#a4317a;--pc-soft:#f6e3ef;--pc-line:#e6c3d9}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpis.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hact .tag.pc{background:#f6e3ef;color:#a4317a}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.two.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.topics{display:flex;flex-direction:column;gap:0}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 64px 52px;gap:8px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line-2);font-size:12.5px;cursor:pointer;border-radius:7px}
+.trow:hover{background:var(--panel-2)}
+.trow.on{background:var(--pc-soft)}
+.trow b{font-weight:600;display:block;line-height:1.4}
+.trow .m{font-family:var(--num);text-align:right;font-size:12px}
+.trow .ng{font-family:var(--num);text-align:right;font-size:12px;color:var(--red)}
+.trow small{display:block;color:var(--muted);font-size:10.5px}
+.tquote{background:var(--panel-2);border-left:2px solid var(--pc);border-radius:0 10px 10px 0;padding:10px 13px;font-size:13px;line-height:1.75;color:var(--ink-2);margin-top:10px}
+.tquote small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.alert{border:1px solid var(--line);border-left:3px solid var(--pc);border-radius:0 11px 11px 0;background:var(--panel);padding:11px 14px;margin-bottom:9px}
+.alert.bad{border-left-color:var(--red)}
+.alert.warn{border-left-color:var(--amber)}
+.alert.ok{border-left-color:var(--green)}
+.alert .ah{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.alert b{font-family:var(--serif);font-size:14px}
+.alert p{margin:0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.alert .ev{font-family:var(--num);font-size:11px;color:var(--muted);margin-top:4px;display:block}
+.tl{position:relative;padding-left:18px;border-left:2px solid var(--pc-line);margin-left:4px}
+.tl-i{position:relative;padding:0 0 13px 4px;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.tl-i:last-child{padding-bottom:0}
+.tl-i::before{content:'';position:absolute;left:-25px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--pc);border:2px solid var(--bg)}
+.tl-i.bad::before{background:var(--red)}
+.tl-i.ok::before{background:var(--green)}
+.tl-i b{color:var(--ink)}
+.tl-i .d{font-family:var(--num);font-weight:700;color:var(--pc);margin-right:6px}
+.tl-i.bad .d{color:var(--red)}
+.acts{counter-reset:act}
+.act{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line-2)}
+.act:last-child{border-bottom:0}
+.act .n{counter-increment:act;flex:none;width:23px;height:23px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-family:var(--num);font-size:11.5px;font-weight:700;margin-top:1px}
+.act b{display:block;font-size:13px}
+.act p{margin:2px 0 0;font-size:12px;line-height:1.7;color:var(--ink-2)}
+.act .own{font-size:10.5px;color:var(--pc);font-weight:600;margin-top:3px;display:block}
+.mdbox{background:#1a1813;color:#f1eadb;border-radius:12px;padding:14px 16px;font-size:11.5px;line-height:1.75;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;max-height:430px;overflow:auto;margin:0}
+@media(max-width:1080px){.two,.two.eq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.kpis.five,.kpis.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="../../shared/app-skin.css">
+</head>
+<body>
+<header class="pbar">
+  <span class="mk">BP</span>
+  <div class="nm">BrandPulse<small>品牌声量 · 情感与话题 · 竞品对标 · 舆情预警与行动</small></div>
+  <span class="pill">市场策划 / 品牌营销 · 作品 E2</span>
+  <span class="sp"></span>
+  <span class="crumb"><a href="../../../roles/marketing/index.html">← 市场策划 / 品牌营销 方向页</a> &nbsp;·&nbsp; <a href="../../../index.html">作品集</a></span>
+</header>
+
+<main class="pwrap">
+  <div class="phead">
+    <div>
+      <div class="eyebrow">E2 · 品牌声量监测 · 声量、情感、竞品与预警</div>
+      <h1>BrandPulse · 声量涨了，不代表品牌赢了</h1>
+      <p>用虚构茶饮品牌「山野茶饮」春季新品上市前后 84 天、5 个品牌、205,057 条提及（自品牌 66,062 条，合成数据），把品牌监测做成四步：看声量趋势 → 读情感与话题 → 和 4 个竞品对标 → 触发预警并给出动作。</p>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button data-view="overview" class="on">声量总览</button>
+    <button data-view="topics">情感与话题</button>
+    <button data-view="compete">竞品对标</button>
+    <button data-view="action">预警与行动</button>
+  </nav>
+
+  <!-- ================= 声量总览 ================= -->
+  <section class="view on" id="v-overview">
+    <div class="kpis five" id="ovKpis"></div>
+    <div class="card mb">
+      <div class="card-hd"><h3>日度声量趋势 · 山野茶饮（按情感堆叠）vs 竞品合计</h3><span class="r">2027-02-01 → 2027-04-25 · 84 天</span></div>
+      <div class="chart" id="chTrend" style="height:330px"></div>
+      <p class="note" id="trendNote"></p>
+    </div>
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>声量份额（SOV）</h3><span class="r">5 品牌总声量 205,057 条</span></div>
+        <div class="chart" id="chSov" style="height:280px"></div>
+        <p class="note">SOV = 该品牌提及量 ÷ 5 个品牌提及总量。山野茶饮以 32.2% 排第 1，是第 2 名溪山茶集（20.3%）的 1.59 倍——但份额是上市战役打出来的，战役结束后能否守住要看常态化内容。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>品牌声量与口碑一览</h3><span class="r">竞品净情感为抽样估算</span></div>
+        <div class="tscroll"><table class="tbl" id="tblBrands"></table></div>
+        <p class="note" style="margin-top:8px">「后 4 周 vs 前 4 周」= 第 9–12 周声量相对第 1–4 周的变化：山野茶饮 +202.5%（新品上市 + 挑战赛）；一叶知春 +48.3%（4 月初上新）；其余三家基本持平。净情感 = (正面 − 负面) ÷ 总声量。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>渠道声量结构 · 每个渠道的情绪不一样</h3><span class="r">提及量按情感堆叠 · 6 个渠道</span></div>
+      <div class="chart" id="chChannel" style="height:290px"></div>
+      <p class="note" id="channelNote"></p>
+    </div>
+  </section>
+
+  <!-- ================= 情感与话题 ================= -->
+  <section class="view" id="v-topics">
+    <div class="kpis four" id="sentKpis"></div>
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>话题地图：声量 × 负面率</h3><span class="r">点气泡或右侧话题看原声 · 气泡越大 = 提及越多</span></div>
+        <div class="chart" id="chTopics" style="height:340px"></div>
+        <p class="note">右上角 = 声量大且负面高 → 优先处理（上市缺货/排队就在那里）；右下 = 声量小但负面极高 → 苗头问题（黄牛代购）；左上 = 声量大且负面低 → 品牌资产，继续加码（新品、话题、颜值）。话题为多标签聚类：同一条提及可同时归入多个话题，因此各话题提及数之和大于总声量 66,062 条。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>话题明细与原声</h3><span class="r">点一行看用户原话</span></div>
+        <div class="topics" id="topicList" style="max-height:300px;overflow:auto"></div>
+        <div id="topicQuote"></div>
+      </div>
+    </div>
+    <div class="two eq mb">
+      <div class="card">
+        <div class="card-hd"><h3>负面驱动因素 · 用户在骂什么</h3><span class="r">占全部负面提及比例 · 对比上一周期（pp）</span></div>
+        <div class="chart" id="chDrivers" style="height:310px"></div>
+        <p class="note">读法：柱长 = 该原因占负面提及的比例，标签是相对上一周期的百分点变化（红色 = 变多）。<b>缺货/售罄（24%，+11pp）+ 排队久（19%，+6pp）合计 43%</b>——这不是产品问题，是上市首周供给与履约问题；「口感偏甜」14% 才是产品/配方要听的。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>头部内容 · 谁在定义这场讨论</h3><span class="r">监测期互动量 Top 10 帖子</span></div>
+        <div class="tscroll"><table class="tbl" id="tblPosts"></table></div>
+        <p class="note" style="margin-top:8px"><b>4 条负面/争议内容里有 2 条是「缺货」、1 条是「黄牛杯套」</b>：负面声量的放大器往往不是普通用户，而是有粉丝的博主与投诉搬运号。回应要快、要具体（补货时间表 / 抽签规则），不要只发「感谢关注」。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 竞品对标 ================= -->
+  <section class="view" id="v-compete">
+    <div class="kpis four" id="compKpis"></div>
+    <div class="card mb">
+      <div class="card-hd"><h3>周度声量份额趋势 · 战役期之外还剩多少？</h3><span class="r">每周 5 品牌声量份额（%）· 12 周</span></div>
+      <div class="chart" id="chShareTrend" style="height:330px"></div>
+      <p class="note" id="shareNote"></p>
+    </div>
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>品牌健康度雷达</h3><span class="r">5 个维度 · 0–100 分（示例评分）</span></div>
+        <div class="chart" id="chRadar" style="height:340px"></div>
+        <p class="note" id="radarNote"></p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>竞品对比明细</h3><span class="r">声量 / 份额 / 增长 / 口碑 / 主打话题</span></div>
+        <div class="tscroll"><table class="tbl" id="tblComp"></table></div>
+        <p class="note" style="margin-top:8px">看竞品不要只看「谁声量大」：一叶知春声量排第 4，但后 4 周 +48.3%、净情感只有 +21pt，是典型的「靠上新冲声量、口碑没接住」；溪山茶集声量只排第 2，但净情感 +36pt 最高，是口碑最稳的对手。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>从竞品那里拿走的三个判断</h3></div>
+      <div class="g3" id="compTakeaways"></div>
+    </div>
+  </section>
+
+  <!-- ================= 预警与行动 ================= -->
+  <section class="view" id="v-action">
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>舆情预警 · 规则自动扫描 84 天</h3><span class="r">规则：单日声量 ≥ 800 且负面率 ≥ 16% 连续成事件；周环比恶化；竞品异动</span></div>
+        <div id="alerts"></div>
+        <p class="note">监测不能只做事后报告：给每条预警配「触发条件 → 证据 → 建议动作 → 处理时限」，市场、公关、供应链才知道什么时候该出手。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>事件回放 · 这次上市到底发生了什么</h3><span class="r">从数据自动定位关键节点</span></div>
+        <div class="tl" id="timeline"></div>
+      </div>
+    </div>
+    <div class="card mb">
+      <div class="card-hd"><h3>下一步行动建议 · 每条都对得回上面的数据</h3><span class="r">按优先级排序 · 含负责团队与验证指标</span></div>
+      <div class="acts" id="actions"></div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>品牌声量周报草稿（自动生成）</h3><span class="r">可复制 / 下载 .md</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><button class="btn sm" id="btnCopyRep">复制 Markdown</button><button class="btn sm pri" id="btnDlRep">下载 .md</button></div>
+      <pre class="mdbox" id="repBox"></pre>
+    </div>
+  </section>
+
+  <div class="srcfoot">
+    <b>数据声明：</b>本页「山野茶饮」及其 4 个竞品名称、5 品牌声量 / 情感 / 渠道 / 话题 / 达人帖 / 健康度评分均为<b>合成数据</b>（固定随机种子按设定的上市节奏与情感曲线生成），不代表任何真实品牌的市场表现；竞品声量为模拟值。所有日度趋势、SOV、周度份额、话题负面率、事件预警区间、周报文字均由合成数据在浏览器端实时计算。<br>
+    方法参照：社媒聆听（Social Listening）与 Share of Voice · 净情感值 Net Sentiment · 话题聚类与多标签口径 · 危机预警阈值分级（公开品牌公关实践）。真实项目需接入舆情服务商并做去重、水军识别、情绪标注一致性校验与竞品同名消歧。
+  </div>
+</main>
+
+<script src="data/brandpulse.js"></script>
+<script src="../../shared/echarts.min.js"></script>
+<script src="../../shared/p.js"></script>
+<script>
+const BP = window.BP, $ = P.$, $$ = P.$$;
+const D = BP.daily, W = BP.weeks, T = BP.totals, HEALTH = BP.health, BRANDS = BP.meta.brands, COLORS = BP.meta.colors;
+const state = { topic: 0, charts: {}, init: {} };
+const fmt = P.fmt, pct = (a, b) => (a / b * 100), p1 = v => v.toFixed(1) + '%';
+const selfD = D.map(r => ({ d: r.d, n: r['山野茶饮'], pos: r.pos, neg: r.neg, neu: r.neu, comp: BRANDS.slice(1).reduce((s, b) => s + r[b], 0) }));
+const SELF = HEALTH.find(h => h.self), TOTAL5 = HEALTH.reduce((s, h) => s + h.n, 0);
+const NEG = T.neg, POS = T.pos, NEU = T.neu, NET = (POS - NEG) / T.n * 100;
+
+/* ================= 总览 ================= */
+function renderOverview() {
+  const peak = selfD.reduce((a, r) => r.n > a.n ? r : a, selfD[0]);
+  const worstPeak = selfD.filter(r => r.n >= 800).reduce((a, r) => r.neg / r.n > a.neg / a.n ? r : a, selfD[0]);
+  const first4 = W.slice(0, 4).reduce((s, w) => s + w['山野茶饮'], 0), last4 = W.slice(8, 12).reduce((s, w) => s + w['山野茶饮'], 0);
+  const kpis = [
+    ['监测期总声量', fmt(T.n), `84 天 · 5 品牌合计 ${fmt(TOTAL5)} 条`],
+    ['净情感值', (NET >= 0 ? '+' : '') + NET.toFixed(1) + ' pt', `正面 ${p1(pct(POS, T.n))} − 负面 ${p1(pct(NEG, T.n))}`],
+    ['负面提及占比', p1(pct(NEG, T.n)), `${fmt(NEG)} 条负面；峰值日 ${worstPeak.d.slice(5)} ${p1(pct(worstPeak.neg, worstPeak.n))}`],
+    ['声量份额 SOV', p1(pct(SELF.n, TOTAL5)), `第 1 名 · 是第 2 名（溪山茶集）的 ${(SELF.n / HEALTH[1].n).toFixed(2)} 倍`],
+    ['头部内容互动量', fmt(BP.posts.reduce((s, p) => s + p.engagement, 0)), 'Top 10 帖子互动合计 · 声量峰值 ' + fmt(peak.n) + ' 条']
+  ];
+  $('#ovKpis').innerHTML = kpis.map((k, i) => `<div class="kpi ${i === 3 ? 'acc' : ''}"><div class="k">${k[0]}</div><div class="v" style="font-size:${String(k[1]).length > 7 ? 21 : 26}px">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  // trend
+  const c = state.charts.trend || (state.charts.trend = P.chart('chTrend'));
+  c.setOption({ ...P.baseOpt(), color: ['#2f9e8f', '#c9c2b2', '#b23a30', '#6b6455'], grid: { left: 52, right: 20, top: 36, bottom: 34 }, legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11 } }, tooltip: { trigger: 'axis', formatter: p => { const i = p[0].dataIndex, r = selfD[i]; return `<b>${r.d}</b><br>山野茶饮：${fmt(r.n)} 条（正面 ${fmt(r.pos)} · 中性 ${fmt(r.neu)} · 负面 ${fmt(r.neg)}，负面率 ${pct(r.neg, r.n).toFixed(1)}%）<br>竞品合计：${fmt(r.comp)} 条`; } }, xAxis: { type: 'category', data: selfD.map(r => r.d.slice(5)), axisLine: { lineStyle: { color: '#d6cfbf' } }, axisLabel: { color: '#837c6b', fontSize: 10, interval: 6 } }, yAxis: { type: 'value', axisLabel: { color: '#837c6b' }, splitLine: { lineStyle: { color: '#ece6d9' } } }, series: [
+    { name: '正面', type: 'bar', stack: 's', barWidth: '62%', data: selfD.map(r => r.pos), itemStyle: { color: '#2f9e8f' } },
+    { name: '中性', type: 'bar', stack: 's', data: selfD.map(r => r.neu), itemStyle: { color: '#cfc8b9' } },
+    { name: '负面', type: 'bar', stack: 's', data: selfD.map(r => r.neg), itemStyle: { color: '#b23a30' } },
+    { name: '竞品合计', type: 'line', symbol: 'none', smooth: true, lineStyle: { width: 2, color: '#6b6455', type: 'dashed' }, itemStyle: { color: '#6b6455' }, data: selfD.map(r => r.comp), markLine: { silent: true, symbol: 'none', lineStyle: { color: '#a4317a', type: 'dashed', width: 1.3 }, label: { formatter: '03-08 上市', fontSize: 10, color: '#a4317a', position: 'insideEndTop' }, data: [{ xAxis: 35 }] } }
+  ] });
+  $('#trendNote').innerHTML = `<b>怎么读：</b>上市前（02-01 → 03-07）日均声量约 300 条、负面率 11–12%；<b>03-08 上市当天冲到 ${fmt(peak.n)} 条</b>，但负面同步升到 20.3%，<b>03-09 达到峰值 26.2%</b>（缺货、排队）；此后随着补货与话题赛推进，负面率回落到 10% 左右。04-19 战役结束后，最后一周声量跌回 2,520 条（SOV 19.0%）——这是下一个要接的问题。`;
+  // SOV donut
+  const sorted = [...HEALTH].sort((a, b) => b.n - a.n);
+  const c2 = state.charts.sov || (state.charts.sov = P.chart('chSov'));
+  c2.setOption({ ...P.baseOpt(), tooltip: { trigger: 'item', formatter: p => `<b>${p.name}</b><br>${fmt(p.value)} 条 · ${p.percent}%` }, legend: { orient: 'vertical', right: 6, top: 'middle', itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 11 } }, series: [{ type: 'pie', radius: ['50%', '74%'], center: ['38%', '50%'], avoidLabelOverlap: true, label: { show: false }, itemStyle: { borderColor: '#fffdf8', borderWidth: 2 }, emphasis: { label: { show: true, formatter: '{b}\n{d}%', fontSize: 12 } }, data: sorted.map(h => ({ name: h.name, value: h.n, itemStyle: { color: h.color } })) }] });
+  // brand table
+  $('#tblBrands').innerHTML = `<tr><th>品牌</th><th class="n">总声量</th><th class="n">SOV</th><th class="n">后 4 周 vs 前 4 周</th><th class="n">净情感</th><th>状态</th></tr>` + [...HEALTH].sort((a, b) => b.n - a.n).map(h => `<tr class="${h.self ? 'hl' : ''}"><td><span class="dot" style="background:${h.color}"></span><b>${h.name}</b></td><td class="n">${fmt(h.n)}</td><td class="n"><b>${p1(h.sov * 100)}</b></td><td class="n" style="color:${h.growth >= 0.1 ? 'var(--green)' : h.growth < 0 ? 'var(--red)' : 'var(--ink)'}">${h.growth >= 0 ? '+' : '−'}${Math.abs(h.growth * 100).toFixed(1)}%</td><td class="n">${h.netSent >= 0 ? '+' : '−'}${Math.abs(h.netSent * 100).toFixed(1)} pt</td><td>${h.self ? '<span class="tag pc">本品牌</span>' : (h.growth > 0.3 ? '<span class="tag warn">新上量</span>' : '')}</td></tr>`).join('');
+  // channels
+  const chs = BP.channels;
+  const c3 = state.charts.channel || (state.charts.channel = P.chart('chChannel'));
+  c3.setOption({ ...P.baseOpt(), grid: { left: 130, right: 56, top: 30, bottom: 26 }, legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11 } }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const x = chs[p[0].dataIndex]; return `<b>${x.name}</b><br>提及 ${fmt(x.n)}（${p1(x.share * 100)}）<br>正面 ${fmt(x.pos)} · 中性 ${fmt(x.neu)} · 负面 ${fmt(x.neg)}<br>负面率 ${p1(pct(x.neg, x.n))}`; } }, xAxis: { type: 'value', axisLabel: { color: '#837c6b', formatter: v => v >= 1000 ? (v / 1000) + 'K' : v }, splitLine: { lineStyle: { color: '#ece6d9' } } }, yAxis: { type: 'category', inverse: true, data: chs.map(x => x.name), axisLabel: { color: '#494538', fontSize: 11.5 }, axisLine: { lineStyle: { color: '#d6cfbf' } } }, series: [{ name: '正面', type: 'bar', stack: 'c', barWidth: 15, itemStyle: { color: '#2f9e8f' }, data: chs.map(x => x.pos) }, { name: '中性', type: 'bar', stack: 'c', itemStyle: { color: '#cfc8b9' }, data: chs.map(x => x.neu) }, { name: '负面', type: 'bar', stack: 'c', itemStyle: { color: '#b23a30', borderRadius: [0, 3, 3, 0] }, data: chs.map(x => x.neg), label: { show: true, position: 'right', fontSize: 10.5, color: '#494538', formatter: p => { const x = chs[p.dataIndex]; return p1(pct(x.neg, x.n)) + ' 负面'; } } }] });
+  const worst = [...chs].sort((a, b) => b.neg / b.n - a.neg / a.n)[0], best = [...chs].sort((a, b) => a.neg / a.n - b.neg / b.n)[0];
+  $('#channelNote').innerHTML = `<b>渠道差异比总量更有用：</b>微博声量最大（${fmt(chs[0].n)} 条、${p1(chs[0].share * 100)}），但也是负面发酵的主场；<b>${worst.name}</b> 负面率最高（${p1(pct(worst.neg, worst.n))}），是投诉与售后问题，应转给客服 / 品控逐条闭环；<b>${best.name}</b> 负面率仅 ${p1(pct(best.neg, best.n))}，是品牌资产与内容种草的主阵地。`;
+}
+
+/* ================= 情感与话题 ================= */
+function renderTopics() {
+  const first4Neg = W.slice(0, 4).reduce((s, w) => s + w.neg, 0) / W.slice(0, 4).reduce((s, w) => s + w['山野茶饮'], 0);
+  const last4Neg = W.slice(8, 12).reduce((s, w) => s + w.neg, 0) / W.slice(8, 12).reduce((s, w) => s + w['山野茶饮'], 0);
+  const k = [['正面提及', p1(pct(POS, T.n)), fmt(POS) + ' 条 · 好评集中在产品与颜值'], ['中性提及', p1(pct(NEU, T.n)), fmt(NEU) + ' 条 · 测评 / 资讯 / 讨论'], ['负面提及', p1(pct(NEG, T.n)), fmt(NEG) + ' 条 · 后 4 周 ' + p1(last4Neg * 100) + ' vs 前 4 周 ' + p1(first4Neg * 100)], ['净情感值', (NET >= 0 ? '+' : '') + NET.toFixed(1) + ' pt', '后 4 周 ' + ((W.slice(8, 12).reduce((s, w) => s + w.pos, 0) - W.slice(8, 12).reduce((s, w) => s + w.neg, 0)) / W.slice(8, 12).reduce((s, w) => s + w['山野茶饮'], 0) * 100).toFixed(1) + ' pt · 口碑在恢复']];
+  $('#sentKpis').innerHTML = k.map((x, i) => `<div class="kpi ${i === 2 ? 'acc' : ''}"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  const TL = BP.topics.list;
+  if (!state.init.topics) {
+    state.init.topics = true;
+    const c = state.charts.topics = P.chart('chTopics');
+    const maxN = Math.max(...TL.map(t => t.n));
+    c.setOption({ ...P.baseOpt(), grid: { left: 58, right: 44, top: 28, bottom: 46 }, tooltip: { formatter: p => { const t = TL[p.dataIndex]; return `<b>${t.name}</b><br>提及 ${fmt(t.n)} 条 · 负面率 ${p1(t.neg * 100)} · 正面率 ${p1(t.pos * 100)}<br>主阵地：${t.ch}<br><span style="opacity:.85">“${t.quote}”</span>`; } }, xAxis: { type: 'value', name: '负面率 %', nameLocation: 'middle', nameGap: 26, nameTextStyle: { fontSize: 11, color: '#837c6b' }, axisLabel: { color: '#837c6b', formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ece6d9' } } }, yAxis: { type: 'value', name: '提及量（条）', nameTextStyle: { fontSize: 11, color: '#837c6b' }, axisLabel: { color: '#837c6b', formatter: v => v >= 1000 ? (v / 1000) + 'K' : v }, splitLine: { lineStyle: { color: '#ece6d9' } } }, series: [{ type: 'scatter', symbolSize: d => 9 + Math.sqrt(d[2]) / 5.5, data: TL.map((t, i) => ({ value: [+(t.neg * 100).toFixed(1), t.n, t.n], name: t.name })), itemStyle: { color: p => { const t = TL[p.dataIndex]; return t.neg >= 0.45 ? '#b23a30' : t.neg >= 0.2 ? '#c58b5c' : '#2f9e8f'; }, opacity: .8, borderColor: '#fffdf8', borderWidth: 1.5 }, label: { show: true, position: 'right', distance: 7, fontSize: 11, color: '#3B3832', formatter: p => { const t = TL[p.dataIndex]; return (t.n >= 8000 || t.name === '上市缺货 / 排队' || t.name === '口感偏甜 / 奶盖太厚') ? t.name : ''; } }, labelLayout: { hideOverlap: true }, emphasis: { label: { show: true } }, markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: '#c9c2b2', width: 1 }, label: { formatter: '整体负面率 12.8%', fontSize: 10, color: '#837c6b' }, data: [{ xAxis: +(NEG / T.n * 100).toFixed(1) }] } }] });
+    c.on('click', p => { state.topic = p.dataIndex; renderTopicList(); renderTopicQuote(); });
+    // drivers
+    const cd = state.charts.drivers = P.chart('chDrivers');
+    const dr = BP.drivers;
+    cd.setOption({ ...P.baseOpt(), grid: { left: 128, right: 64, top: 10, bottom: 24 }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const x = dr[p[0].dataIndex]; return `<b>${x[0]}</b><br>占负面提及 ${x[1]}%（较上期 ${x[2] >= 0 ? '+' : ''}${x[2]}pp）<br>典型原声：${x[3]}`; } }, xAxis: { type: 'value', axisLabel: { color: '#837c6b', formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ece6d9' } } }, yAxis: { type: 'category', inverse: true, data: dr.map(x => x[0]), axisLabel: { color: '#494538', fontSize: 11, width: 120, overflow: 'truncate' }, axisLine: { lineStyle: { color: '#d6cfbf' } } }, series: [{ type: 'bar', barWidth: 13, data: dr.map(x => ({ value: x[1], itemStyle: { color: x[2] >= 5 ? '#b23a30' : x[2] >= 2 ? '#c58b5c' : '#b9b1a0', borderRadius: [0, 3, 3, 0] } })), label: { show: true, position: 'right', fontSize: 10.5, color: '#494538', formatter: p => `${p.value}%（${dr[p.dataIndex][2] >= 0 ? '+' : ''}${dr[p.dataIndex][2]}pp）` } }] });
+  }
+  renderTopicList(); renderTopicQuote();
+  // posts table
+  const toneTag = { '正面': 'ok', '中性': '', '负面': 'bad' };
+  $('#tblPosts').innerHTML = `<tr><th>日期</th><th>内容</th><th class="n">互动</th><th>情感</th></tr>` + BP.posts.map(p => `<tr><td class="n" style="white-space:nowrap">${p.date}</td><td><b style="font-weight:600">${P.esc(p.excerpt)}</b><div class="note">${p.channel} · ${p.author}${p.followers ? ' · 粉丝 ' + (p.followers / 1e4).toFixed(0) + ' 万' : ' · 话题'}</div></td><td class="n">${fmt(p.engagement)}</td><td><span class="tag ${toneTag[p.sentiment]}">${p.sentiment}</span></td></tr>`).join('');
+}
+function renderTopicList() {
+  $('#topicList').innerHTML = BP.topics.list.map((t, i) => `<div class="trow ${state.topic === i ? 'on' : ''}" data-i="${i}"><div><b>${P.esc(t.name)}</b><small>${t.ch} · ${t.product}</small></div><span class="m">${fmt(t.n)}</span><span class="ng">${(t.neg * 100).toFixed(1)}%</span></div>`).join('');
+  $$('#topicList .trow').forEach(el => el.onclick = () => { state.topic = +el.dataset.i; renderTopicList(); renderTopicQuote(); });
+}
+function renderTopicQuote() {
+  const t = BP.topics.list[state.topic];
+  $('#topicQuote').innerHTML = `<div class="tquote">“${P.esc(t.quote.replace(/^[“"]+|[”"]+$/g, ''))}”<small>${P.esc(t.ch)} · 话题「${P.esc(t.name)}」· 提及 ${fmt(t.n)} 条 · 负面率 ${p1(t.neg * 100)} · 正面率 ${p1(t.pos * 100)}</small></div>`;
+}
+
+/* ================= 竞品对标 ================= */
+function renderCompete() {
+  const comps = HEALTH.filter(h => !h.self);
+  const avgG = comps.reduce((s, h) => s + h.growth, 0) / comps.length;
+  const avgNet = HEALTH.reduce((s, h) => s + h.netSent * h.n, 0) / TOTAL5;
+  const k = [
+    ['声量份额 SOV', p1(SELF.sov * 100), `第 1 名 · 领先第 2 名 ${((SELF.sov - HEALTH[1].sov) * 100).toFixed(1)}pp`],
+    ['声量规模', fmt(SELF.n), `第 2 名溪山茶集 ${fmt(HEALTH[1].n)} 条（本品牌是它的 ${(SELF.n / HEALTH[1].n).toFixed(2)} 倍）`],
+    ['近 4 周声量增速', '+' + (SELF.growth * 100).toFixed(1) + '%', `竞品平均 ${avgG >= 0 ? '+' : ''}${(avgG * 100).toFixed(1)}%（一叶知春 +48.3% 最高）`],
+    ['净情感值', '+' + (SELF.netSent * 100).toFixed(1) + ' pt', `5 品牌加权平均 +${(avgNet * 100).toFixed(1)} pt · 排第 2（溪山茶集 +36pt）`]
+  ];
+  $('#compKpis').innerHTML = k.map((x, i) => `<div class="kpi ${i === 0 ? 'acc' : ''}"><div class="k">${x[0]}</div><div class="v" style="${String(x[1]).length > 7 ? 'font-size:22px' : ''}">${x[1]}</div><div class="s">${x[2]}</div></div>`).join('');
+  if (state.init.compete) return; state.init.compete = true;
+  // weekly share trend
+  const weeks = W.map(w => 'W' + w.w);
+  const share = b => W.map(w => { const tot = BRANDS.reduce((s, x) => s + w[x], 0); return +(w[b] / tot * 100).toFixed(1); });
+  const c = state.charts.share = P.chart('chShareTrend');
+  c.setOption({ ...P.baseOpt(), color: ['#1F3D33','#AD8E5C','#2F4A6B','#6B7F52','#9C6B5E'], grid: { left: 48, right: 26, top: 54, bottom: 34 }, legend: { top: 6, left: 0, itemWidth: 14, itemHeight: 8, itemGap: 16, textStyle: { fontSize: 11, color: '#3B3832' } }, tooltip: { trigger: 'axis', valueFormatter: v => v + '%', formatter: p => `<b>${p[0].axisValue}（${W[p[0].dataIndex].start.slice(5)} 起）</b><br>` + p.map((x, i) => `${x.marker}${x.seriesName}：${x.value}%（${fmt(W[p[0].dataIndex][BRANDS[i]])} 条）`).join('<br>') }, xAxis: { type: 'category', data: weeks, axisLine: { lineStyle: { color: '#d6cfbf' } }, axisLabel: { color: '#494538', fontSize: 11 } }, yAxis: { type: 'value', axisLabel: { color: '#837c6b', formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ece6d9' } } }, series: BRANDS.map(b => ({ name: b, type: 'line', smooth: false, symbol: 'circle', symbolSize: b === '山野茶饮' ? 6 : 4, lineStyle: { width: b === '山野茶饮' ? 3 : 1.7 }, itemStyle: { color: b === '山野茶饮' ? '#1F3D33' : undefined }, data: share(b), ...(b === '山野茶饮' ? { areaStyle: { color: 'rgba(31,61,51,.07)' }, markLine: { silent: true, symbol: 'none', lineStyle: { color: '#AD8E5C', type: 'dashed', width: 1.2 }, label: { show: false }, data: [{ xAxis: 'W6' }] }, markPoint: { symbol: 'circle', symbolSize: 6, itemStyle: { color: '#1F3D33' }, label: { show: true, fontSize: 11, color: '#1F3D33', fontWeight: 700, formatter: p => p.name }, data: [{ name: 'W6 上市周 ' + share('山野茶饮')[5] + '%', coord: ['W6', share('山野茶饮')[5]], label: { position: 'top', offset: [0, -8] } }, { name: 'W12 ' + share('山野茶饮')[11] + '%', coord: ['W12', share('山野茶饮')[11]], label: { position: 'top', offset: [0, -8] } }] } } : {}) })) });
+  const share6 = share('山野茶饮')[5], share12 = share('山野茶饮')[11], sharePre = share('山野茶饮').slice(0, 4).reduce((s, v) => s + v, 0) / 4;
+  $('#shareNote').innerHTML = `<b>看趋势别只看总盘：</b>山野茶饮上市前（W1–W4）SOV 平均只有 ${sharePre.toFixed(1)}%，上市周 W6 冲到 <b>${share6}%</b>，之后逐周回落到 W12 的 <b>${share12}%</b>——几乎回到战役前水平。说明这场战役赢在「爆发力」，但还没把声量变成常态份额；同时一叶知春在 W10–W11 靠清明上新把份额拉到 18% 以上，是下一个要盯的对手。`;
+  // radar
+  const r = BP.radar;
+  const cr = state.charts.radar = P.chart('chRadar');
+  cr.setOption({ ...P.baseOpt(), color: ['#2f9e8f', '#c26a2d', '#9a9484'], legend: { bottom: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11 } }, tooltip: { trigger: 'item' }, radar: { indicator: r.dims.map(d => ({ name: d, max: 100 })), radius: '62%', center: ['50%', '47%'], splitNumber: 4, axisName: { color: '#494538', fontSize: 11.5 }, splitLine: { lineStyle: { color: '#e0d9c9' } }, splitArea: { areaStyle: { color: ['#fffdf8', '#faf7ef'] } }, axisLine: { lineStyle: { color: '#e0d9c9' } } }, series: [{ type: 'radar', symbolSize: 5, lineStyle: { width: 2 }, areaStyle: { opacity: .12 }, data: [{ value: r.self, name: '山野茶饮', itemStyle: { color: '#2f9e8f' } }, { value: r.topComp, name: '溪山茶集（头部竞品）', itemStyle: { color: '#c26a2d' } }, { value: r.avg, name: '5 品牌均值', itemStyle: { color: '#9a9484' } }] }] });
+  const gaps = r.dims.map((d, i) => ({ d, self: r.self[i], top: r.topComp[i], gap: r.self[i] - r.topComp[i] })).sort((a, b) => a.gap - b.gap);
+  $('#radarNote').innerHTML = `<b>强项：</b>${gaps.filter(g => g.gap >= 0).map(g => g.d + '（' + g.self + ' vs ' + g.top + '）').join('、') || '暂无'}；<b>短板：</b>${gaps.filter(g => g.gap < 0).map(g => `<b>${g.d}</b>（${g.self} vs 头部 ${g.top}，差 ${Math.abs(g.gap)} 分）`).join('、')}。危机响应是最大短板——这次上市首日缺货的回应慢了半拍，直接影响净情感。`;
+  // comp table
+  $('#tblComp').innerHTML = `<tr><th>品牌</th><th class="n">总声量</th><th class="n">SOV</th><th class="n">前 4 周 → 后 4 周</th><th class="n">净情感</th><th>主打话题 / 观察</th></tr>` + [...HEALTH].sort((a, b) => b.n - a.n).map(h => `<tr class="${h.self ? 'hl' : ''}"><td style="white-space:nowrap"><span class="dot" style="background:${h.color}"></span><b>${h.name}</b>${h.self ? ' <span class="tag pc">本品牌</span>' : ''}</td><td class="n">${fmt(h.n)}</td><td class="n"><b>${p1(h.sov * 100)}</b></td><td class="n" style="white-space:nowrap">${fmt(h.first4)} → ${fmt(h.last4)}<br><span style="color:${h.growth >= 0 ? 'var(--green)' : 'var(--red)'}">${h.growth >= 0 ? '+' : '−'}${Math.abs(h.growth * 100).toFixed(1)}%</span></td><td class="n">${h.netSent >= 0 ? '+' : '−'}${Math.abs(h.netSent * 100).toFixed(1)} pt<div class="note">${h.netTrend}</div></td><td style="font-size:12px"><b>${P.esc(h.topTopic)}</b><div class="note" style="white-space:normal;max-width:270px">${P.esc(h.note)}</div></td></tr>`).join('');
+  // takeaways
+  const takeaways = [
+    ['守住首发优势，要靠常态化内容', `山野茶饮 SOV 从上市周 ${share6}% 回落到 ${share12}%，接近上市前 ${sharePre.toFixed(1)}% 的水平。限定战役带来的是「脉冲式声量」；需要把节目化栏目（如每周茶单、城市茶话）固定下来，否则下一次大促又要从零买量。`],
+    ['口碑最稳的对手是溪山茶集，不是声量最大的自己', `溪山茶集 SOV 20.3% 排第 2，但净情感 +36pt 是 5 品牌最高；山野茶饮 +32.8pt 排第 2，差距主要在负面率（12.8%）与危机响应。下一次上新要把「首日供给 + 投诉响应」当作品牌口碑的一部分。`],
+    ['一叶知春的上新在分流春季注意力', `一叶知春后 4 周声量 +48.3%（W10–W11 份额超 18%），但净情感只有 +21pt。它的打法是「上新冲声量」，弱点在口碑；山野茶饮可以在 4 月下旬用「明前茶坯溯源 + 真实测评」内容正面拦截对价格与口感的质疑。`]
+  ];
+  $('#compTakeaways').innerHTML = takeaways.map((t, i) => `<div class="card" style="background:var(--panel-2)"><div class="eyebrow" style="font-size:10.5px;letter-spacing:.14em;color:var(--pc);font-weight:700">判断 0${i + 1}</div><h3 style="margin-top:4px;font-size:15px">${t[0]}</h3><p style="font-size:12.5px;line-height:1.8;color:var(--ink-2);margin:6px 0 0">${t[1]}</p></div>`).join('');
+}
+
+/* ================= 预警与行动 ================= */
+function buildAlerts() {
+  const episodes = []; let cur = null;
+  selfD.forEach((r, i) => { const bad = r.n >= 800 && r.neg / r.n >= 0.16; if (bad) { if (!cur || i - cur.end > 1) { if (cur) episodes.push(cur); cur = { start: i, end: i }; } else cur.end = i; } });
+  if (cur) episodes.push(cur);
+  const eps = [];
+  episodes.forEach(e => { let pk = e.start; for (let i = e.start; i <= e.end; i++) if (selfD[i].neg / selfD[i].n > selfD[pk].neg / selfD[pk].n) pk = i; eps.push({ start: selfD[e.start].d, end: selfD[e.end].d, days: e.end - e.start + 1, peakDate: selfD[pk].d, peakNeg: selfD[pk].neg / selfD[pk].n, peakN: selfD[pk].n, peakNegN: selfD[pk].neg }); });
+  // last week negative share vs prior
+  const w12 = W[11], w11 = W[10]; const neg12 = w12.neg / w12['山野茶饮'], neg11 = w11.neg / w11['山野茶饮'];
+  // last 7 days avg vs campaign avg (W6-W9)
+  const last7 = selfD.slice(-7).reduce((s, r) => s + r.n, 0) / 7, campaign = selfD.slice(35, 63).reduce((s, r) => s + r.n, 0) / 28;
+  return { episodes: eps, neg12, neg11, last7, campaign };
+}
+function renderAction() {
+  const A = buildAlerts();
+  const alerts = [];
+  A.episodes.forEach(e => alerts.push({ tone: 'bad', tag: 'P0 · 危机预警', title: `负面率连续 ≥16%：${e.start.slice(5)} → ${e.end.slice(5)}（${e.days} 天）`, body: `事件峰值出现在 <b>${e.peakDate.slice(5)}</b>：当日声量 ${fmt(e.peakN)} 条中负面 ${fmt(e.peakNegN)} 条（<b>${(e.peakNeg*100).toFixed(1)}%</b>）。结合话题与负面驱动因素，主因是新品上市首日 <b>缺货 / 售罄 + 排队久</b>（合计占负面 43%），不是产品口味本身。`, ev: `触发规则：单日声量 ≥ 800 且负面率 ≥ 16%，允许间隔 1 天合并`, act: '建议：2 小时内官方回应（补货时间表 + 预约 / 分时段放号）；门店同步限购与致歉券；48 小时内复盘供给。' }));
+    alerts.push({ tone: 'warn', tag: 'P1 · 口碑回落', title: `战役结束后负面率反弹：W12 ${(A.neg12 * 100).toFixed(1)}% vs W11 ${(A.neg11 * 100).toFixed(1)}%（+${((A.neg12 - A.neg11) * 100).toFixed(1)}pp）`, body: `最后一周负面集中在「售罄买不到」「杯套被黄牛转卖」；同时声量已从战役期日均 ${Math.round(A.campaign)} 条跌到近 7 天 ${Math.round(A.last7)} 条（<b>−${((1 - A.last7 / A.campaign) * 100).toFixed(0)}%</b>）。声量退潮后，残留的负面会被放大。`, ev: `触发规则：周负面率环比 ≥ +3pp`, act: '建议：收官内容别只发战报，补一条「售罄说明 + 会员优先购」；把杯套改为会员抽签而非先到先得。' });
+  const yc = HEALTH.find(h => h.name === '一叶知春');
+  alerts.push({ tone: '', tag: 'P2 · 竞品异动', title: `一叶知春清明上新，后 4 周声量 +${(yc.growth * 100).toFixed(1)}%`, body: `对手在 W10–W11 拿到 18% 以上周份额，但净情感仅 +21pt（5 品牌最低）——靠上新冲量、口碑没接住。对我方的启示：4 月下旬用「明前溯源 + 真实测评」内容承接春季余温，比跟着上新更有效。`, ev: `触发规则：竞品后 4 周声量环比 ≥ +30%`, act: '建议：市场部做一次竞品内容拆解；内容组准备 3 条「明前龙井怎么辨真假」科普。' });
+  if (!state.init.action) {
+    state.init.action = true;
+    $('#alerts').innerHTML = alerts.map(a => `<div class="alert ${a.tone}"><div class="ah"><b>${P.esc(a.title)}</b><span class="tag ${a.tone === 'bad' ? 'bad' : a.tone === 'warn' ? 'warn' : 'info'}">${a.tag}</span></div><p>${a.body}</p><p style="margin-top:4px;color:var(--ink)"><b>${a.act}</b></p><span class="ev">${a.ev}</span></div>`).join('');
+    // timeline
+    const peak = selfD.reduce((a, r) => r.n > a.n ? r : a, selfD[0]);
+    const worst = selfD.slice(35, 45).reduce((a, r) => (r.neg / r.n) > (a.neg / a.n) ? r : a, selfD[35]);
+    const w12n = W[11]['山野茶饮'];
+    const tl = [
+      ['02-22', `预热启动：悬念海报 + KOC 盲测招募，周声量从 ${fmt(W[0]['山野茶饮'])} 升到 ${fmt(W[3]['山野茶饮'])} 条（W1 → W4）`, ''],
+      ['03-08', `正式上市：单日声量冲到 ${fmt(peak.n)} 条（区间峰值），负面率同步升到 ${p1(pct(peak.neg, peak.n))}——「到店已售罄」开始出现`, 'bad'],
+      ['03-09', `负面率见顶 ${(worst.neg / worst.n * 100).toFixed(1)}%（${fmt(worst.neg)} / ${fmt(worst.n)} 条）：「十点到店就没了」「排了 40 分钟」；随后补货 + 话题赛分流，03-11 负面率已回落至 ${(selfD[38].neg / selfD[38].n * 100).toFixed(1)}%`, 'bad'],
+      ['03-21', `话题 #青岚一口春天 阅读量破 3.1 亿（${BP.posts.find(p => p.date === '03-21').engagement.toLocaleString()} 互动）；W6 周声量 ${fmt(W[5]['山野茶饮'])} 条、SOV 57.3% 达峰，W7 正面率回到 49.2%、净情感 +35.8pt`, 'ok'],
+      ['04-06', '黄牛代购 / 杯套溢价讨论出现（占负面 10%、+8pp）；W11 净情感 +44.6pt 为全期最高', 'warn'],
+      ['04-19', `战役收官：W12 声量回落至 ${fmt(W[11]['山野茶饮'])} 条、SOV 19.0%（接近上市前 14.9%）；负面率 ${(W[11].neg / W[11]['山野茶饮'] * 100).toFixed(1)}%（W11 为 9.7%），净情感从 +44.6pt 降至 +26.4pt`, 'warn']
+    ];
+    $('#timeline').innerHTML = tl.map(t => `<div class="tl-i ${t[2]}"><span class="d">${t[0]}</span>${t[1]}</div>`).join('');
+    // actions
+    const acts = [
+      ['首周供给：把「售罄」从热搜里拿掉', '上市首周（尤其 D1–D3）按预约量 + 30% 安全库存铺货；上线「分时段预约 / 到店取」；门店售罄时自动发致歉券 + 次日优先购。目标：下一次上新的首周负面率 ≤ 15%（这次 20–26%）。', '供应链 × 门店运营 × 市场部 · 衡量：首周负面率、缺货类提及占比（现在 24%）'],
+      ['产品侧回应「偏甜 / 奶盖厚」', '菜单默认改为三分糖推荐，点单页把「0 卡糖」「奶盖分装」放到一级选项；邀请成分党 KOC 做第二波「减糖版」复测。目标：口感类负面占比从 14% 降到 8% 以下。', '产品研发 × 内容组 · 衡量：口感负面占比、复测笔记正面率'],
+      ['限量周边改机制，别让黄牛赚差价', '「城市限定杯套」从先到先得改为会员实名抽签 / 集章兑换，每人限领；二手平台溢价内容不做公开转发。目标：黄牛类负面占比从 10% 降到 3%。', '会员运营 × 法务 · 衡量：周边类负面条数、二手溢价讨论量'],
+      ['把脉冲声量接成常态内容', '战役结束后保持每周 2 条固定栏目（「本周茶单」「城市茶话」），把 SOV 稳在 22% 以上；用会员社群承接挑战赛 UGC 作者做长期种草。目标：非战役期周声量 ≥ 3,000 条。', '内容组 × 会员运营 · 衡量：周 SOV、非战役期周均声量、UGC 复更率'],
+      ['建立舆情分级响应机制', '把这次的人工判断固化成规则：P0（声量 ≥ 800/日且负面率 ≥ 16%）2 小时响应、24 小时出书面说明；P1（周负面率环比 +3pp）48 小时内复盘；每次预警自动生成工单给对应部门。', '品牌公关 × 数据组 · 衡量：预警响应时长、同类事件复发率']
+    ];
+    $('#actions').innerHTML = acts.map(a => `<div class="act"><span class="n"></span><div><b>${P.esc(a[0])}</b><p>${P.esc(a[1])}</p><span class="own">${P.esc(a[2])}</span></div></div>`).join('');
+  }
+  // report md
+  const shares = BRANDS.map(b => W.map(w => w[b] / BRANDS.reduce((s, x) => s + w[x], 0)));
+  const selfShare = shares[0];
+  let md = `# 山野茶饮 · 品牌声量监测周报（2027-02-01 → 2027-04-25）\n\n> BrandPulse 自动生成 · 数据为合成数据\n\n## 一、核心结论\n1. 监测期自品牌声量 ${fmt(T.n)} 条，净情感 +${NET.toFixed(1)}pt（正面 ${p1(pct(POS, T.n))} / 负面 ${p1(pct(NEG, T.n))}），5 品牌声量份额 ${p1(SELF.sov * 100)} 排第 1。\n2. 03-08 上市带来峰值（单日 ${fmt(selfD.reduce((a, r) => r.n > a.n ? r : a, selfD[0]).n)} 条），W6 周 SOV 达 ${(selfShare[5] * 100).toFixed(1)}%；但 03-09 负面率冲到 ${(Math.max(...selfD.slice(35, 45).map(r => r.neg / r.n)) * 100).toFixed(1)}%，主因是首日缺货与排队（合计占负面 43%）。\n3. 战役结束后声量回落：W12 声量 ${fmt(W[11]['山野茶饮'])} 条、SOV ${(selfShare[11] * 100).toFixed(1)}%，接近上市前水平（${(selfShare.slice(0, 4).reduce((s, v) => s + v, 0) / 4 * 100).toFixed(1)}%）；W12 负面率 ${(A.neg12 * 100).toFixed(1)}%，环比 +${((A.neg12 - A.neg11) * 100).toFixed(1)}pp。\n4. 竞品：溪山茶集 SOV 20.3% 第 2、净情感 +36pt 最稳；一叶知春后 4 周声量 +48.3% 但净情感仅 +21pt。\n\n## 二、声量与情感\n| 指标 | 数值 |\n|---|---|\n| 总提及 | ${fmt(T.n)} |\n| 正面 / 中性 / 负面 | ${fmt(POS)} / ${fmt(NEU)} / ${fmt(NEG)} |\n| 净情感值 | +${NET.toFixed(1)} pt |\n| 头部内容互动（Top 10） | ${fmt(BP.posts.reduce((s, p) => s + p.engagement, 0))} |\n\n## 三、周度声量份额\n| 周 | 起止 | 山野茶饮声量 | 自品牌份额 |\n|---|---|---:|---:|\n` + W.map((w, i) => `| W${w.w} | ${w.start.slice(5)} → ${w.end.slice(5)} | ${fmt(w['山野茶饮'])} | ${(selfShare[i] * 100).toFixed(1)}% |\n`).join('') + `\n## 四、话题与负面驱动\n- 话题 Top 3：${[...BP.topics.list].sort((a, b) => b.n - a.n).slice(0, 3).map(t => `${t.name}（${fmt(t.n)} 条，负面率 ${(t.neg * 100).toFixed(1)}%）`).join('；')}。\n- 负面驱动 Top 3：${[...BP.drivers].sort((a, b) => b[1] - a[1]).slice(0, 3).map(d => `${d[0]} ${d[1]}%（${d[2] >= 0 ? '+' : ''}${d[2]}pp）`).join('；')}。\n\n## 五、预警与下一步\n` + alerts.map(a => `- 【${a.tag}】${a.title}。${a.act.replace(/^建议：/, '')}`).join('\n') + `\n\n## 六、口径\n- 声量 = 公开社媒 / 新闻 / 投诉平台提及，已去重（合成数据无机器人清理环节）。\n- 净情感 = (正面 − 负面) ÷ 总声量；SOV = 品牌提及 ÷ 5 品牌合计；周度份额以周合计计算。\n- 竞品净情感为抽样估算；品牌健康度评分为示例设定。\n`;
+  $('#repBox').textContent = md; window.__rep = md;
+}
+
+/* ================= init ================= */
+renderOverview();
+const show = P.tabs(name => {
+  if (name === 'topics') renderTopics();
+  if (name === 'compete') setTimeout(renderCompete, 30);
+  if (name === 'action') renderAction();
+  if (name === 'overview') setTimeout(() => { ['trend', 'sov', 'channel'].forEach(k => state.charts[k] && state.charts[k].resize()); }, 30);
+});
+$('#btnCopyRep').onclick = () => P.copy(window.__rep || '');
+$('#btnDlRep').onclick = () => P.download('BrandPulse_品牌声量周报.md', window.__rep || '');
+</script>
+</body>
+</html>
