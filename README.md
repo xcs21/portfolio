@@ -4,6 +4,28 @@
 
 这一版是**展示版**：不是简历，也不是文件下载中心，而是把 12 件作品当作 12 个可以翻看的案例——每件先说清楚「为什么做、做出什么、发现了什么、哪里还站不住」，在线工作台一键可开，文件与源数据安静地放在页尾供复核。
 
+## 在线访问（手机 / 电脑直接打开）
+
+- **总入口**：<https://xcs21.github.io/portfolio/>
+- 每个项目都有独立链接；打开案例页后点「打开在线工作台 / 打开…」即可交互，也可以直接打开对应 `app.html`。
+
+| 编号 | 作品 | 方向 | 案例页（独立链接） | 在线工作台 |
+|---|---|---|---|---|
+| A1 | TicketPilot | AI 产品经理 | <https://xcs21.github.io/portfolio/works/ai-pm/ticketpilot/> | [工作台](https://xcs21.github.io/portfolio/works/ai-pm/ticketpilot/app.html) |
+| A2 | Req2Spec | AI 产品经理 | <https://xcs21.github.io/portfolio/works/ai-pm/req2spec/> | [工作台](https://xcs21.github.io/portfolio/works/ai-pm/req2spec/app.html) |
+| B1 | SPSS Copilot | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/spss-copilot/> | [工作台](https://xcs21.github.io/portfolio/works/ux-research/spss-copilot/app.html) |
+| B2 | VOC Insight | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/voicelens/> | [工作台](https://xcs21.github.io/portfolio/works/ux-research/voicelens/app.html) |
+| B3 | SurveyForge | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/surveyforge/> | [工作台](https://xcs21.github.io/portfolio/works/ux-research/surveyforge/app.html) |
+| C1 | MetricLens | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/metriclens/> | [工作台](https://xcs21.github.io/portfolio/works/data/metriclens/app.html) |
+| C2 | ABLab | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/ablab/> | [工作台](https://xcs21.github.io/portfolio/works/data/ablab/app.html) |
+| C3 | SQLens | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/sqlens/> | [工作台](https://xcs21.github.io/portfolio/works/data/sqlens/app.html) |
+| D1 | GrowthLoop | AI 产品运营 / 增长运营 | <https://xcs21.github.io/portfolio/works/ops/growthloop/> | [工作台](https://xcs21.github.io/portfolio/works/ops/growthloop/app.html) |
+| D2 | ContentOS | AI 产品运营 / 增长运营 | <https://xcs21.github.io/portfolio/works/ops/contentos/> | [工作台](https://xcs21.github.io/portfolio/works/ops/contentos/app.html) |
+| E1 | CampaignCraft | 市场策划 / 品牌营销 | <https://xcs21.github.io/portfolio/works/marketing/campaigncraft/> | [工作台](https://xcs21.github.io/portfolio/works/marketing/campaigncraft/app.html) |
+| E2 | BrandPulse | 市场策划 / 品牌营销 | <https://xcs21.github.io/portfolio/works/marketing/brandpulse/> | [工作台](https://xcs21.github.io/portfolio/works/marketing/brandpulse/app.html) |
+
+线上版本由 GitHub Pages 托管（公开仓库 `xcs21/portfolio`）；`_build/`、`_archive/` 与根目录旧个人项目不进入公开仓库，招聘研究附件随站发布。
+
 ## 页面结构
 
 | 页面 | 路径 | 内容 |
