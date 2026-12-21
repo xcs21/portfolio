@@ -97,6 +97,12 @@
 - **表格与数值居中**：全站数值列、在线演示数据表、SPSS 数据视图 / 输出表、Excel 摘要表数值统一居中。
 - **其他 9 个在线演示顶部介绍**改为平实中文（一句话说明这是什么、能做什么）。
 
+## 2026-12-21 第五轮修正（公网链接直达工作台）
+
+- 每个项目的独立链接（`works/<role>/<project>/`）现在**直接打开在线工作台**：`index.html` 即工作台，无需再经过案例页中转；`app.html` 保留为同一工作台副本。
+- 原案例说明页移至同目录 `case.html`，在工作台顶部导航点「案例说明」即可查看背景、发现、边界与文件；首页与方向页的卡片全部直达工作台。
+- 线上复核（Playwright，桌面 1440px + 手机 390px）：首页、5 个方向页、12 个工作台入口、12 个案例说明页共 44 项全部通过；SQLens 工作台在线 SQL 在手机与电脑均实测返回 8 行；`verify_site.py` 本地 42 页 × 2 视口 = 84 项通过。
+
 ## 2026-12-21 第三、四轮修正（按反馈）
 
 - **新增 C3 SQLens（独立 SQL 项目）**：基于 Olist 巴西电商 99,441 笔真实订单（已完成 96,478 笔），24 条 SQLite 查询覆盖 5 类语法（基础聚合 / 多表连接 / CTE / 窗口函数 / 递归 CTE），每条含业务问题、SQL、结果与业务判断；交付 17 页分析报告（PDF / Word）、12 页汇报（PPTX / PDF）、11 个工作表 Excel 模型（2,270 个公式，含 11 项复算校验全部通过）、24 条 SQL 文件、运行结果与完整 98 MB SQLite 库。在线工作台 `works/data/sqlens/app.html` 三视图：查询库（24 条完整库结果 + ECharts 图）、SQL 自由查询（浏览器内 sql.js 对 8,000 单试跑库实时运行）、数据与口径。
@@ -107,7 +113,7 @@
 ## 工具链（`_build/`）
 
 - `showcase_roles.py`、`showcase_cases.py`：方向页与 12 个案例页的全部文案（平实中文）。
-- `gen_showcase.py`：生成 `index.html`、5 个方向页、12 个案例页；`gen_showcase_readmes.py` 同步各作品目录的 `README.md`。
+- `gen_showcase.py`：生成首页、5 个方向页与 12 个案例说明页（`case.html`）；项目入口 `index.html` 直接是在线工作台（`app.html` 为同一页面），案例说明从工作台顶部「案例说明」进入；`gen_showcase_readmes.py` 同步各作品目录的 `README.md`。
 - `clean_xlsx.py`：重建 11 个工作簿的「摘要」工作表并跑重算校验、生成预览图（`previews/xlsx-01.png`）；C3 SQLens 的 Excel 由 `build_sqlens_xlsx.py` 直接生成「摘要」三段式。
 - `verify_site.py`：Playwright + 本机 Chrome 全站校验（42 个页面 × 桌面 1440px / 手机 390px = 84 项）：JS 错误、横向溢出、全部本地链接是否存在。
 - `build_sqlens_core.py` / `build_sqlens_docs.py` / `build_sqlens_xlsx.py` / `sqlens_queries.py`：C3 SQLens 的 24 条查询、报告、汇报与 Excel 生成。
