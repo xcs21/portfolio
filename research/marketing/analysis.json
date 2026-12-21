@@ -1,0 +1,255 @@
+{
+ "key": "marketing",
+ "name": "市场策划 / 品牌营销",
+ "total": 130,
+ "companies": 90,
+ "intern": 70,
+ "campus": 60,
+ "clusters": [
+  {
+   "name": "品牌与定位",
+   "sub": "品牌定位 / 品牌传播 / 品牌建设",
+   "count": 76,
+   "pct": 58
+  },
+  {
+   "name": "内容与创意",
+   "sub": "文案 / 内容营销 / 短视频 / 新媒体",
+   "count": 94,
+   "pct": 72
+  },
+  {
+   "name": "活动策划与执行",
+   "sub": "活动策划 / 发布会 / 展会 / 执行",
+   "count": 103,
+   "pct": 79
+  },
+  {
+   "name": "整合营销",
+   "sub": "整合营销 / 传播 / 媒介 / KOL / 公关",
+   "count": 110,
+   "pct": 85
+  },
+  {
+   "name": "市场与用户洞察",
+   "sub": "市场调研 / 竞品 / 行业研究 / 消费者",
+   "count": 64,
+   "pct": 49
+  },
+  {
+   "name": "数据与复盘",
+   "sub": "ROI / 转化 / 曝光 / 复盘 / 预算",
+   "count": 82,
+   "pct": 63
+  },
+  {
+   "name": "工具与 AI",
+   "sub": "PPT / Excel / 设计 / 剪映 / AI 工具",
+   "count": 73,
+   "pct": 56
+  },
+  {
+   "name": "英语与海外",
+   "sub": "英语 / 海外 / 国际化 / 小语种",
+   "count": 42,
+   "pct": 32
+  }
+ ],
+ "keywords": [
+  {
+   "kw": "活动",
+   "count": 85
+  },
+  {
+   "kw": "品牌",
+   "count": 68
+  },
+  {
+   "kw": "AI",
+   "count": 42
+  },
+  {
+   "kw": "文案",
+   "count": 39
+  },
+  {
+   "kw": "复盘",
+   "count": 32
+  },
+  {
+   "kw": "竞品",
+   "count": 29
+  },
+  {
+   "kw": "英语",
+   "count": 29
+  },
+  {
+   "kw": "PPT",
+   "count": 20
+  },
+  {
+   "kw": "Excel",
+   "count": 20
+  },
+  {
+   "kw": "投放",
+   "count": 16
+  },
+  {
+   "kw": "市场调研",
+   "count": 16
+  },
+  {
+   "kw": "海外",
+   "count": 14
+  },
+  {
+   "kw": "公关",
+   "count": 12
+  },
+  {
+   "kw": "剪映",
+   "count": 10
+  },
+  {
+   "kw": "KOL",
+   "count": 7
+  },
+  {
+   "kw": "内容营销",
+   "count": 5
+  },
+  {
+   "kw": "AIGC",
+   "count": 4
+  },
+  {
+   "kw": "整合营销",
+   "count": 2
+  },
+  {
+   "kw": "ROI",
+   "count": 2
+  },
+  {
+   "kw": "媒介",
+   "count": 1
+  }
+ ],
+ "topCompanies": [
+  {
+   "name": "网易",
+   "count": 11
+  },
+  {
+   "name": "滴滴",
+   "count": 5
+  },
+  {
+   "name": "广州虹科电子科技有限公司",
+   "count": 5
+  },
+  {
+   "name": "恒瑞医药",
+   "count": 4
+  },
+  {
+   "name": "小红书",
+   "count": 3
+  },
+  {
+   "name": "字节跳动",
+   "count": 3
+  },
+  {
+   "name": "河南汇融国际猎头有限公司",
+   "count": 2
+  },
+  {
+   "name": "美团",
+   "count": 2
+  },
+  {
+   "name": "在线途游（北京）科技有限公司",
+   "count": 2
+  },
+  {
+   "name": "拜尔(ADR)",
+   "count": 2
+  },
+  {
+   "name": "吉比特",
+   "count": 2
+  },
+  {
+   "name": "中外运集装箱运输有限公司",
+   "count": 2
+  },
+  {
+   "name": "小米集团",
+   "count": 2
+  },
+  {
+   "name": "国家电投集团河北电力有限公司",
+   "count": 2
+  }
+ ],
+ "topCities": [
+  {
+   "name": "上海",
+   "count": 27
+  },
+  {
+   "name": "北京",
+   "count": 24
+  },
+  {
+   "name": "广州",
+   "count": 15
+  },
+  {
+   "name": "深圳",
+   "count": 11
+  },
+  {
+   "name": "杭州",
+   "count": 7
+  },
+  {
+   "name": "苏州",
+   "count": 4
+  },
+  {
+   "name": "青岛",
+   "count": 4
+  },
+  {
+   "name": "成都",
+   "count": 3
+  },
+  {
+   "name": "西安",
+   "count": 2
+  },
+  {
+   "name": "三亚",
+   "count": 2
+  },
+  {
+   "name": "大理白族自治州",
+   "count": 2
+  },
+  {
+   "name": "武汉",
+   "count": 2
+  }
+ ],
+ "education": {
+  "bachelor": 84,
+  "master": 21,
+  "未注明": 23,
+  "none": 1,
+  "college": 1
+ }
+}

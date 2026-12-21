@@ -1,0 +1,14 @@
+# 本地生成与测试目录（不发布）
+_build/
+_archive/
+_deploy/
+*.log
+.DS_Store
+Thumbs.db
+# 本地个人旧项目（不发布到公开站点）
+ai-pm-portfolio/
+bioagent-workflow/
+biolink-ops/
+biomarket-research/
+jobradar/
+rag-eval-workbench/

@@ -1,0 +1,264 @@
+{
+ "key": "ai-pm",
+ "name": "AI 产品经理",
+ "total": 131,
+ "companies": 41,
+ "intern": 103,
+ "campus": 28,
+ "clusters": [
+  {
+   "name": "AI 技术理解",
+   "sub": "大模型 / LLM / Agent / RAG / Prompt / 多模态",
+   "count": 115,
+   "pct": 88
+  },
+  {
+   "name": "评测与实验闭环",
+   "sub": "评测集 / Bad Case / A/B / 效果验证",
+   "count": 83,
+   "pct": 63
+  },
+  {
+   "name": "需求与产品设计",
+   "sub": "需求分析 / PRD / 原型 / 产品规划",
+   "count": 84,
+   "pct": 64
+  },
+  {
+   "name": "数据分析与指标",
+   "sub": "SQL / Python / 指标 / 看板 / 归因",
+   "count": 93,
+   "pct": 71
+  },
+  {
+   "name": "用户与竞品研究",
+   "sub": "用户研究 / 竞品 / 行业洞察",
+   "count": 97,
+   "pct": 74
+  },
+  {
+   "name": "动手与 AI 工具",
+   "sub": "Cursor / Claude Code / 工作流 / Demo",
+   "count": 58,
+   "pct": 44
+  },
+  {
+   "name": "商业化与增长",
+   "sub": "运营 / 增长 / 变现",
+   "count": 103,
+   "pct": 79
+  },
+  {
+   "name": "协作与推进",
+   "sub": "跨团队 / 沟通 / 项目管理 / 落地",
+   "count": 126,
+   "pct": 96
+  },
+  {
+   "name": "英语与国际化",
+   "sub": "英语 / 海外 / 国际化",
+   "count": 20,
+   "pct": 15
+  }
+ ],
+ "keywords": [
+  {
+   "kw": "大模型",
+   "count": 85
+  },
+  {
+   "kw": "Agent",
+   "count": 72
+  },
+  {
+   "kw": "数据分析",
+   "count": 70
+  },
+  {
+   "kw": "原型",
+   "count": 44
+  },
+  {
+   "kw": "评测",
+   "count": 42
+  },
+  {
+   "kw": "SQL",
+   "count": 32
+  },
+  {
+   "kw": "竞品",
+   "count": 32
+  },
+  {
+   "kw": "跨团队",
+   "count": 31
+  },
+  {
+   "kw": "Prompt",
+   "count": 28
+  },
+  {
+   "kw": "工作流",
+   "count": 28
+  },
+  {
+   "kw": "多模态",
+   "count": 20
+  },
+  {
+   "kw": "RAG",
+   "count": 18
+  },
+  {
+   "kw": "Python",
+   "count": 18
+  },
+  {
+   "kw": "PRD",
+   "count": 18
+  },
+  {
+   "kw": "用户研究",
+   "count": 15
+  },
+  {
+   "kw": "英语",
+   "count": 15
+  },
+  {
+   "kw": "Bad Case",
+   "count": 11
+  },
+  {
+   "kw": "Claude Code",
+   "count": 11
+  },
+  {
+   "kw": "Cursor",
+   "count": 9
+  },
+  {
+   "kw": "A/B",
+   "count": 8
+  },
+  {
+   "kw": "Vibe coding",
+   "count": 8
+  }
+ ],
+ "topCompanies": [
+  {
+   "name": "字节跳动",
+   "count": 46
+  },
+  {
+   "name": "百度",
+   "count": 16
+  },
+  {
+   "name": "小红书",
+   "count": 5
+  },
+  {
+   "name": "美团",
+   "count": 5
+  },
+  {
+   "name": "快手",
+   "count": 4
+  },
+  {
+   "name": "货拉拉",
+   "count": 4
+  },
+  {
+   "name": "商汤科技",
+   "count": 3
+  },
+  {
+   "name": "月之暗面",
+   "count": 3
+  },
+  {
+   "name": "小米集团",
+   "count": 3
+  },
+  {
+   "name": "中电云计算技术有限公司",
+   "count": 2
+  },
+  {
+   "name": "中化学数智科技有限公司",
+   "count": 2
+  },
+  {
+   "name": "作业帮",
+   "count": 2
+  },
+  {
+   "name": "上海数图健康医药科技有限公司",
+   "count": 2
+  },
+  {
+   "name": "好未来集团",
+   "count": 2
+  }
+ ],
+ "topCities": [
+  {
+   "name": "北京",
+   "count": 90
+  },
+  {
+   "name": "上海",
+   "count": 31
+  },
+  {
+   "name": "深圳",
+   "count": 13
+  },
+  {
+   "name": "杭州",
+   "count": 7
+  },
+  {
+   "name": "成都",
+   "count": 3
+  },
+  {
+   "name": "武汉",
+   "count": 2
+  },
+  {
+   "name": "广州",
+   "count": 2
+  },
+  {
+   "name": "重庆",
+   "count": 2
+  },
+  {
+   "name": "大连",
+   "count": 1
+  },
+  {
+   "name": "南宁",
+   "count": 1
+  },
+  {
+   "name": "南昌",
+   "count": 1
+  },
+  {
+   "name": "长沙",
+   "count": 1
+  }
+ ],
+ "education": {
+  "master": 15,
+  "bachelor": 102,
+  "未注明": 13,
+  "phd": 1
+ }
+}

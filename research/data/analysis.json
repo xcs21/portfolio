@@ -1,0 +1,250 @@
+{
+ "key": "data",
+ "name": "数据分析 / 数据产品",
+ "total": 131,
+ "companies": 66,
+ "intern": 71,
+ "campus": 60,
+ "clusters": [
+  {
+   "name": "数据工具",
+   "sub": "SQL / Python / Excel / BI",
+   "count": 113,
+   "pct": 86
+  },
+  {
+   "name": "统计与建模",
+   "sub": "假设检验 / 回归 / 机器学习 / 因果推断",
+   "count": 112,
+   "pct": 85
+  },
+  {
+   "name": "指标与看板",
+   "sub": "指标口径 / 看板 / 监控 / 归因",
+   "count": 102,
+   "pct": 78
+  },
+  {
+   "name": "业务分析",
+   "sub": "增长 / 漏斗 / 留存 / 分层 / 经营",
+   "count": 118,
+   "pct": 90
+  },
+  {
+   "name": "数据产品与治理",
+   "sub": "数据产品 / 数仓 / 标签 / 埋点",
+   "count": 48,
+   "pct": 37
+  },
+  {
+   "name": "数据科学 / AI",
+   "sub": "AI / 大模型 / 机器学习 / 数据科学",
+   "count": 88,
+   "pct": 67
+  },
+  {
+   "name": "沟通与表达",
+   "sub": "报告 / 可视化 / 跨团队 / 汇报",
+   "count": 114,
+   "pct": 87
+  },
+  {
+   "name": "数据开发",
+   "sub": "数据开发 / 工程 / 代码",
+   "count": 44,
+   "pct": 34
+  }
+ ],
+ "keywords": [
+  {
+   "kw": "SQL",
+   "count": 100
+  },
+  {
+   "kw": "指标",
+   "count": 76
+  },
+  {
+   "kw": "Python",
+   "count": 75
+  },
+  {
+   "kw": "AI",
+   "count": 65
+  },
+  {
+   "kw": "Excel",
+   "count": 49
+  },
+  {
+   "kw": "看板",
+   "count": 44
+  },
+  {
+   "kw": "实验",
+   "count": 25
+  },
+  {
+   "kw": "机器学习",
+   "count": 25
+  },
+  {
+   "kw": "归因",
+   "count": 23
+  },
+  {
+   "kw": "大模型",
+   "count": 21
+  },
+  {
+   "kw": "Power BI",
+   "count": 20
+  },
+  {
+   "kw": "跨团队",
+   "count": 19
+  },
+  {
+   "kw": "Tableau",
+   "count": 18
+  },
+  {
+   "kw": "数据产品",
+   "count": 16
+  },
+  {
+   "kw": "A/B",
+   "count": 11
+  },
+  {
+   "kw": "埋点",
+   "count": 8
+  },
+  {
+   "kw": "因果推断",
+   "count": 8
+  },
+  {
+   "kw": "漏斗",
+   "count": 6
+  },
+  {
+   "kw": "数仓",
+   "count": 3
+  }
+ ],
+ "topCompanies": [
+  {
+   "name": "字节跳动",
+   "count": 20
+  },
+  {
+   "name": "快手",
+   "count": 11
+  },
+  {
+   "name": "滴滴",
+   "count": 9
+  },
+  {
+   "name": "百度",
+   "count": 5
+  },
+  {
+   "name": "小红书",
+   "count": 4
+  },
+  {
+   "name": "平安集团",
+   "count": 4
+  },
+  {
+   "name": "小鹏汽车",
+   "count": 3
+  },
+  {
+   "name": "伊利股份",
+   "count": 3
+  },
+  {
+   "name": "米哈游",
+   "count": 3
+  },
+  {
+   "name": "高济医疗",
+   "count": 3
+  },
+  {
+   "name": "中国联通江西省分公司",
+   "count": 3
+  },
+  {
+   "name": "网易",
+   "count": 2
+  },
+  {
+   "name": "好未来集团",
+   "count": 2
+  },
+  {
+   "name": "绿源集团控股",
+   "count": 2
+  }
+ ],
+ "topCities": [
+  {
+   "name": "北京",
+   "count": 50
+  },
+  {
+   "name": "上海",
+   "count": 25
+  },
+  {
+   "name": "深圳",
+   "count": 11
+  },
+  {
+   "name": "杭州",
+   "count": 5
+  },
+  {
+   "name": "广州",
+   "count": 5
+  },
+  {
+   "name": "南京",
+   "count": 5
+  },
+  {
+   "name": "金华",
+   "count": 3
+  },
+  {
+   "name": "宁波",
+   "count": 3
+  },
+  {
+   "name": "郑州",
+   "count": 2
+  },
+  {
+   "name": "成都",
+   "count": 2
+  },
+  {
+   "name": "呼和浩特",
+   "count": 2
+  },
+  {
+   "name": "信阳",
+   "count": 2
+  }
+ ],
+ "education": {
+  "bachelor": 91,
+  "master": 28,
+  "未注明": 10,
+  "phd": 2
+ }
+}

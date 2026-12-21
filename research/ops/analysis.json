@@ -1,0 +1,247 @@
+{
+ "key": "ops",
+ "name": "AI 产品运营 / 增长运营",
+ "total": 131,
+ "companies": 45,
+ "intern": 84,
+ "campus": 47,
+ "clusters": [
+  {
+   "name": "内容运营",
+   "sub": "选题 / 文案 / 短视频 / 直播 / 达人 / 社区",
+   "count": 88,
+   "pct": 67
+  },
+  {
+   "name": "活动与增长",
+   "sub": "活动 / 拉新 / 促活 / 留存 / 转化 / 投放",
+   "count": 97,
+   "pct": 74
+  },
+  {
+   "name": "用户与分层",
+   "sub": "用户运营 / 画像 / 社群 / 私域 / RFM",
+   "count": 51,
+   "pct": 39
+  },
+  {
+   "name": "数据分析与复盘",
+   "sub": "SQL / Excel / 看板 / 指标 / 复盘",
+   "count": 117,
+   "pct": 89
+  },
+  {
+   "name": "AI 工具",
+   "sub": "AI / 大模型 / Agent / 自动化 / 工作流",
+   "count": 53,
+   "pct": 40
+  },
+  {
+   "name": "项目与协作",
+   "sub": "跨团队 / 沟通 / 推进 / 落地",
+   "count": 113,
+   "pct": 86
+  },
+  {
+   "name": "电商与国际化",
+   "sub": "电商 / 海外 / TikTok / 英语",
+   "count": 60,
+   "pct": 46
+  }
+ ],
+ "keywords": [
+  {
+   "kw": "内容",
+   "count": 67
+  },
+  {
+   "kw": "活动",
+   "count": 67
+  },
+  {
+   "kw": "数据分析",
+   "count": 62
+  },
+  {
+   "kw": "AI",
+   "count": 51
+  },
+  {
+   "kw": "Excel",
+   "count": 47
+  },
+  {
+   "kw": "增长",
+   "count": 40
+  },
+  {
+   "kw": "电商",
+   "count": 31
+  },
+  {
+   "kw": "用户运营",
+   "count": 30
+  },
+  {
+   "kw": "SQL",
+   "count": 27
+  },
+  {
+   "kw": "转化",
+   "count": 25
+  },
+  {
+   "kw": "英语",
+   "count": 20
+  },
+  {
+   "kw": "看板",
+   "count": 13
+  },
+  {
+   "kw": "社群",
+   "count": 11
+  },
+  {
+   "kw": "留存",
+   "count": 9
+  },
+  {
+   "kw": "投放",
+   "count": 7
+  },
+  {
+   "kw": "Agent",
+   "count": 7
+  },
+  {
+   "kw": "私域",
+   "count": 4
+  },
+  {
+   "kw": "Prompt",
+   "count": 4
+  },
+  {
+   "kw": "工作流",
+   "count": 4
+  },
+  {
+   "kw": "拉新",
+   "count": 3
+  }
+ ],
+ "topCompanies": [
+  {
+   "name": "字节跳动",
+   "count": 26
+  },
+  {
+   "name": "深圳市腾娱互动科技有限公司",
+   "count": 21
+  },
+  {
+   "name": "理想汽车",
+   "count": 11
+  },
+  {
+   "name": "BIGO",
+   "count": 7
+  },
+  {
+   "name": "富途控股",
+   "count": 6
+  },
+  {
+   "name": "快手",
+   "count": 4
+  },
+  {
+   "name": "帆软软件有限公司",
+   "count": 4
+  },
+  {
+   "name": "滴滴",
+   "count": 3
+  },
+  {
+   "name": "添可智能科技有限公司",
+   "count": 3
+  },
+  {
+   "name": "新东方",
+   "count": 3
+  },
+  {
+   "name": "阿里巴巴",
+   "count": 2
+  },
+  {
+   "name": "新浪",
+   "count": 2
+  },
+  {
+   "name": "微博",
+   "count": 2
+  },
+  {
+   "name": "广州源美生物科技发展有限公司",
+   "count": 2
+  }
+ ],
+ "topCities": [
+  {
+   "name": "北京",
+   "count": 38
+  },
+  {
+   "name": "深圳",
+   "count": 26
+  },
+  {
+   "name": "上海",
+   "count": 24
+  },
+  {
+   "name": "广州",
+   "count": 7
+  },
+  {
+   "name": "佛山",
+   "count": 6
+  },
+  {
+   "name": "武汉",
+   "count": 5
+  },
+  {
+   "name": "杭州",
+   "count": 4
+  },
+  {
+   "name": "无锡",
+   "count": 4
+  },
+  {
+   "name": "香港",
+   "count": 3
+  },
+  {
+   "name": "南京",
+   "count": 2
+  },
+  {
+   "name": "长沙",
+   "count": 1
+  },
+  {
+   "name": "西安",
+   "count": 1
+  }
+ ],
+ "education": {
+  "bachelor": 98,
+  "未注明": 29,
+  "master": 4
+ }
+}

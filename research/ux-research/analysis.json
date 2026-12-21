@@ -1,0 +1,255 @@
+{
+ "key": "ux-research",
+ "name": "用户研究 / 市场调研",
+ "total": 131,
+ "companies": 80,
+ "intern": 59,
+ "campus": 72,
+ "clusters": [
+  {
+   "name": "定性研究方法",
+   "sub": "深访 / 焦点小组 / 可用性测试 / 田野",
+   "count": 44,
+   "pct": 34
+  },
+  {
+   "name": "定量与统计分析",
+   "sub": "问卷 / 统计 / SPSS / Python / SQL",
+   "count": 64,
+   "pct": 49
+  },
+  {
+   "name": "洞察与报告输出",
+   "sub": "洞察 / 画像 / 旅程 / 研究报告",
+   "count": 121,
+   "pct": 92
+  },
+  {
+   "name": "市场与竞品研究",
+   "sub": "市场研究 / 行业研究 / 竞品 / 趋势",
+   "count": 100,
+   "pct": 76
+  },
+  {
+   "name": "体验与业务落地",
+   "sub": "体验 / 产品 / 运营 / 决策",
+   "count": 97,
+   "pct": 74
+  },
+  {
+   "name": "沟通与协作",
+   "sub": "跨团队 / 汇报 / 推进 / 协调",
+   "count": 98,
+   "pct": 75
+  },
+  {
+   "name": "AI 工具与数据",
+   "sub": "AI 工具 / 大模型 / 自动化 / Python",
+   "count": 60,
+   "pct": 46
+  },
+  {
+   "name": "语言与国际化",
+   "sub": "英语 / 海外 / 小语种",
+   "count": 61,
+   "pct": 47
+  }
+ ],
+ "keywords": [
+  {
+   "kw": "AI",
+   "count": 47
+  },
+  {
+   "kw": "洞察",
+   "count": 42
+  },
+  {
+   "kw": "研究报告",
+   "count": 37
+  },
+  {
+   "kw": "英语",
+   "count": 34
+  },
+  {
+   "kw": "行业研究",
+   "count": 30
+  },
+  {
+   "kw": "Excel",
+   "count": 29
+  },
+  {
+   "kw": "用户研究",
+   "count": 27
+  },
+  {
+   "kw": "竞品",
+   "count": 24
+  },
+  {
+   "kw": "问卷",
+   "count": 23
+  },
+  {
+   "kw": "海外",
+   "count": 21
+  },
+  {
+   "kw": "SQL",
+   "count": 15
+  },
+  {
+   "kw": "Python",
+   "count": 14
+  },
+  {
+   "kw": "SPSS",
+   "count": 11
+  },
+  {
+   "kw": "可用性测试",
+   "count": 10
+  },
+  {
+   "kw": "统计分析",
+   "count": 9
+  },
+  {
+   "kw": "市场调研",
+   "count": 7
+  },
+  {
+   "kw": "焦点小组",
+   "count": 6
+  },
+  {
+   "kw": "用户画像",
+   "count": 6
+  },
+  {
+   "kw": "深度访谈",
+   "count": 3
+  },
+  {
+   "kw": "用户旅程",
+   "count": 0
+  }
+ ],
+ "topCompanies": [
+  {
+   "name": "字节跳动",
+   "count": 11
+  },
+  {
+   "name": "中国信通院",
+   "count": 10
+  },
+  {
+   "name": "小米集团",
+   "count": 7
+  },
+  {
+   "name": "工业和信息化部电子第五研究所",
+   "count": 5
+  },
+  {
+   "name": "百度",
+   "count": 4
+  },
+  {
+   "name": "网易",
+   "count": 3
+  },
+  {
+   "name": "中国电科发展战略研究中心",
+   "count": 3
+  },
+  {
+   "name": "理想汽车",
+   "count": 3
+  },
+  {
+   "name": "腾讯",
+   "count": 3
+  },
+  {
+   "name": "蔚来",
+   "count": 2
+  },
+  {
+   "name": "中国宝原投资有限公司",
+   "count": 2
+  },
+  {
+   "name": "百丽集团",
+   "count": 2
+  },
+  {
+   "name": "好未来集团",
+   "count": 2
+  },
+  {
+   "name": "搜狐畅游",
+   "count": 2
+  }
+ ],
+ "topCities": [
+  {
+   "name": "北京",
+   "count": 66
+  },
+  {
+   "name": "上海",
+   "count": 21
+  },
+  {
+   "name": "深圳",
+   "count": 17
+  },
+  {
+   "name": "广州",
+   "count": 9
+  },
+  {
+   "name": "杭州",
+   "count": 7
+  },
+  {
+   "name": "武汉",
+   "count": 2
+  },
+  {
+   "name": "芜湖",
+   "count": 2
+  },
+  {
+   "name": "合肥",
+   "count": 2
+  },
+  {
+   "name": "东莞",
+   "count": 1
+  },
+  {
+   "name": "南京",
+   "count": 1
+  },
+  {
+   "name": "天津",
+   "count": 1
+  },
+  {
+   "name": "重庆",
+   "count": 1
+  }
+ ],
+ "education": {
+  "bachelor": 64,
+  "未注明": 19,
+  "none": 3,
+  "master": 37,
+  "phd": 8
+ }
+}
