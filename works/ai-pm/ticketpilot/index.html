@@ -3,81 +3,556 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TicketPilot — 让 AI 先答，但不让它硬答 · 作品集</title>
-<link rel="stylesheet" href="../../shared/showcase.css">
+<title>TicketPilot · 客服 AI 产品工作台</title>
+<link rel="stylesheet" href="../../shared/app-skin.css">
+<style>
+@import url("../../shared/fonts.css");
+:root{--paper:#F3F0E9;--panel:#FAF8F3;--white:#FFFDF9;--ink:#12110E;--ink2:#3B3832;--muted:#7C7669;--line:#D8D2C5;--line2:#E7E2D7;--pine:#1F3D33;--pine2:#2E6B52;--gold:#AD8E5C;--red:#A8402F;--amber:#9A7A45}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Times New Roman","MiSans","Noto Sans SC",sans-serif;font-size:14px;line-height:1.75;-webkit-font-smoothing:antialiased}
+button,textarea,select,input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+.top{height:58px;background:#101512;color:#F2EEE2;display:flex;align-items:center;gap:12px;padding:0 20px;position:sticky;top:0;z-index:30}
+.logo{width:32px;height:32px;border-radius:6px;background:#AD8E5C;color:#101512;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.02em}
+.brand b{font-size:17px;font-weight:700;letter-spacing:.02em}
+.brand small{display:block;font-size:10.5px;color:rgba(242,238,226,.55);letter-spacing:.04em;margin-top:-2px}
+.ds{margin-left:14px;font-size:11.5px;color:rgba(242,238,226,.72);border:1px solid rgba(242,238,226,.18);border-radius:3px;padding:3px 10px;letter-spacing:.02em;white-space:nowrap}
+.ds i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8FB89B;margin-right:6px}
+.sp{flex:1}
+.top a.ghost,.top button.ghost,.top button.primary{font-size:12.5px;padding:7px 13px;border-radius:4px;cursor:pointer;letter-spacing:.02em;white-space:nowrap}
+.top a.ghost,.top button.ghost{background:transparent;border:1px solid rgba(242,238,226,.28);color:#F2EEE2}
+.top a.ghost:hover,.top button.ghost:hover{border-color:#CFB383;color:#F7F3E8}
+.top button.primary{background:#AD8E5C;border:1px solid #AD8E5C;color:#101512;font-weight:700}
+.wrap{max-width:1300px;margin:0 auto;padding:20px 24px 56px}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.phead .eb{font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:6px}
+.phead h1{font-size:28px;line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:.01em}
+.phead p{margin:0;color:var(--ink2);font-size:13.5px;max-width:860px;line-height:1.9}
+.phead .tagline{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:14px 0 16px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:9px 16px 11px;font-size:13.5px;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--pine);font-weight:700;border-bottom-color:var(--pine)}
+.tab{display:none}.tab.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--white);border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+.kpi{padding:13px 16px;border-right:1px solid var(--line2)}
+.kpi:last-child{border-right:0}
+.kpi .k{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.kpi .v{font-size:27px;font-weight:700;line-height:1.25;letter-spacing:.01em;margin:2px 0 1px}
+.kpi .v small{font-size:12.5px;font-weight:400;color:var(--muted);margin-left:3px}
+.kpi .s{font-size:11.5px;color:var(--muted);line-height:1.55}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:15px 17px;margin-bottom:14px}
+.card-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.card-hd h3{font-size:15px;margin:0;font-weight:700}
+.card-hd .r{font-size:11.5px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.02fr 1fr;gap:14px;align-items:start}
+.two.even{grid-template-columns:1fr 1fr}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid{width:100%;border-collapse:collapse;font-size:12.8px}
+.grid th{background:#EFEBE1;color:var(--ink);font-weight:700;padding:8px 9px;border-bottom:1px solid var(--line);border-right:1px solid var(--line2);text-align:center;white-space:nowrap}
+.grid th:last-child{border-right:0}
+.grid td{padding:7px 9px;border-bottom:1px solid var(--line2);border-right:1px solid #EFEAE0;text-align:center;line-height:1.55;vertical-align:middle}
+.grid td:last-child{border-right:0}
+.grid tbody tr:last-child td{border-bottom:0}
+.grid tbody tr:nth-child(even) td{background:#FBF9F4}
+.grid td.l,.grid th.l{text-align:left}
+.grid td.wrap{white-space:normal}
+.tw{overflow-x:auto;border:1px solid var(--line2);border-radius:5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--white);border-radius:4px;padding:4px 10px;font-size:12px;color:var(--ink2);cursor:pointer;line-height:1.5}
+.chip:hover{border-color:var(--pine)}
+.chip.on{background:var(--pine);border-color:var(--pine);color:#F7F3E8}
+#tickets{max-height:560px;overflow:auto;display:flex;flex-direction:column;gap:5px;padding-right:4px}
+.ticket{display:block;width:100%;text-align:left;border:1px solid var(--line2);background:var(--white);border-radius:5px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.ticket:hover{border-color:var(--pine)}
+.ticket.on{border-color:var(--pine);background:#EFF4F0}
+.ticket .q{font-size:13px;line-height:1.5;margin-bottom:2px}
+.ticket .m{display:flex;gap:10px;font-size:11px;color:var(--muted);flex-wrap:wrap;align-items:center}
+.badge{font-size:10.5px;border-radius:3px;padding:0 6px;line-height:1.65;font-weight:700}
+.badge.ok{background:#E4EEE6;color:#1E5B41}
+.badge.err{background:#F7E3DD;color:#9A3A28}
+.badge.oos{background:#F4EADB;color:#8A6526}
+.badge.info{background:#E9EEF2;color:#345066}
+.badge.pine{background:var(--pine);color:#F2EEE2}
+.thread{background:var(--panel);border:1px solid var(--line2);border-radius:5px;padding:12px 14px;margin-bottom:10px}
+.thread .q{font-size:14.5px;font-weight:700;line-height:1.6;margin-bottom:6px}
+.thread .mini{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.thread .mini b{color:var(--ink2)}
+.thr{display:flex;align-items:center;gap:10px;margin:10px 0 12px;flex-wrap:wrap}
+.thr label{font-size:12.5px;color:var(--ink2);font-weight:700}
+.thr input[type=range]{flex:1;min-width:140px;accent-color:var(--pine)}
+.thr .val{font-size:13px;font-weight:700;color:var(--pine);min-width:38px;text-align:right}
+.decision{border-radius:5px;padding:10px 12px;font-size:13px;line-height:1.8;margin-bottom:10px;border:1px solid}
+.decision.auto{background:#EDF4EF;border-color:#C9DDD0;color:#17442F}
+.decision.draft{background:#F7F1E4;border-color:#E6D7B8;color:#6E5520}
+.decision.human{background:#F6E9E4;border-color:#E7CBC2;color:#7B3526}
+.decision b{font-size:13.5px}
+.reply{background:var(--white);border:1px solid var(--line2);border-radius:5px;padding:10px 12px;font-size:13px;line-height:1.85;margin-bottom:10px}
+.reply .lab{font-size:11px;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.reply .kb{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line2);margin-top:8px;padding-top:7px;line-height:1.65}
+.newbox{border-top:1px solid var(--line2);margin-top:10px;padding-top:12px}
+.newbox textarea{width:100%;min-height:56px;border:1px solid var(--line);border-radius:5px;padding:8px 10px;font-size:13px;background:var(--white);resize:vertical;outline:none}
+.newbox textarea:focus{border-color:var(--pine)}
+.newbox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{background:var(--pine);color:#F7F3E8;border:0;border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+.btn:hover{background:#182F28}
+.btn.ghost{background:transparent;color:var(--ink2);border:1px solid var(--line);font-weight:400}
+.btn.ghost:hover{border-color:var(--pine);color:var(--pine)}
+.interp{background:#F7F4EC;border-left:3px solid var(--gold);padding:12px 15px;font-size:13.3px;line-height:1.95;color:var(--ink2);margin:12px 0}
+.interp b{color:var(--ink)}
+.interp .hl{color:var(--pine);font-weight:700}
+.note{font-size:11.5px;color:var(--muted);line-height:1.75;margin:6px 0 0}
+.chartbox{height:300px;width:100%}
+.chartrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.chartrow .card{margin-bottom:0}
+.hbar{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.hbar .row{display:grid;grid-template-columns:190px 1fr 40px;gap:10px;align-items:center;font-size:12.5px}
+.hbar .nm{color:var(--ink2);text-align:right;line-height:1.4}
+.hbar .nm small{color:var(--muted)}
+.hbar .track{height:12px;background:#F0ECE2;border-radius:3px;overflow:hidden}
+.hbar .track i{display:block;height:100%;background:var(--pine);border-radius:3px}
+.hbar .num{font-weight:700;color:var(--ink);text-align:right}
+.bclist{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto;padding-right:4px}
+.bc{border:1px solid var(--line2);border-radius:5px;padding:8px 10px;background:var(--white);font-size:12.5px;line-height:1.6}
+.bc .q{font-weight:700;margin-bottom:2px}
+.bc .m{font-size:11.5px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.prd h3{font-size:16px;margin:0 0 8px;font-weight:700}
+.prd p{font-size:13.5px;line-height:1.95;color:var(--ink2);margin:0 0 8px}
+.prd ul{margin:0;padding-left:18px;font-size:13.3px;line-height:1.95;color:var(--ink2)}
+.prd li{margin-bottom:3px}
+.phase{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line2);font-size:13px;line-height:1.8}
+.phase:last-child{border-bottom:0}
+.phase b{color:var(--pine);font-size:12.5px}
+.node{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.node:last-child{border-bottom:0}
+.node .no{width:34px;height:34px;border-radius:50%;background:var(--pine);color:#F2EEE2;display:grid;place-items:center;font-weight:700;font-size:14px}
+.node h3{font-size:14.5px;margin:2px 0 4px;font-weight:700}
+.node p{font-size:13px;line-height:1.85;color:var(--ink2);margin:0}
+.callout{background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--pine);border-radius:5px;padding:12px 15px;font-size:13.2px;line-height:1.9;color:var(--ink2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#101512;color:#F2EEE2;padding:8px 16px;border-radius:4px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:1080px){.two,.two.even,.grid2,.chartrow{grid-template-columns:1fr}.kpis.five{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(-n+4){border-bottom:1px solid var(--line2)}}
+@media(max-width:760px){.wrap{padding:14px 12px 40px}.top{flex-wrap:wrap;height:auto;padding:9px 12px}.ds{display:none}.top a.ghost{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(2n){border-right:0}.phead h1{font-size:23px}.grid3{grid-template-columns:1fr}.hbars .row,.hbar .row{grid-template-columns:120px 1fr 34px}}
+</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<header class="mast"><div class="in">
-  <a class="mk" href="../../../index.html"><span class="zh">作品集</span><span class="en">Selected Work</span></a>
-  <nav class="mnav"><a class="on" href="../../../index.html#works">作品</a><a class="" href="../../../index.html#directions">方向</a><a class="" href="../../../index.html#method">方法</a><a class="" href="../../../index.html#data">数据</a><a class="mback" href="../../../index.html">← 首页</a></nav>
-</div></header>
-<section class="chead"><div class="wrap">
-  <div class="crumbs"><a href="../../../index.html">作品集</a><i>/</i><a href="../../../roles/ai-pm/index.html">A · AI 产品经理</a><i>/</i>A1 TicketPilot</div>
-  <div class="eyebrow">作品 A1 · AI 产品经理 · 智能客服 · AI 产品</div>
-  <h1>让 AI 先答，<br>但不让它硬答</h1>
-  <p class="lead">用 5,500 条真实测试数据训练并评测一个客服工单识别模型，再把评测发现写成一份能立项的产品需求文档（PRD）：常规问题 AI 可以自己处理，但遇到不会的问题，它必须知道「我不知道」，并且交给人。</p>
-  <div class="meta"><span><b>数据</b>CLINC150 开源数据集 · 5,500 条测试集</span><span><b>岗位</b>AI 产品经理</span><span><b>形式</b>PRD · 评测报告 · 评审汇报 · 在线工作台</span></div>
-</div></section>
-
-<section class="chero"><div class="wrap">
-  <div class="frame">
-    <div class="bar"><span class="u"><span class="dots"><i></i><i></i><i></i></span><b>TicketPilot · 在线工作台</b></span><a href="app.html">打开在线工作台 ↗</a></div>
-    <img src="previews/app.png" alt="TicketPilot 在线工作台界面">
-  </div>
-  <div class="cap">在线工作台界面截图 · A1 TicketPilot — 智能客服 · AI 产品</div>
-  <div class="cfigs"><div class="cf"><b>91.1<small>%</small></b><span>域内意图识别准确率</span><i>150 类常见工单意图，4,500 条域内测试</i></div><div class="cf"><b>16.3<small>%</small></b><span>域外请求召回率</span><i>1,000 条「不在业务范围」的请求，只识别出 163 条</i></div><div class="cf"><b>77.5<small>%</small></b><span>整体准确率</span><i>含域外请求，5,500 条测试集</i></div><div class="cf"><b>0.835<small></small></b><span>宏平均 F1</span><i>150 类意图的 Macro-F1，衡量各类是否均衡</i></div></div>
-</div></section>
+<header class="top">
+  <div class="logo">TP</div>
+  <div class="brand"><b>TicketPilot</b><small>客服 AI 产品工作台 · 先评测，再决定怎么上线</small></div>
+  <div class="ds"><i></i>CLINC150 真实测试集 · 5,500 条 · 370 条可逐条查看</div>
+  <span class="sp"></span>
+  <a class="ghost" href="case.html">案例说明</a>
+  <button class="ghost" id="btnExport">导出当前工单</button>
+</header>
 
 <div class="wrap">
-  <div class="cmain">
-    <aside class="caside"><div class="sticky">
-      <div class="lbl">本页目录</div>
-      <a href="#bg">背景与问题</a>
-      <a href="#how">怎么做的</a>
-      <a href="#find">发现了什么</a>
-      <a href="#look">翻开看看</a>
-      <a href="#limit">边界与说明</a>
-      <a href="#files">文件与源数据</a>
-      <a class="applink" href="app.html">打开工单工作台 →</a>
-    </div></aside>
-    <main>
-      <section class="csec" id="bg"><span class="k">01 — CONTEXT</span><h2>为什么做这件作品</h2><p class="lead-p">客服团队每天收到大量重复咨询，想上 AI 自动回复。市面上的演示大多只展示「AI 答对了」，但真正上线前必须回答两个问题：哪些工单 AI 可以自己处理？遇到不会的问题，它知不知道「我不知道」？</p><p class="">CLINC150 是一个公开的英文意图识别数据集：150 类常见意图，加一类「其他」（不在业务范围内）。我们把 5,500 条测试集拆成两部分分别看：4,500 条属于已知意图，1,000 条属于域外请求。</p></section>
-      <section class="csec" id="how"><span class="k">02 — APPROACH</span><h2>怎么做的</h2><div class="csteps"><div class="cstep"><span class="no">01</span><div><h3>选真实数据，本机训练</h3><p>训练集 15,100 条、测试集 5,500 条；用 TF-IDF 把句子转成特征，再用线性 SVM 分类，每次训练与评测都可复现。</p></div></div><div class="cstep"><span class="no">02</span><div><h3>逐档调整置信度阈值</h3><p>从 0.1 到 0.99 逐档测试：阈值越高，模型越不愿意自动回答，答错率下降，但自动处理的比例也下降。这张取舍表是 PRD 里「首期怎么上线」的直接依据。</p></div></div><div class="cstep"><span class="no">03</span><div><h3>分析失败案例</h3><p>把域外请求被误判成的意图、域内彼此混淆的意图、以及 16 条典型 Bad Case 整理成池子，反馈给规则与知识库。</p></div></div><div class="cstep"><span class="no">04</span><div><h3>写成一份能评审的 PRD</h3><p>四条分流路径（AI 直接答 / 转人工 / 知识库补答案 / 不回答）、6 项指标口径、首版范围（MVP）与验收标准、8 周里程碑、风险清单，以及 Agent 的 6 步工作流程。</p></div></div></div></section>
-      <section class="csec" id="find"><span class="k">03 — FINDINGS</span><h2>发现了什么</h2><div class="cfind"><div><h3>常规问题答得准，可以放心交给 AI</h3><p>150 类域内意图的准确率是 91.07%，宏平均 F1 为 0.835。说明对高频、标准的咨询，模型具备自动回复的基础。</p></div><div class="ev"><div><b>91.1%<small></small></b><span>域内准确率（4,500 条）</span></div></div></div><div class="cfind"><div><h3>更大的风险是「乱答」，而且模型对自己不会的问题很保守</h3><p>1,000 条域外请求里，模型只识别出 16.3%；但它一旦判为「其他」，92.61% 确实不属于任何已知意图。换句话说：模型不乱答，却会漏掉大量不会的问题。只看整体准确率 77.47% 会误判上线风险，所以 PRD 必须单独设计「兜底识别 + 转人工」。</p></div><div class="ev"><div><b>16.3%<small></small></b><span>域外请求被识别出来的比例</span></div><div><b>92.6%<small></small></b><span>判为「其他」的请求中真正域外的比例</span></div></div></div><div class="cfind"><div><h3>上线策略是「先小范围自动答，其余转人工」</h3><p>阈值 0.5 时，约 74.8% 的请求被自动处理，但其中包含较多低置信度的判断；把阈值提到 0.8 左右，整体准确率升到 96.3%，自动处理比例降到 64.9%。PRD 的建议：首期只自动处理高置信度工单，其余全部转人工，同时用真实工单持续补数据。</p></div><div class="ev"><div><b>0.8<small></small></b><span>首期建议阈值</span></div><div><b>16 条<small></small></b><span>整理出的典型 Bad Case</span></div></div></div></section>
-      <section class="csec" id="look"><span class="k">04 — INSIDE</span><h2>翻开看看</h2><div class="cgal"><figure><div class="im " data-cap="在线工作台 · 370 条真实测试样例 · 点一条样本、调一下把握门槛，看 AI 自动答 / 给草稿 / 转人工"><img src="previews/app.png" alt="在线工作台 · 370 条真实测试样例 · 点一条样本、调一下把握门槛，看 AI 自动答 / 给草稿 / 转人工"></div><figcaption><b>在线工作台 · 370 条真实测试样例</b><span>点一条样本、调一下把握门槛，看 AI 自动答 / 给草稿 / 转人工</span></figcaption></figure><figure><div class="im " data-cap="评测报告 · 核心发现 · 91.1% 说「能答」，16.3% 说「不知何时不该答」"><img src="eval_pages/page_02.png" alt="评测报告 · 核心发现 · 91.1% 说「能答」，16.3% 说「不知何时不该答」"></div><figcaption><b>评测报告 · 核心发现</b><span>91.1% 说「能答」，16.3% 说「不知何时不该答」</span></figcaption></figure><figure><div class="im " data-cap="评测报告 · 阈值取舍 · 阈值从 0.1 到 0.9：自动处理率与准确率怎么此消彼长"><img src="eval_pages/page_04.png" alt="评测报告 · 阈值取舍 · 阈值从 0.1 到 0.9：自动处理率与准确率怎么此消彼长"></div><figcaption><b>评测报告 · 阈值取舍</b><span>阈值从 0.1 到 0.9：自动处理率与准确率怎么此消彼长</span></figcaption></figure><figure><div class="im " data-cap="评测报告 · Bad Case · 域外请求被硬答进某个意图的 16 条典型例子"><img src="eval_pages/page_06.png" alt="评测报告 · Bad Case · 域外请求被硬答进某个意图的 16 条典型例子"></div><figcaption><b>评测报告 · Bad Case</b><span>域外请求被硬答进某个意图的 16 条典型例子</span></figcaption></figure><figure><div class="im " data-cap="产品需求文档 · 首版范围与验收 · 首期做什么、不做什么，每一项验收标准写清楚"><img src="prd_pages/page_04.png" alt="产品需求文档 · 首版范围与验收 · 首期做什么、不做什么，每一项验收标准写清楚"></div><figcaption><b>产品需求文档 · 首版范围与验收</b><span>首期做什么、不做什么，每一项验收标准写清楚</span></figcaption></figure></div></section>
-      <section class="csec" id="limit"><span class="k">05 — SCOPE</span><h2>边界与说明</h2><div class="climit"><b>数据与适用范围</b>CLINC150 是英文语料，模型是线性基线，不代表大模型的实际表现；PRD 里的业务量（如每天 2.4 万条工单）、等待时长与目标值为演练设定。</div></section>
-      <section class="csec" id="files"><span class="k">06 — FILES</span><div class="cassets">
-        <h3>附：文件与源数据</h3>
-        <p class="hint">以下文件仅作复核与取用，不影响在线浏览。</p>
-        <div class="alist"><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/TicketPilot_Agent评测报告.docx" download>TicketPilot_Agent评测报告.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/TicketPilot_Agent评测报告.pdf" download>TicketPilot_Agent评测报告.pdf</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/TicketPilot_产品评审汇报.pdf" download>TicketPilot_产品评审汇报.pdf</a></span></div><div class="arow"><span class="ty">PPT</span><span><a href="deliverables/TicketPilot_产品评审汇报.pptx" download>TicketPilot_产品评审汇报.pptx</a></span></div><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/TicketPilot_产品需求文档_PRD.docx" download>TicketPilot_产品需求文档_PRD.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/TicketPilot_产品需求文档_PRD.pdf" download>TicketPilot_产品需求文档_PRD.pdf</a></span></div><div class="arow"><span class="ty">EXCEL</span><span><a href="deliverables/TicketPilot_评测数据与结果.xlsx" download>TicketPilot_评测数据与结果.xlsx</a></span></div><div class="arow"><span class="ty">在线工作台</span><span><a href="app.html">打开工单工作台</a></span></div></div>
-        <div class="zipline">整套文件：<a href="deliverables/A1_TicketPilot_整套交付包.zip" download>A1_TicketPilot_整套交付包.zip</a></div>
-      </div></section>
-    </main>
+  <div class="phead">
+    <div>
+      <div class="eb">A1 · 智能客服 · AI 产品经理作品</div>
+      <h1>让 AI 先回答常见问题，答不准就转人工</h1>
+      <p>下面每一条都是 CLINC150 测试集里的真实用户提问。点一条、调一下「自动回答的把握门槛」，看看 AI 会直接回答、给人确认，还是转人工。我们先用 5,500 条问题做了真实评测：<b>常见问题答对 91.1%，但没见过的「范围外问题」只识别出 16.3%</b>——所以不能一上来就全自动。</p>
+    </div>
+    <div class="tagline">评测：TF-IDF + 线性分类器 · 本机训练<br>数据：GitHub clinc/oos-eval（公开数据集）</div>
   </div>
-  <nav class="pn one"><a class="n" href="../../ai-pm/req2spec/index.html"><div class="s">下一件 · A2 →</div><div class="t">Req2Spec — 把一段口语需求，写成能评审、能验收的 PRD</div></a></nav>
+
+  <nav class="tabs" id="tabs">
+    <button class="on" data-tab="work">工单工作台</button>
+    <button data-tab="eval">评测结果</button>
+    <button data-tab="prd">产品需求文档</button>
+    <button data-tab="flow">AI 怎么处理</button>
+  </nav>
+
+  <!-- ================= 工单工作台 ================= -->
+  <section class="tab on" id="tab-work">
+    <div class="kpis">
+      <div class="kpi"><div class="k">测试集总问题</div><div class="v">5,500<small>条</small></div><div class="s">4,500 条常见问题 + 1,000 条范围外问题</div></div>
+      <div class="kpi"><div class="k">常见问题答对率</div><div class="v">91.1<small>%</small></div><div class="s">4,500 条常见问题 · 综合得分 0.835</div></div>
+      <div class="kpi"><div class="k">范围外问题识别率</div><div class="v">16.3<small>%</small></div><div class="s">1,000 条只认出 163 条 · 最大风险</div></div>
+      <div class="kpi"><div class="k">自动回答的把握门槛</div><div class="v" id="kpiThr">0.60</div><div class="s">低于门槛 → 草稿或转人工</div></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="card-hd"><h3>真实测试样例</h3><span class="r" id="ticketCount"></span></div>
+        <div class="chips" id="ticketFilters">
+          <button class="chip on" data-f="all">全部</button>
+          <button class="chip" data-f="ok">AI 答对</button>
+          <button class="chip" data-f="err">AI 答错</button>
+          <button class="chip" data-f="oos">范围外被硬答</button>
+        </div>
+        <div id="tickets"></div>
+        <p class="note">共 370 条真实样例（9 个常用问题 × 30 条 + 随机 100 条范围外问题）；每条都标了「真实问题类型」与模型识别结果。列表可上下滚动。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-hd"><h3>这条工单，AI 怎么处理</h3><span class="r" id="panelR"></span></div>
+        <div id="panel"></div>
+        <div class="newbox">
+          <div class="card-hd" style="margin-bottom:6px"><h3 style="font-size:13.5px">自己输入一条试试</h3><span class="r">查看规则回复（与上方模型评测分开）</span></div>
+          <textarea id="newTicket" placeholder="比如：what is my account balance? / 帮我查一下余额 / 我想退掉上个月的订阅"></textarea>
+          <div class="row" id="quickTix"></div>
+          <div class="row"><button class="btn" id="btnNew">让 AI 判断</button><button class="btn ghost" id="btnReset">回到样例</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="interp" style="margin-top:14px"><b>先把结论说清楚：</b>常见问题答对率 <span class="hl">91.1%</span> 说明 AI 可以承担大部分标准咨询；但 1,000 条「不在服务范围」的问题只认出了 <span class="hl">16.3%</span>，剩下 837 条会被硬答成某个常见问题——这是上线前最大的风险。所以产品方案是：<b>高把握的问题让 AI 自动答，中等把握的给客服草稿，其余直接转人工</b>，并根据「错例」每周补评测。</div>
+  </section>
+
+  <!-- ================= 评测结果 ================= -->
+  <section class="tab" id="tab-eval">
+    <div class="kpis five">
+      <div class="kpi"><div class="k">已知问题答对率</div><div class="v">91.07<small>%</small></div><div class="s">4,500 条常见问题（150 类）</div></div>
+      <div class="kpi"><div class="k">整体答对率</div><div class="v">77.47<small>%</small></div><div class="s">5,500 条全部测试问题</div></div>
+      <div class="kpi"><div class="k">范围外问题识别率</div><div class="v">16.3<small>%</small></div><div class="s">1,000 条只认出 163 条</div></div>
+      <div class="kpi"><div class="k">判为范围外的准确率</div><div class="v">92.61<small>%</small></div><div class="s">判「范围外」时基本不会冤枉</div></div>
+      <div class="kpi"><div class="k">综合得分（Macro-F1）</div><div class="v">0.835</div><div class="s">150 类平均，不是只看多数类</div></div>
+    </div>
+
+    <div class="chartrow">
+      <div class="card">
+        <div class="card-hd"><h3>把握门槛怎么选：自动处理比例 vs 答对率</h3><span class="r">门槛越高，AI 越保守</span></div>
+        <div id="chThr" class="chartbox"></div>
+        <p class="note">蓝绿线 = 被 AI 自动处理的问题占比；金线 = 这些自动处理的问题里答对的比例。门槛 0.6 时：71.9% 的问题自动处理，答对率 94.3%。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>1,000 条「范围外问题」被硬答成了什么</h3><span class="r">Top 8 误判去向</span></div>
+        <div id="chOOS" class="chartbox"></div>
+        <p class="note">例如「how much has the dow changed today」「how many prime numbers…」这类问题，模型会一本正经地答成「谁开发了你」「算数」「菜谱」等。</p>
+      </div>
+    </div>
+
+    <div class="interp"><b>两张图怎么读：</b>① <b>门槛是产品取舍</b>：门槛从 0.3 提到 0.8，自动处理比例从 81.7% 降到 64.9%，但自动处理里的答对率从 89.5% 升到 96.3%。首期选 0.6（71.9% 自动处理、94.3% 答对），其余 28.1% 转人工或给草稿。<br>② <b>范围外识别是短板</b>：模型判「范围外」时很准（92.61%），但只覆盖了 16.3% 的范围外问题——绝大多数范围外问题被硬答了。上线前必须补「范围外识别 + 转人工」，不能只看整体准确率。</div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hd"><h3>容易混淆的常见问题（真实答错 Top 12）</h3><span class="r">同一类里意思相近</span></div>
+        <div id="tblConf"></div>
+        <p class="note">例如「提高信用分」被识别成「查询信用分」。产品动作：给每对易混问题补「边界例子」；高把握也先给草稿确认。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>范围外问题被硬答成什么（Top 8）</h3><span class="r">真实误判去向</span></div>
+        <div id="tblOOS"></div>
+        <p class="note">这些都不是「答错某个已有问题」，而是「本来就不该答」——需要专门的「我不知道」判断，而不是靠 150 个常见问题里挑一个。</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><h3>16 条典型错例（Bad Case）</h3><span class="r">每到两周复盘一次，补进评测集</span></div>
+      <div class="chips" id="bcFilters">
+        <button class="chip on" data-t="all">全部 16</button>
+        <button class="chip" data-t="inscope">常见问题答错</button>
+        <button class="chip" data-t="oos_missed">范围外被硬答</button>
+      </div>
+      <div class="tw"><table class="grid" id="tblBC"></table></div>
+    </div>
+
+    <div class="callout"><b>三条结论：</b>① 常见问题可以交给 AI（91.1%），但只在「把握度足够」时；② 范围外问题识别率只有 16.3%，上线前必须补齐「我不知道 + 转人工」能力；③ 不迷信一个准确率数字——整体 77.5% 是被范围外问题拉低的，要拆开看。</div>
+  </section>
+
+  <!-- ================= 产品需求文档 ================= -->
+  <section class="tab" id="tab-prd">
+    <div class="grid2">
+      <div class="card prd">
+        <h3>要解决的问题</h3>
+        <p>某消费金融 App 的在线客服每天收到约 2.4 万条咨询（<b>演练设定</b>）：查余额、账单还款、挂失、物流查询等标准问题占六成以上，却和复杂投诉挤在同一个队列里，导致客服回复慢、重复问题多、新人上手难。</p>
+        <p><b>产品目标：</b>让 AI 先接住标准问题，并且做到三件事——<b>有把握才答、答要有依据、没把握就转人工并留下排查摘要</b>。</p>
+        <p class="note">对应招聘要求：AI 技术理解 88% · 评测闭环 63% · 需求与产品设计 64%</p>
+      </div>
+      <div class="card prd">
+        <h3>四条处理路径（首期都做）</h3>
+        <div class="tw"><table class="grid" id="tblPath"></table></div>
+        <p class="note">关键设计：不是「能答就答」，而是按把握度分成 4 条路；任何一条都留下记录，方便每周复盘。</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card prd">
+        <h3>首期做什么 / 不做什么</h3>
+        <ul>
+          <li><b>首期做（P0）：</b>150 类常见问题识别；把握度判断；带知识库依据的回复；客服工作台（一键发送 / 修改后发送 / 转人工）；错例回收与每周评测。</li>
+          <li><b>首期做（P1）：</b>知识库维护后台；多轮追问；投诉与情绪识别（优先转人工）。</li>
+          <li><b>首期不做：</b>自动办理授信、提额、减免、退款审批；不接电话语音机器人；不直接回复投诉与账户安全类问题（一律转人工）。</li>
+        </ul>
+        <p class="note">范围写清楚，评审时才能讨论「先做什么」。</p>
+      </div>
+      <div class="card prd">
+        <h3>六个考核指标（上线后每周看）</h3>
+        <div class="tw"><table class="grid" id="tblKpi"></table></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card prd">
+        <h3>8 周上线计划</h3>
+        <div id="phases"></div>
+      </div>
+      <div class="card prd">
+        <h3>主要风险与应对</h3>
+        <div class="tw"><table class="grid" id="tblRisk"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AI 怎么处理 ================= -->
+  <section class="tab" id="tab-flow">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-hd"><h3>一条工单在 AI 里的六步旅程</h3><span class="r">每一步都可解释、可追责</span></div>
+        <div id="flowNodes"></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="card-hd"><h3>三个关键设计</h3><span class="r">为什么这样做</span></div>
+          <div class="callout" style="margin-bottom:10px"><b>① 为什么不让 AI 全自动答？</b><br>评测显示：1,000 条范围外问题只有 16.3% 被识别，其余会被硬答。客服场景里「一本正经地答错」比「我不知道」更伤信任，甚至带来合规风险。</div>
+          <div class="callout" style="margin-bottom:10px;border-left-color:var(--gold)"><b>② 为什么回复必须带依据？</b><br>每条自动回复都附知识库编号与原文出处；客服能在工作台展开核对，用户也可以追问来源。没有依据的答案不允许直接发出。</div>
+          <div class="callout" style="border-left-color:var(--red)"><b>③ 为什么错例要每周回流？</b><br>每周把用户点「没用」、客服修改、质检不合格的案例收进错例池，补边界例子、补评测集，再回归测试。模型和知识库都会过期，只有评测闭环能跟上。</div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>指标口径（怎么算）</h3><span class="r">避免各算各的</span></div>
+          <div class="tw"><table class="grid" id="tblMetric"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
-<footer class="mfoot"><div class="wrap">
-  <div class="top">
-    <div class="wm">作品集<small>ROLE-BASED WORK · 2026</small></div>
-    <div class="mlinks"><a href="../../../roles/ai-pm/index.html">A AI 产品经理</a> · <a href="../../../roles/ux-research/index.html">B 用户研究 / 市场调研</a> · <a href="../../../roles/data/index.html">C 数据分析 / 数据产品</a> · <a href="../../../roles/ops/index.html">D AI 产品运营 / 增长运营</a> · <a href="../../../roles/marketing/index.html">E 市场策划 / 品牌营销</a> · <a href="../../../index.html">首页</a></div>
-  </div>
-  <div>按 5 个岗位、654 条真实招聘要求做的 12 件作品。能拿到真实开源数据的就用真实数据；拿不到的，用固定随机种子的合成数据把方法跑通，并在页面、报告与表格里明确标注。所有统计、模型与表格计算均可复核。</div>
-  <div class="row"><span>AI 产品经理 · 用户研究 / 市场调研 · 数据分析 / 数据产品 · AI 产品运营 / 增长运营 · 市场策划 / 品牌营销</span><span><a href="../../../index.html">回到首页 ↑</a></span></div>
-</div></footer>
-<div class="lb" id="lb"><button class="x" aria-label="关闭">×</button><img alt=""><div class="cap"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../../shared/echarts.min.js"></script>
+<script src="data/eval.js"></script>
 <script>
 (function(){
-  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cp=lb.querySelector('.cap');
-  document.querySelectorAll('.cgal .im').forEach(function(el){
-    el.addEventListener('click',function(){
-      var i=el.querySelector('img');
-      if(el.classList.contains('chart')){ window.open(i.src,'_blank'); return; }
-      im.src=i.src; cp.textContent=el.dataset.cap||''; lb.classList.add('on');
-    });
+'use strict';
+const TP = window.TP, M = TP.metrics;
+const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (x,d=1) => (x*100).toFixed(d)+'%';
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),1600); }
+
+/* ---------- canned replies & knowledge ---------- */
+const REPLY = {
+  balance:'您好，您当前可用余额为 $2,480.50（含待入账 $120.00）。如需近 30 天明细，直接回复「交易记录」即可。',
+  pay_bill:'您好，本期账单应还 $86.20，最后还款日为 12 月 28 日。需要我帮您跳转还款，或设置自动还款吗？',
+  book_flight:'好的，请告诉我出发城市、目的地和日期（例如：上海 → 成都，1 月 12 日），我来帮您查可订航班。',
+  lost_luggage:'很抱歉给您带来不便。请提供行李牌号或航班号，我帮您登记行李遗失，并转交机场行李服务柜台跟进。',
+  track_order:'您的包裹已到达杭州转运中心，预计明天 18:00 前送达。回复「改地址」可修改配送信息。',
+  reset_settings:'请进入「设置 → 系统 → 还原」，选择「还原网络设置」即可（不会删除照片和应用数据）。',
+  weather:'已为您查询：明天多云转晴，12–21℃，东南风 2 级，适合出行。',
+  translate:'请把要翻译的句子发给我，并告诉我目标语言（例如：译成法语）。',
+  shopping_list:'已为您创建购物清单：牛奶、鸡蛋、全麦面包。需要再添加别的吗？',
+  freeze_account:'为保障资金安全，我已为您发起临时冻结（尾号 8841）。如需解冻，请回复「解冻」并完成身份验证。',
+  oos:'这个问题不在我的服务范围内，不要硬答。已为您转接人工客服（预计等待 30 秒）。'
+};
+const KB = {
+  balance:['KB-101 · 账户余额查询口径','可用余额 = 账户余额 − 冻结金额；待入账金额不计入可用余额。'],
+  pay_bill:['KB-204 · 账单与还款日','本期应还金额以账单页为准；最后还款日遇节假日不顺延。'],
+  book_flight:['KB-305 · 机票预订信息采集','需收集出发地、目的地、日期与人数，再查询航班。'],
+  lost_luggage:['KB-318 · 行李遗失登记流程','登记行李牌号、航班号、联系方式，2 小时内转交机场行李柜台。'],
+  track_order:['KB-322 · 订单物流查询','按订单号查询最新节点与预计送达时间。'],
+  reset_settings:['KB-402 · 恢复网络设置','设置 → 系统 → 还原 → 还原网络设置；不删除个人数据。'],
+  weather:['KB-501 · 天气查询','按城市返回当天与次日天气、温度区间与风力。'],
+  translate:['KB-510 · 翻译服务','先确认目标语言，再对文本进行翻译。'],
+  shopping_list:['KB-520 · 购物清单','支持创建、添加与查看购物清单。'],
+  freeze_account:['KB-410 · 账户临时冻结','客服可发起 24 小时临时冻结；解冻需实名 + 短信验证。'],
+  oos:['KB-000 · 范围外处理规范','不在服务范围的问题必须明确说明并转人工，不得猜测作答。']
+};
+const REPLY_KEYS = Object.keys(REPLY);
+function replyFor(intent, zh){
+  if(intent==='oos' || intent==='未匹配') return REPLY.oos;
+  if(REPLY[intent]) return REPLY[intent];
+  return '您好，关于「' + (zh || intent) + '」的问题已收到，正在为您整理处理方式；如需要，可随时回复「转人工」。';
+}
+function kbFor(intent){
+  if(KB[intent]) return KB[intent];
+  return ['KB-000 · 通用回复规范','回复须说明依据与下一步动作；无依据时明确告知并转人工。'];
+}
+
+/* ---------- 工单工作台 ---------- */
+const state = { idx: 0, thr: 0.6, filter: 'all', custom: null };
+function routeOf(conf, intent){
+  if(intent==='未匹配' || intent==='oos' || intent==='OUT') return 'human';
+  if(conf >= state.thr) return 'auto';
+  return conf >= state.thr - 0.2 ? 'draft' : 'human';
+}
+function filteredSamples(){
+  return TP.samples.map((s,i)=>({s,i})).filter(({s})=>{
+    if(state.filter==='ok') return s.correct;
+    if(state.filter==='err') return !s.oos && !s.correct;
+    if(state.filter==='oos') return s.oos && !s.correct;
+    return true;
   });
-  lb.addEventListener('click',function(e){ if(e.target!==im) lb.classList.remove('on'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+}
+function renderTickets(){
+  const list = filteredSamples();
+  $('#ticketCount').textContent = `共 ${TP.samples.length} 条 · 当前 ${list.length} 条`;
+  $('#tickets').innerHTML = list.map(({s,i})=>{
+    const badge = s.oos ? (s.correct ? '<span class="badge info">范围外·已拦住</span>' : '<span class="badge oos">范围外被硬答</span>')
+                        : (s.correct ? '<span class="badge ok">答对</span>' : '<span class="badge err">答错</span>');
+    return `<button class="ticket ${(!state.custom && i===state.idx)?'on':''}" data-i="${i}"><div class="q">${esc(s.query)}</div><div class="m"><span>真实：${esc(s.true_zh||s.true)}</span><span>识别为：${esc(s.intent_zh||s.intent)}</span><span>把握度 ${(s.conf*100).toFixed(0)}%</span>${badge}</div></button>`;
+  }).join('');
+  $$('#tickets .ticket').forEach(b=>b.onclick=()=>{ state.custom=null; state.idx=+b.dataset.i; renderTickets(); renderPanel(); });
+}
+function renderPanel(){
+  if(state.custom){ renderCustom(); return; }
+  const s = TP.samples[state.idx]; if(!s) return;
+  const intent = s.intent;
+  const route = routeOf(s.conf, intent);
+  const rtag = route==='auto' ? '<span class="badge pine">AI 自动回复</span>' : route==='draft' ? '<span class="badge oos">建议草稿 · 人工确认</span>' : '<span class="badge err">转人工 · 附排查摘要</span>';
+  const dec = route==='auto'
+    ? `<div class="decision auto"><b>${rtag} 直接回复用户</b><br>把握度 ${(s.conf*100).toFixed(0)}% ≥ 门槛 ${state.thr.toFixed(2)}，且问题是已知类型「${esc(REPLY[intent]?s.intent_zh:intent)}」，AI 直接回复并附知识库依据。</div>`
+    : route==='draft'
+    ? `<div class="decision draft"><b>${rtag} 生成草稿，客服一键确认</b><br>把握度 ${(s.conf*100).toFixed(0)}% 在 ${(state.thr-0.20).toFixed(2)}–${state.thr.toFixed(2)} 之间：AI 先写草稿，客服确认或修改后再发；修改记录回流到错例池。</div>`
+    : `<div class="decision human"><b>${rtag} 不自动回答</b><br>${intent==='oos'||s.oos ? '这是「范围外问题」或把握度不足（'+(s.conf*100).toFixed(0)+'%），AI 不硬答，直接转人工并附排查摘要。' : '把握度只有 '+(s.conf*100).toFixed(0)+'%，低于门槛：转人工，客服可直接接着处理。'}</div>`;
+  const kb = kbFor(intent);
+  const reply = route==='auto' ? `<div class="reply"><div class="lab">AI 准备回复（带依据）</div>${esc(replyFor(intent, s.intent_zh))}<div class="kb">依据：${esc(kb[0])} — ${esc(kb[1])}</div></div>`
+    : route==='draft' ? `<div class="reply"><div class="lab">AI 草稿（客服确认后发送）</div>${esc(replyFor(intent, s.intent_zh))}<div class="kb">依据：${esc(kb[0])} — ${esc(kb[1])}</div></div>`
+    : `<div class="reply"><div class="lab">给人工客服的排查摘要</div><b>用户问题：</b>${esc(s.query)}<br><b>AI 判断：</b>可能是「${esc(s.true_zh||s.true)}」，但把握度只有 ${(s.conf*100).toFixed(0)}%，不自动回答。<br><b>建议：</b>人工先确认诉求，再按标准流程处理。</div>`;
+  const trueTag = s.oos ? '<span class="badge oos">范围外问题</span>' : (s.correct ? '<span class="badge ok">识别正确</span>' : '<span class="badge err">识别错误</span>');
+  $('#panelR').textContent = `样例 #${state.idx+1}`;
+  $('#panel').innerHTML = `
+    <div class="thread"><div class="q">${esc(s.query)}</div><div class="mini"><span>真实意图：<b>${esc(s.true_zh||s.true)}</b></span><span>AI 识别为：<b>${esc(s.intent_zh||s.intent)}</b></span><span>把握度：<b>${(s.conf*100).toFixed(1)}%</b></span>${trueTag}</div></div>
+    <div class="thr"><label for="thr">自动回答的把握门槛</label><input id="thr" type="range" min="0.40" max="0.95" step="0.05" value="${state.thr}"><span class="val" id="thrVal">${state.thr.toFixed(2)}</span></div>
+    ${dec}${reply}
+    <p class="note">调整上面的门槛：AI 会重新判断「自动回复 / 给人草稿 / 转人工」。门槛越高越保守（答对更多，但自动处理更少）。</p>`;
+  const th = $('#thr');
+  if(th) th.oninput = ()=>{ state.thr = +th.value; $('#thrVal').textContent = state.thr.toFixed(2); $('#kpiThr').textContent = state.thr.toFixed(2); renderPanel(); };
+}
+function renderCustom(){
+  const s = state.custom; const route = routeOf(s.conf, s.intent);
+  const rtag = route==='auto' ? '<span class="badge pine">AI 自动回复</span>' : route==='draft' ? '<span class="badge oos">建议草稿 · 人工确认</span>' : '<span class="badge err">转人工</span>';
+  const dec = route==='auto' ? `<div class="decision auto"><b>${rtag}</b><br>把握度 ${(s.conf*100).toFixed(0)}% ≥ ${state.thr.toFixed(2)}，可自动回复。</div>` : route==='draft' ? `<div class="decision draft"><b>${rtag}</b><br>把握度 ${(s.conf*100).toFixed(0)}%，先出一版草稿请客服确认。</div>` : `<div class="decision human"><b>${rtag} · 不自动回答</b><br>${s.intent==='未匹配' ? '没有识别出已知问题类型' : '把握度 '+(s.conf*100).toFixed(0)+'% 低于门槛'}，转人工并附排查摘要。</div>`;
+  $('#panelR').textContent = '自己输入的工单';
+  $('#panel').innerHTML = `<div class="thread"><div class="q">${esc(s.query)}</div><div class="mini"><span>AI 识别为：<b>${esc(s.intent_zh)}</b></span><span>把握度：<b>${(s.conf*100).toFixed(0)}%</b></span><span>规则命中：<b>${esc(s.source)}</b></span></div></div>
+    <div class="thr"><label for="thr">自动回答的把握门槛</label><input id="thr" type="range" min="0.40" max="0.95" step="0.05" value="${state.thr}"><span class="val" id="thrVal">${state.thr.toFixed(2)}</span></div>
+    ${dec}
+    <div class="reply"><div class="lab">${route==='human' ? '给人工客服的排查摘要' : 'AI 准备回复（规则示例）'}</div>${esc(route==='human' ? '用户问题尚未归类到已知的 10 类常见问题，已转人工；建议客服确认诉求。' : '已识别为「'+s.intent_zh+'」，按标准流程为您处理。')}<div class="kb">这里是关键词规则回复示例；完整模型评测见「评测结果」页。</div></div>`;
+  const th = $('#thr');
+  if(th) th.oninput = ()=>{ state.thr = +th.value; $('#thrVal').textContent = state.thr.toFixed(2); $('#kpiThr').textContent = state.thr.toFixed(2); renderCustom(); };
+}
+function runNew(){
+  const q = $('#newTicket').value.trim(); if(!q){ toast('先输入一条问题'); return; }
+  const ql = q.toLowerCase(); let best=null, hits=0;
+  for(const k in TP.rules){ const h = TP.rules[k].filter(w=>ql.includes(w.toLowerCase())).length; if(h>hits){ hits=h; best=k; } }
+  if(!best){ state.custom = {query:q, intent:'未匹配', intent_zh:'未识别（转人工）', conf:0.30, source:'无关键词命中'}; }
+  else { const conf = Math.min(0.92, 0.62 + 0.07*hits); state.custom = {query:q, intent:best, intent_zh:TP.zh[best]||best, conf, source:'命中 '+hits+' 个关键词'}; }
+  renderTickets(); renderPanel();
+}
+
+/* ---------- 评测页静态生成 ---------- */
+function renderEval(){
+  // threshold chart
+  const th = TP.thresholds, xs = th.map(x=>x.t.toFixed(1));
+  const ch1 = echarts.init($('#chThr'));
+  ch1.setOption({ color:['#1F3D33','#AD8E5C'], textStyle:{fontFamily:'"Times New Roman","MiSans",sans-serif',color:'#3B3832'},
+    grid:{left:52,right:22,top:54,bottom:36}, legend:{top:4,left:0,itemWidth:14,itemHeight:8,itemGap:22,textStyle:{fontSize:11.5}},
+    tooltip:{trigger:'axis',formatter:p=>`门槛 ${xs[p[0].dataIndex]}<br>自动处理比例 ${p[0].value}%<br>自动处理中答对率 ${p[1].value}%`},
+    xAxis:{type:'category',data:xs,name:'把握门槛',nameLocation:'middle',nameGap:26,nameTextStyle:{fontSize:11,color:'#7C7669'},axisLine:{lineStyle:{color:'#CFC8B8'}},axisTick:{show:false},axisLabel:{color:'#3B3832',fontSize:11}},
+    yAxis:{type:'value',min:60,max:100,axisLabel:{color:'#6B665B',formatter:'{value}%'},splitLine:{lineStyle:{color:'#ECE7DB'}}},
+    series:[
+      {name:'自动处理比例',type:'line',symbol:'circle',symbolSize:6,data:th.map(x=>+(x.auto_rate*100).toFixed(1)),lineStyle:{width:2.2,color:'#1F3D33'},itemStyle:{color:'#1F3D33'},label:{show:true,fontSize:10.5,color:'#1F3D33',position:'bottom'},labelLayout:{hideOverlap:true}},
+      {name:'自动处理里的答对率',type:'line',symbol:'circle',symbolSize:6,data:th.map(x=>+(x.auto_accuracy*100).toFixed(1)),lineStyle:{width:2.2,color:'#AD8E5C'},itemStyle:{color:'#AD8E5C'},label:{show:true,fontSize:10.5,color:'#8A6D3B',position:'top'},labelLayout:{hideOverlap:true}}
+    ]});
+  // OOS bar chart
+  const oc = TP.oosConfusions.slice(0,8); const gloss = {who_made_you:'谁开发了你',calculator:'算数',w2:'W-2 税表',recipe:'菜谱',directions:'路线',smart_home:'智能家居',restaurant_suggestion:'餐厅推荐',bill_balance:'账单余额'};
+  const labels = oc.map(x=>x.pred);
+  const ch2 = echarts.init($('#chOOS'));
+  ch2.setOption({ textStyle:{fontFamily:'"Times New Roman","MiSans",sans-serif',color:'#3B3832'}, grid:{left:150,right:36,top:8,bottom:24},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:p=>`${p[0].name}：${p[0].value} 条`},
+    xAxis:{type:'value',axisLabel:{color:'#6B665B'},splitLine:{lineStyle:{color:'#ECE7DB'}}},
+    yAxis:{type:'category',inverse:true,data:labels.map(l=>gloss[l]?`${gloss[l]}`:l),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#3B3832',fontSize:11.5}},
+    series:[{type:'bar',barWidth:13,data:oc.map(x=>x.count),itemStyle:{color:'#AD8E5C',borderRadius:[0,2,2,0]},label:{show:true,position:'right',fontSize:11,color:'#3B3832'}}]});
+  window.addEventListener('resize',()=>{ ch1.resize(); ch2.resize(); });
+  // tables
+  $('#tblConf').innerHTML = `<div class="tw"><table class="grid"><thead><tr><th>真实意图</th><th>被误判为</th><th>次数</th></tr></thead><tbody>${TP.confusions.map(c=>`<tr><td>${esc(c.true)}</td><td>${esc(c.pred)}</td><td><b>${c.count}</b></td></tr>`).join('')}</tbody></table></div>`;
+  $('#tblOOS').innerHTML = `<div class="tw"><table class="grid"><thead><tr><th>被误判为</th><th>大意</th><th>次数</th></tr></thead><tbody>${oc.map(x=>`<tr><td>${esc(x.pred)}</td><td>${esc(gloss[x.pred]||'—')}</td><td><b>${x.count}</b></td></tr>`).join('')}</tbody></table></div>`;
+  renderBC('all');
+}
+function renderBC(type){
+  const list = TP.badcases.filter(b=>type==='all'||b.type===type);
+  $('#tblBC').innerHTML = `<thead><tr><th>#</th><th class="l">用户问题</th><th>真实意图</th><th>AI 识别为</th><th>把握度</th><th>类型</th></tr></thead><tbody>${list.map((b,i)=>`<tr><td>${i+1}</td><td class="l wrap">${esc(b.query)}</td><td>${esc(b.true)}</td><td>${esc(b.pred)}</td><td>${(b.conf*100).toFixed(0)}%</td><td>${b.type==='oos_missed'?'<span class="badge oos">范围外被硬答</span>':'<span class="badge err">常见问题答错</span>'}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ---------- PRD 静态内容 ---------- */
+const PRD = {
+  paths:[
+    ['① AI 自动回复','把握度 ≥ 门槛（默认 0.60）且命中知识库标准答案','直接回复并附知识库依据；用户可追问','秒级（P50 ≤ 3 秒），回复带出处'],
+    ['② AI 草稿 + 人工确认','把握度在 0.40–0.60 之间','先写好回复草稿，客服一键发送或修改；修改记录回流','客服单均处理时长下降 ≥ 25%'],
+    ['③ 转人工 + 排查摘要','把握度 < 0.40、范围外问题、投诉 / 情绪激动 / 账户安全','转人工，并附「猜测的问题类型、已查内容、重复进线次数」','用户不用重复描述，客服直接接手'],
+    ['④ 错例回流','用户点「没用」、客服改了答案、质检不合格','收进错例池，每周归因 → 补评测集 → 回归测试后再上线','每周闭环；每次改动前都跑评测']
+  ],
+  kpis:[
+    ['自动化解决率','AI 自动回复且 24 小时内没有再次进线的工单 ÷ 总工单','≥ 70%','工单系统 + 会话记录'],
+    ['自动回复准确率','抽检判对（或用户点「有用」）的回复 ÷ 自动回复量','≥ 93%','质检抽检 + 用户反馈'],
+    ['转人工率','转人工工单 ÷ 总工单（含低把握、范围外、投诉）','20%–30%','转接记录'],
+    ['范围外漏检率','范围外问题被误答成常见问题的数量 ÷ 范围外问题量','≤ 10%（当前 83.7%）','范围外评测集'],
+    ['首次响应时长 P50','用户发出 → 首次回复（AI 或人工）的时间中位数','≤ 3 秒','会话时间戳'],
+    ['一次解决率 / 满意度','24 小时内无二次进线且未转人工 ÷ 已解决；会话后 1–5 星均值','≥ 80% / ≥ 4.3','工单系统 + 满意度回访']
+  ],
+  phases:[
+    ['第 1–2 周','定范围与评测集：整理 Top 80 高频问题、知识条目、5,500 条测试基线与默认门槛 0.6'],
+    ['第 3–4 周','做首版：问题分类 + 把握度判断 + 带依据的回复草稿 + 客服工作台原型，内部试用'],
+    ['第 5–6 周','小流量灰度：只放开 20 个高频问题、门槛 0.6，每天复盘错例'],
+    ['第 7–8 周','逐步放量：补齐范围外识别与易混边界例子；自动化解决率 ≥ 70% 后全量，建立每周评测回归']
+  ],
+  risks:[
+    ['一本正经地答错','范围外识别 + 把握度门槛 + 没依据就转人工'],
+    ['知识库里答案过期','每条知识带版本与更新时间，上线前盘点覆盖率'],
+    ['合规风险','不承诺收益、不替人工做授信结论；敏感信息脱敏后才写入日志'],
+    ['依赖客服系统接口','先做外部轻量工作台，再嵌回客服系统']
+  ],
+  metrics:[
+    ['已知问题答对率','常见的 150 类问题里，识别正确的比例','91.07%（4,500 条）'],
+    ['整体答对率','包含 1,000 条范围外问题一起算','77.47%（5,500 条）'],
+    ['范围外识别率','1,000 条「不在服务范围」的问题里，被正确识别出来的比例','16.3%（163 条）'],
+    ['判为范围外的准确率','被模型判为「范围外」的问题里，真正是范围外的比例','92.61%'],
+    ['自动处理比例','把握度 ≥ 门槛、被 AI 自动处理的问题占比','门槛 0.6 时 71.9%'],
+    ['自动处理里的答对率','被自动处理的问题中，回答正确的比例','门槛 0.6 时 94.3%']
+  ]
+};
+function renderPRD(){
+  $('#tblPath').innerHTML = `<thead><tr><th>处理路径</th><th>什么时候走这条路</th><th>AI 做什么</th><th>体验 / 验收</th></tr></thead><tbody>${PRD.paths.map(r=>`<tr><td class="l"><b>${r[0]}</b></td><td class="l wrap">${r[1]}</td><td class="l wrap">${r[2]}</td><td class="l wrap">${r[3]}</td></tr>`).join('')}</tbody>`;
+  $('#tblKpi').innerHTML = `<thead><tr><th class="l">指标</th><th class="l">怎么算</th><th>首期目标</th><th>数据来源</th></tr></thead><tbody>${PRD.kpis.map(r=>`<tr><td class="l"><b>${r[0]}</b></td><td class="l wrap">${r[1]}</td><td>${r[2]}</td><td class="l wrap">${r[3]}</td></tr>`).join('')}</tbody>`;
+  $('#phases').innerHTML = PRD.phases.map(p=>`<div class="phase"><b>${p[0]}</b><div>${p[1]}</div></div>`).join('');
+  $('#tblRisk').innerHTML = `<thead><tr><th class="l">风险</th><th class="l">应对</th></tr></thead><tbody>${PRD.risks.map(r=>`<tr><td class="l"><b>${r[0]}</b></td><td class="l wrap">${r[1]}</td></tr>`).join('')}</tbody>`;
+  $('#tblMetric').innerHTML = `<thead><tr><th class="l">指标</th><th class="l">怎么算</th><th>本次结果</th></tr></thead><tbody>${PRD.metrics.map(r=>`<tr><td class="l"><b>${r[0]}</b></td><td class="l wrap">${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</tbody>`;
+}
+const FLOW = [
+  ['听清问题','把用户的自然语言转成词频特征，判断属于 150 类常见问题中的哪一类，或属于「范围外」。同时给出把握度（0–100%）。'],
+  ['判断有没有把握','看把握度是否达到门槛：≥ 0.60 才考虑自动回答；0.40–0.60 只给客服草稿；更低或范围外，直接转人工。'],
+  ['查知识库找依据','按识别出的问题类型检索标准答案与知识条目编号；回复必须带上依据，没有依据不允许自动发。'],
+  ['选择处理路径','自动回复 / 草稿确认 / 转人工 三条路自动分流；每一步都写进会话记录，便于复盘。'],
+  ['转人工时附排查摘要','把 AI 的猜测、已查内容、重复进线次数、情绪标签一起交给人工客服，用户不用重新描述一遍。'],
+  ['错例回流','用户点「没用」、客服改了答案、质检不合格的工单进入错例池；每周归因、补评测集、回归后再上线。']
+];
+function renderFlow(){
+  $('#flowNodes').innerHTML = FLOW.map((f,i)=>`<div class="node"><div class="no">${i+1}</div><div><h3>${f[0]}</h3><p>${f[1]}</p></div></div>`).join('');
+}
+
+/* ---------- init ---------- */
+function init(){
+  $$('#tabs button').forEach(b=>b.onclick=()=>{
+    $$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    $$('.tab').forEach(t=>t.classList.toggle('on', t.id==='tab-'+b.dataset.tab));
+    if(b.dataset.tab==='eval') setTimeout(()=>{ window.dispatchEvent(new Event('resize')); }, 60);
+  });
+  $$('#ticketFilters .chip').forEach(c=>c.onclick=()=>{ $$('#ticketFilters .chip').forEach(x=>x.classList.toggle('on',x===c)); state.filter=c.dataset.f; renderTickets(); });
+  $$('#bcFilters .chip').forEach(c=>c.onclick=()=>{ $$('#bcFilters .chip').forEach(x=>x.classList.toggle('on',x===c)); renderBC(c.dataset.t); });
+  $('#quickTix').innerHTML = ['what is my account balance?','帮我查一下余额','I want to pay my bill','上海今天天气怎么样','帮我订一张去上海的机票'].map(t=>`<span class="chip" data-t="${esc(t)}">${esc(t)}</span>`).join('');
+  $$('#quickTix .chip').forEach(c=>c.onclick=()=>{ $('#newTicket').value = c.dataset.t; runNew(); });
+  $('#btnNew').onclick = runNew;
+  $('#btnReset').onclick = ()=>{ state.custom=null; $('#newTicket').value=''; renderTickets(); renderPanel(); };
+  $('#btnExport').onclick = ()=>{
+    const s = state.custom || TP.samples[state.idx];
+    const txt = `# TicketPilot 工单摘要\n\n用户问题：${s.query}\n真实意图：${s.true_zh || s.true || '（自输入）'}\nAI 识别：${s.intent_zh || s.intent}\n把握度：${(s.conf*100).toFixed(1)}%\n自动回答门槛：${state.thr.toFixed(2)}\n处理路径：${routeOf(s.conf, s.intent)==='auto'?'AI 自动回复':routeOf(s.conf,s.intent)==='draft'?'AI 草稿 + 客服确认':'转人工'}\n\n—— 来自 TicketPilot 工作台；评测数据：CLINC150（5,500 条测试集）`;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt],{type:'text/markdown;charset=utf-8'})); a.download='TicketPilot_工单摘要.md'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},400); toast('已导出工单摘要');
+  };
+  renderTickets(); renderPanel(); renderEval(); renderPRD(); renderFlow();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>

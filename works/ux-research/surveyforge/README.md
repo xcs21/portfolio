@@ -1,6 +1,6 @@
 # B3 SurveyForge — 不用装 SPSS，在浏览器里做完问卷统计
 
-> 方向：用户研究 / 市场调研 ｜ 类型：在线统计 · 问卷工作台 ｜ 展示页：`index.html` ｜ 在线工作台：`app.html`
+> 方向：用户研究 / 市场调研 ｜ 类型：在线统计 · 问卷工作台 ｜ 在线工作台：`index.html`（直接打开）｜ 案例说明：`case.html`
 
 一个打开网页就能用的统计工作台：从问卷设计、样本描述到信度、相关、回归、t 检验、卡方检验，全程实时计算；最后一个视图自动把结果写成一份可复制、可下载的研究报告。
 
@@ -43,4 +43,5 @@ SurveyForge 就是 B1 的在线配套工作台：不做全能统计软件，只�
 - EXCEL：`deliverables/SurveyForge_统计结果数据附录.xlsx`
 - 问卷数据：`data/survey_312.csv`
 - 整套打包：`deliverables/B3_SurveyForge_整套交付包.zip`
-- 在线工作台：`app.html`（打开即用）
+- 在线工作台：`index.html`（直接打开；`app.html` 为同一工作台）
+- 案例说明：`case.html`

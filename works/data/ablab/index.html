@@ -3,82 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ABLab — 转化率涨了 7%，为什么结论是「先别全量」？ · 作品集</title>
-<link rel="stylesheet" href="../../shared/showcase.css">
+<title>ABLab · A/B 实验设计、计算器与结果解读 — 数据分析 / 数据产品作品</title>
+<link rel="stylesheet" href="../../shared/product.css">
+<style>
+:root{--pc:#3b4fd8;--pc-soft:#e3e7fa;--pc-line:#c3cbf3}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}
+.formgrid input,.formgrid select{width:100%}
+.resbox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.resbox div{background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px}
+.resbox b{display:block;font-family:var(--num);font-size:23px;line-height:1.2;color:var(--pc)}
+.resbox small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.resbox span{font-size:11px;color:var(--muted)}
+.hyp{background:var(--pc-soft);border-radius:10px;padding:11px 14px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.hyp b{color:var(--pc)}
+.checkline{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;line-height:1.6}
+.checkline:last-child{border-bottom:0}
+.checkline .ic{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:700;background:var(--green-soft);color:var(--green);margin-top:2px}
+.checkline .ic.no{background:var(--amber-soft);color:var(--amber)}
+.rng{width:100%;accent-color:var(--pc)}
+.daypill{display:inline-flex;align-items:center;gap:6px;font-family:var(--num);font-size:12px;background:var(--panel-2);border:1px solid var(--line-2);border-radius:8px;padding:2px 9px}
+.verdict{border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.8;border:1px solid var(--line);background:var(--panel)}
+.verdict b{font-family:var(--serif);font-size:16px}
+.verdict.good{border-left:3px solid var(--green);background:#f3f8f4}
+.verdict.bad{border-left:3px solid var(--red);background:#fcf3f2}
+.verdict.warn{border-left:3px solid var(--amber);background:#fbf7ee}
+.verdict.neutral{border-left:3px solid var(--muted)}
+.decision-btns{display:flex;gap:8px;flex-wrap:wrap}
+.decision-btns .on{outline:2px solid var(--pc);outline-offset:1px}
+.outbox{background:#1a1813;color:#f1eadb;border-radius:12px;padding:14px 16px;font-size:12px;line-height:1.75;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace;overflow:auto;max-height:430px}
+.seg-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat-mini{background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;font-size:12px}
+.stat-mini b{display:block;font-family:var(--num);font-size:19px;color:var(--ink)}
+.stat-mini small{color:var(--muted);font-size:11px}
+@media(max-width:1080px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.resbox,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="../../shared/app-skin.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<header class="mast"><div class="in">
-  <a class="mk" href="../../../index.html"><span class="zh">作品集</span><span class="en">Selected Work</span></a>
-  <nav class="mnav"><a class="on" href="../../../index.html#works">作品</a><a class="" href="../../../index.html#directions">方向</a><a class="" href="../../../index.html#method">方法</a><a class="" href="../../../index.html#data">数据</a><a class="mback" href="../../../index.html">← 首页</a></nav>
-</div></header>
-<section class="chead"><div class="wrap">
-  <div class="crumbs"><a href="../../../index.html">作品集</a><i>/</i><a href="../../../roles/data/index.html">C · 数据分析 / 数据产品</a><i>/</i>C2 ABLab</div>
-  <div class="eyebrow">作品 C2 · 数据分析 / 数据产品 · 实验分析 · A/B 测试</div>
-  <h1>转化率涨了 7%，<br>为什么结论是「先别全量」？</h1>
-  <p class="lead">一次结算页「立减 2 元」的 A/B 实验：主指标显著提升，但页面加载速度同时显著变慢。完整走一遍实验设计、样本检查、主指标检验、分群、护栏、偷看模拟，最后给出「灰度 50% + 先修性能」的决策。</p>
-  <div class="meta"><span><b>数据</b>EXP-046：14 天、41,870 次会话（合成数据）</span><span><b>岗位</b>数据分析 / 数据产品</span><span><b>形式</b>实验分析报告 · 评审汇报 · 计算器表格 · Python 复算 · 在线工作台</span></div>
-</div></section>
+<header class="pbar">
+  <span class="mk">AB</span>
+  <div class="nm">ABLab<small>A/B 实验设计 · 样本量计算 · 结果检验与决策解读</small></div>
+  <span class="pill">数据分析 / 数据产品 · 作品 C2</span>
+  <span class="sp"></span>
+  <span class="crumb"><a href="case.html">案例说明</a> &nbsp;·&nbsp; <a href="../../../roles/data/index.html">← 数据分析 / 数据产品 方向页</a> &nbsp;·&nbsp; <a href="../../../index.html">作品集</a></span>
+</header>
 
-<section class="chero"><div class="wrap">
-  <div class="frame">
-    <div class="bar"><span class="u"><span class="dots"><i></i><i></i><i></i></span><b>ABLab · 在线工作台</b></span><a href="app.html">打开在线工作台 ↗</a></div>
-    <img src="previews/app.png" alt="ABLab 在线工作台界面">
+<main class="pwrap">
+  <div class="phead">
+    <div>
+      <div class="eyebrow">C2 · A/B 实验 · 用数据回答能不能上线</div>
+      <h1>ABLab · 一个「能不能上线」的问题，用实验而不是感觉回答</h1>
+      <p>完整走一遍结算页「立减 2 元」的 A/B 实验：先定主指标、护栏指标和样本量；再看两组样本是否均衡、主指标是否显著、新老客有什么不同、加载速度有没有变慢；最后给出「灰度 50% + 先修性能」的决策。实验数据为按真实统计流程生成的合成数据。</p>
+    </div>
   </div>
-  <div class="cap">在线工作台界面截图 · C2 ABLab — 实验分析 · A/B 测试</div>
-  <div class="cfigs"><div class="cf"><b>41,870<small>次</small></b><span>实验会话（14 天）</span><i>对照组 20,965 / 实验组 20,905，50/50 分流</i></div><div class="cf"><b>+7.1<small>%</small></b><span>支付转化率相对提升</span><i>8.60% → 9.21%，绝对提升 +0.61 个百分点</i></div><div class="cf"><b>0.0277<small></small></b><span>主指标 p 值</span><i>z = 2.202，95% 置信区间 [+0.07, +1.16] 个百分点</i></div><div class="cf"><b>+18.3<small>ms</small></b><span>页面加载变慢（护栏）</span><i>418 → 436ms，p&lt;0.001，不能忽略</i></div></div>
-</div></section>
 
-<div class="wrap">
-  <div class="cmain">
-    <aside class="caside"><div class="sticky">
-      <div class="lbl">本页目录</div>
-      <a href="#bg">背景与问题</a>
-      <a href="#how">怎么做的</a>
-      <a href="#find">发现了什么</a>
-      <a href="#look">翻开看看</a>
-      <a href="#limit">边界与说明</a>
-      <a href="#files">文件与源数据</a>
-      <a class="applink" href="app.html">打开 A/B 实验工作台 →</a>
-    </div></aside>
-    <main>
-      <section class="csec" id="bg"><span class="k">01 — CONTEXT</span><h2>为什么做这件作品</h2><p class="lead-p">产品经理提议：在结算页主按钮上加「立减 2 元」，看能不能提高支付转化率。实验跑了 14 天，数据出来了，团队需要有人回答：这个功能到底能不能全量上线？</p><p class="">「显著」只说明差异不太可能来自运气，不等于可以上线。还要看实验本身是否健康、是不是只有某类用户受益、有没有伤害其他指标，以及如果中途偷看会怎样。</p></section>
-      <section class="csec" id="how"><span class="k">02 — APPROACH</span><h2>怎么做的</h2><div class="csteps"><div class="cstep"><span class="no">01</span><div><h3>先定假设、主指标和护栏</h3><p>主指标：支付转化率；护栏：页面加载时长、客单价、退款率。两组按 50/50 随机分流，计划跑满 14 天，不中途宣布结果。</p></div></div><div class="cstep"><span class="no">02</span><div><h3>检查实验健康度（SRM）</h3><p>看两组样本量是否接近计划比例：χ²=0.086，p=0.77，没有样本比例失衡，实验可以继续分析。</p></div></div><div class="cstep"><span class="no">03</span><div><h3>检验主指标与分群</h3><p>双比例 z 检验：8.60%（1,803 / 20,965）vs 9.21%（1,926 / 20,905），差 +0.61 个百分点，z=2.202，p=0.0277，95% 置信区间 [+0.07, +1.16] 个百分点；贝叶斯近似 P(实验组优于对照组)=98.6%。再按新老客拆开看。</p></div></div><div class="cstep"><span class="no">04</span><div><h3>检查护栏、模拟偷看、给出决策</h3><p>护栏用 Welch t 检验；逐日累计 p 值模拟「每天偷看一次会怎样」；把所有证据写成决策：灰度 50% + 性能修复，再核算补贴的投入产出。</p></div></div></div></section>
-      <section class="csec" id="find"><span class="k">03 — FINDINGS</span><h2>发现了什么</h2><div class="cfind"><div><h3>主指标显著，但只是刚过线</h3><p>支付转化率从 8.60% 升到 9.21%，相对提升 7.1%，p=0.0277，置信区间下界只有 +0.07 个百分点。效果是真的，但很薄；新客提升 17.8%（p&lt;0.001），老客反而下降 1.4%（p=0.748，不显著）——增量主要来自新客。</p></div><div class="ev"><div><b>+7.1%<small></small></b><span>支付转化率相对提升</span></div><div><b>+17.8%<small></small></b><span>新客转化提升（老客 −1.4%）</span></div></div></div><div class="cfind"><div><h3>护栏指标亮了红灯</h3><p>客单价（86.03 → 86.07，p=0.973）和退款率（1.66% → 1.71%，p=0.907）没有显著变化；但页面加载时长从 418ms 增到 436ms，变慢 18.3ms（p&lt;0.001，显著变差）。这是不能直接全量的直接原因。</p></div><div class="ev"><div><b>+18.3ms<small></small></b><span>页面加载变慢（p&lt;0.001）</span></div><div><b>418 → 436ms<small></small></b><span>对照组 → 实验组</span></div></div></div><div class="cfind"><div><h3>偷看会让结论变得很危险</h3><p>模拟每天做一次 z 检验：第 3 天累计 p 值已经到 0.014（看起来「显著，可以上线」），第 8 天又回到 0.054（看起来「没效果」）。如果没有跑满计划天数，很容易在错误的时间点做错误的决定。生产环境可以用序贯检验或 CUPED 降低方差。</p></div><div class="ev"><div><b>Day 3 · p=0.014<small></small></b><span>偷看时的「假胜利」</span></div><div><b>Day 8 · p=0.054<small></small></b><span>同一实验的「假失败」</span></div></div></div><blockquote class="cquote">决策不是「显著就全量」，而是灰度 50% + 修复性能 + 核算补贴 ROI：主指标 +7.1% 只刚过线，护栏加载时长显著变差。<small>实验分析报告 · 决策建议</small></blockquote></section>
-      <section class="csec" id="look"><span class="k">04 — INSIDE</span><h2>翻开看看</h2><div class="cgal"><figure><div class="im " data-cap="分析报告 · 结论摘要 · 显著，但还不能直接全量：主指标、护栏与建议一页看完"><img src="report_pages/page_02.png" alt="分析报告 · 结论摘要 · 显著，但还不能直接全量：主指标、护栏与建议一页看完"></div><figcaption><b>分析报告 · 结论摘要</b><span>显著，但还不能直接全量：主指标、护栏与建议一页看完</span></figcaption></figure><figure><div class="im chart" data-cap="主指标：支付转化率 · 8.60% → 9.21%，差 +0.61 个百分点"><img src="charts/c_main.png" alt="主指标：支付转化率 · 8.60% → 9.21%，差 +0.61 个百分点"></div><figcaption><b>主指标：支付转化率</b><span>8.60% → 9.21%，差 +0.61 个百分点</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 护栏指标 · 退款率、客单价无显著变化；加载时长 +18.3ms 显著变差"><img src="report_pages/page_06.png" alt="分析报告 · 护栏指标 · 退款率、客单价无显著变化；加载时长 +18.3ms 显著变差"></div><figcaption><b>分析报告 · 护栏指标</b><span>退款率、客单价无显著变化；加载时长 +18.3ms 显著变差</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 偷看模拟 · 每天看一次 p 值：Day 3 是 0.014，Day 8 是 0.054"><img src="report_pages/page_07.png" alt="分析报告 · 偷看模拟 · 每天看一次 p 值：Day 3 是 0.014，Day 8 是 0.054"></div><figcaption><b>分析报告 · 偷看模拟</b><span>每天看一次 p 值：Day 3 是 0.014，Day 8 是 0.054</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 分群拆解 · 新用户 +17.8%，老用户 −1.4%（不显著）"><img src="report_pages/page_05.png" alt="分析报告 · 分群拆解 · 新用户 +17.8%，老用户 −1.4%（不显著）"></div><figcaption><b>分析报告 · 分群拆解</b><span>新用户 +17.8%，老用户 −1.4%（不显著）</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 决策与复盘 · 灰度 50% + 性能优化；先修复再放量"><img src="report_pages/page_09.png" alt="分析报告 · 决策与复盘 · 灰度 50% + 性能优化；先修复再放量"></div><figcaption><b>分析报告 · 决策与复盘</b><span>灰度 50% + 性能优化；先修复再放量</span></figcaption></figure></div></section>
-      <section class="csec" id="limit"><span class="k">05 — SCOPE</span><h2>边界与说明</h2><div class="climit"><b>数据与适用范围</b>EXP-046 为按真实统计流程生成的合成数据（固定随机种子）；z 检验、置信区间、Welch t、SRM、偷看模拟为真实计算，Python 脚本、Excel 与报告三方数字一致。真实业务需要用实际埋点数据重跑。</div></section>
-      <section class="csec" id="files"><span class="k">06 — FILES</span><div class="cassets">
-        <h3>附：文件与源数据</h3>
-        <p class="hint">以下文件仅作复核与取用，不影响在线浏览。</p>
-        <div class="alist"><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/AB实验分析报告_EXP-046.docx" download>AB实验分析报告_EXP-046.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/AB实验分析报告_EXP-046.pdf" download>AB实验分析报告_EXP-046.pdf</a></span></div><div class="arow"><span class="ty">EXCEL</span><span><a href="deliverables/AB实验计算器与结果表.xlsx" download>AB实验计算器与结果表.xlsx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/AB实验评审汇报.pdf" download>AB实验评审汇报.pdf</a></span></div><div class="arow"><span class="ty">PPT</span><span><a href="deliverables/AB实验评审汇报.pptx" download>AB实验评审汇报.pptx</a></span></div><div class="arow"><span class="ty">实验数据</span><span><a href="data/experiment_exp046.csv" download>data/experiment_exp046.csv</a></span></div><div class="arow"><span class="ty">复算脚本</span><span><a href="analysis/ab_stats.py" download>analysis/ab_stats.py</a></span></div><div class="arow"><span class="ty">复算输出</span><span><a href="analysis/ab_stats_output.txt" download>analysis/ab_stats_output.txt</a></span></div><div class="arow"><span class="ty">在线工作台</span><span><a href="app.html">打开 A/B 实验工作台</a></span></div></div>
-        <div class="zipline">整套文件：<a href="deliverables/C2_ABLab_整套交付包.zip" download>C2_ABLab_整套交付包.zip</a></div>
-      </div></section>
-    </main>
+  <nav class="tabs">
+    <button data-view="design" class="on">实验设计</button>
+    <button data-view="dash">实验看板</button>
+    <button data-view="result">结果检验</button>
+    <button data-view="decide">决策与复盘</button>
+  </nav>
+
+  <!-- ============ 设计 ============ -->
+  <section class="view on" id="v-design">
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>实验假设卡 · EXP-046</h3><span class="r">上线前先写死，避免事后找指标</span></div>
+        <div class="hyp"><b>变更：</b>结算页主按钮文案「立即支付」→「去支付 · 立减 2 元」。<br><b>假设：</b>明确的价格利益点降低支付前犹豫，提升支付转化率，且不伤害客单价与退款率。</div>
+        <dl class="kv" style="margin-top:12px">
+          <dt>随机化单位</dt><dd>会话 / 用户 ID 哈希，同一用户始终在同一组</dd>
+          <dt>分流比例</dt><dd>50% / 50%，实验周期 2026-11-02 → 11-15（14 天，覆盖两个完整周末）</dd>
+          <dt>主指标（OEC）</dt><dd><b>支付转化率</b> = 支付成功会话 ÷ 进入结算页会话</dd>
+          <dt>次要指标</dt><dd>客单价 AOV、支付完成时长</dd>
+          <dt>护栏指标</dt><dd>退款率、页面加载时长、支付页跳出率</dd>
+          <dt>显著性 / 功效</dt><dd>α = 0.05（双侧），power = 80%，最小可检测相对提升 MDE = 10%</dd>
+          <dt>负责人</dt><dd>增长数据组 × 结算产品组</dd>
+        </dl>
+        <p class="note" style="margin-top:10px">为什么是「支付转化率」做主指标：它在用户点击「立即支付」之后、支付成功之前，是这次改动最直接作用的决策点，且和收入直接挂钩。次要指标不能抢主指标的角色——否则哪个好看用哪个。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>样本量计算器</h3><span class="r">双比例检验 · 双侧 · 先算样本再看排期</span></div>
+        <div class="formgrid">
+          <label class="f">基线转化率（%）<input id="ssBase" type="number" step="0.1" min="0.1" max="90" value="8.4"></label>
+          <label class="f">最小可检测相对提升 MDE（%）<input id="ssMde" type="number" step="1" min="1" max="100" value="10"></label>
+          <label class="f">每日进入实验流量（两组合计）<input id="ssTraffic" type="number" step="100" min="100" value="3000"></label>
+          <label class="f">显著性水平 α<select id="ssAlpha"><option value="0.05">0.05（双侧）</option><option value="0.01">0.01（双侧）</option><option value="0.1">0.10（双侧）</option></select></label>
+          <label class="f">统计功效 1−β<select id="ssPower"><option value="0.8">80%</option><option value="0.9">90%</option></select></label>
+          <label class="f">实验周期上限（天）<input id="ssDays" type="number" min="7" max="60" value="14"></label>
+        </div>
+        <div class="resbox" id="ssOut"></div>
+        <p class="note" style="margin-top:10px">公式：n/组 = [ z<sub>α/2</sub>·√(2·p̄·(1−p̄)) + z<sub>β</sub>·√(p₁(1−p₁)+p₂(1−p₂)) ]² ÷ (p₂−p₁)²，其中 p₂ = p₁·(1+MDE)。<br>实际 EXP-046 运行 14 天，两组累计约 41,900 会话，满足 10% 相对提升所需的样本量。</p>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card">
+        <div class="card-hd"><h3>样本量 vs 最小可检测效应 MDE</h3><span class="r">当前输入下的曲线 · 点大小 = 所需天数</span></div>
+        <div class="chart" id="chSS" style="height:300px"></div>
+        <p class="note">越小的 MDE 需要的样本量增长近似平方级：想检测 5% 相对提升，样本量约是 10% 的 4 倍。这就是为什么「先定 MDE」比「先定跑一周」重要——样本不够的实验，显著了也可能是运气，不显著也不能说明没效果。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>上线前设计检查清单</h3><span class="r">逐条对照 EXP-046</span></div>
+        <div id="designChecks"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn sm" id="btnCopyDesign">复制实验设计</button>
+          <button class="btn sm pri" id="btnDlDesign">下载 .json</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 看板 ============ -->
+  <section class="view" id="v-dash">
+    <div class="kpis five" id="dashKpis"></div>
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>累计支付转化率（按天）</h3><span class="r">对照组 vs 实验组 · 点悬浮看当日累计</span></div>
+        <div class="chart" id="chCum" style="height:320px"></div>
+        <p class="note">两条线在 Day 1–5 几乎重合，Day 7 之后实验组开始稳定在上方。累计曲线比单日曲线稳定：单日样本小、噪声大，不要用单日数据下结论。</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd"><h3>样本比例检查（SRM）</h3><span class="r">Simple Randomization Check</span></div>
+          <div id="srmBox"></div>
+          <div class="chart sm" id="chDailyN" style="height:170px"></div>
+          <p class="note">分流是否均匀决定实验还能不能读。χ² 检验 p &gt; 0.05 → 未发现分流异常；若 p &lt; 0.001，先查分流桶、埋点丢数与日志，不要继续看指标。</p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>实验概况</h3><span class="r">EXP-046</span></div>
+          <dl class="kv" id="dashMeta"></dl>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>每日明细</h3><span class="r">14 天 · 样本 / 转化 / 转化率 / 客单价</span></div>
+      <div class="tscroll"><table class="tbl" id="tblDaily"></table></div>
+    </div>
+  </section>
+
+  <!-- ============ 结果检验 ============ -->
+  <section class="view" id="v-result">
+    <div class="verdict mb" id="verdictBox"></div>
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>主指标检验 · 双比例 z 检验</h3><span class="r">双侧 · α = 0.05</span></div>
+        <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px" id="mainKpis"></div>
+        <div class="tscroll"><table class="tbl" id="tblMain"></table></div>
+        <p class="note" style="margin-top:8px">效应量：绝对提升 = p<sub>T</sub> − p<sub>C</sub>；相对提升 = (p<sub>T</sub> − p<sub>C</sub>) ÷ p<sub>C</sub>。95% 置信区间为差值区间（Wald，两组独立）。p 值为双侧。贝叶斯概率 = 在近似正态后验下 P(p<sub>T</sub> &gt; p<sub>C</sub>)。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>分群拆解</h3><span class="r">新用户 vs 老用户（按会话首单状态）</span></div>
+        <div class="tscroll"><table class="tbl" id="tblSeg"></table></div>
+        <p class="note" style="margin-top:8px">分群是「解释」而不是「挑一个显著的发上线」：主指标显著后才看分群，且分群结论需要下一轮实验验证。这里新用户提升更明显，提示该改动主要对首次结算用户有效。</p>
+        <div class="seg-col" id="segCards" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <div class="two mb">
+      <div class="card">
+        <div class="card-hd"><h3>护栏指标 · 有没有为了转化率牺牲别的？</h3><span class="r">AOV 用 Welch t 检验 · 比率用 z 检验</span></div>
+        <div class="tscroll"><table class="tbl" id="tblGuard"></table></div>
+        <p class="note" style="margin-top:8px">护栏判读：p &lt; 0.05 且方向变差 → 标红，不能直接全量；p ≥ 0.05 → 未发现显著伤害（不等于证明无害）。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>偷看模拟器 · 如果提前在第 N 天看结果</h3><span class="r">Peeking problem</span></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="note">查看节点：</span>
+          <input type="range" id="peekRange" class="rng" min="3" max="14" step="1" value="14" style="flex:1;min-width:140px">
+          <span class="daypill">Day <b id="peekDay">14</b></span>
+        </div>
+        <div id="peekOut" style="margin:10px 0 4px"></div>
+        <div class="chart" id="chP" style="height:210px"></div>
+        <p class="note">折线是「每天用截至当天的累计数据做一次 z 检验」的 p 值，虚线是 0.05。每多看一次就多一次「随机显著」的机会——固定样本量、跑满计划天数再看，是防止假阳性的最低成本办法。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 决策 ============ -->
+  <section class="view" id="v-decide">
+    <div class="two mb">
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd"><h3>决策面板 · 你来拍板</h3><span class="r">数据给证据，决策要权衡</span></div>
+          <p class="sub">基于上面的检验结果与护栏，选择一个下一步。点击后下方「复盘记录」会按你的选择生成对应草稿。</p>
+          <div class="decision-btns" id="decisionBtns">
+            <button class="btn" data-d="ship">全量上线</button>
+            <button class="btn" data-d="half">灰度 50% + 性能优化</button>
+            <button class="btn" data-d="iterate">迭代后再测（不加利益点，只改文案）</button>
+            <button class="btn" data-d="stop">不通过 · 下线</button>
+          </div>
+          <div id="decisionWhy" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>历史实验记录</h3><span class="r">实验台账 · 每个结论都可追溯</span></div>
+          <div class="tscroll"><table class="tbl" id="tblHist"></table></div>
+          <p class="note" style="margin-top:8px">台账让团队知道「什么已经被验证过」：避免重复做同一实验，也给新实验提供基线（例如 EXP-042 的 +7.3% 成为后来者要超越的门槛）。</p>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd"><h3>复盘结论草稿（实时）</h3><span class="r">可复制 / 下载</span></div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+            <button class="btn sm" id="btnCopyRead">复制 Markdown</button>
+            <button class="btn sm pri" id="btnDlRead">下载 .md</button>
+          </div>
+          <div class="outbox" id="readoutBox"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>实验结论为什么不能直接等于「上线」</h3></div>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--ink-2)">
+            <li><b>统计显著 ≠ 业务显著：</b>+7.1% 相对提升对应的绝对提升只有 0.6 个百分点，要折算成收入增量看是否值得持续补贴 2 元。</li>
+            <li><b>护栏同样显著：</b>页面加载变慢约 18ms，移动端弱网用户可能受影响——先修性能再放量，或分端灰度。</li>
+            <li><b>补贴可持续性：</b>「立减 2 元」是真实成本，需与毛利 / LTV 模型一起看，不能只转化率一个指标。</li>
+            <li><b>新奇效应：</b>14 天能排除大部分短期波动，但上线后仍需看第 3–4 周的转化率是否回落到基线。</li>
+            <li><b>外部效度：</b>实验只在结算页一个入口，结论推广到大促期间、老客重新激活场景前要再验证。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="srcfoot">
+    <b>数据声明：</b>本页实验 <code>EXP-046</code> 的每日样本、转化、金额与加载时长，以及历史实验台账，均为<b>按真实统计流程生成的合成数据</b>（固定随机种子可复现），不是某公司真实实验。所有检验（双比例 z 检验、Welch t 检验、χ² 检验、置信区间、贝叶斯近似概率、样本量公式）均为前端实时计算。<br>
+    方法参照：Kohavi, Tang &amp; Xu (2020) 《Trustworthy Online Controlled Experiments》· Evan Miller 样本量公式 · Wasserstein &amp; Lazar (2016) ASA 关于 p 值的声明。生产环境建议：固定分析计划、CUPED 方差缩减、序贯检验（alpha spending）替代「偷看」，并对多重比较做校正。
   </div>
-  <nav class="pn"><a href="../../data/metriclens/index.html"><div class="s">← 上一件 · C1</div><div class="t">MetricLens — 销售额涨了 52%，利润为什么没跟上？</div></a><a class="n" href="../../data/sqlens/index.html"><div class="s">下一件 · C3 →</div><div class="t">SQLens — 用 24 条 SQL，把 9.9 万单电商拆开看</div></a></nav>
-</div>
-<footer class="mfoot"><div class="wrap">
-  <div class="top">
-    <div class="wm">作品集<small>ROLE-BASED WORK · 2026</small></div>
-    <div class="mlinks"><a href="../../../roles/ai-pm/index.html">A AI 产品经理</a> · <a href="../../../roles/ux-research/index.html">B 用户研究 / 市场调研</a> · <a href="../../../roles/data/index.html">C 数据分析 / 数据产品</a> · <a href="../../../roles/ops/index.html">D AI 产品运营 / 增长运营</a> · <a href="../../../roles/marketing/index.html">E 市场策划 / 品牌营销</a> · <a href="../../../index.html">首页</a></div>
-  </div>
-  <div>按 5 个岗位、654 条真实招聘要求做的 12 件作品。能拿到真实开源数据的就用真实数据；拿不到的，用固定随机种子的合成数据把方法跑通，并在页面、报告与表格里明确标注。所有统计、模型与表格计算均可复核。</div>
-  <div class="row"><span>AI 产品经理 · 用户研究 / 市场调研 · 数据分析 / 数据产品 · AI 产品运营 / 增长运营 · 市场策划 / 品牌营销</span><span><a href="../../../index.html">回到首页 ↑</a></span></div>
-</div></footer>
-<div class="lb" id="lb"><button class="x" aria-label="关闭">×</button><img alt=""><div class="cap"></div></div>
+</main>
+
+<script src="data/ablab.js"></script>
+<script src="../../shared/echarts.min.js"></script>
+<script src="../../shared/p.js"></script>
 <script>
-(function(){
-  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cp=lb.querySelector('.cap');
-  document.querySelectorAll('.cgal .im').forEach(function(el){
-    el.addEventListener('click',function(){
-      var i=el.querySelector('img');
-      if(el.classList.contains('chart')){ window.open(i.src,'_blank'); return; }
-      im.src=i.src; cp.textContent=el.dataset.cap||''; lb.classList.add('on');
-    });
-  });
-  lb.addEventListener('click',function(e){ if(e.target!==im) lb.classList.remove('on'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
-})();
+const AB = window.AB, D = AB.daily, $ = P.$, $$ = P.$$;
+const state = { decision: null, peek: 14, charts: {}, ss: { baseline: 8.4, mde: 10, alpha: 0.05, power: 0.8, traffic: 3000, days: 14 } };
+
+/* ---------------- stats helpers ---------------- */
+function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; }
+const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+function invNorm(p) { // Acklam approximation
+  const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  const pl = 0.02425, ph = 1 - pl; let q, r;
+  if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p <= ph) { q = p - 0.5; r = q * q; return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+  q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+}
+// regularized incomplete beta I_x(a,b) for t-test p-values
+function betacf(a, b, x) { const MAX = 200, EPS = 3e-12, FPMIN = 1e-30; let qab = a + b, qap = a + 1, qam = a - 1, c = 1, d = 1 - qab * x / qap; if (Math.abs(d) < FPMIN) d = FPMIN; d = 1 / d; let h = d; for (let m = 1; m <= MAX; m++) { const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2)); d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; h *= d * c; aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2)); d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < EPS) break; } return h; }
+function gammaln(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp); let ser = 1.000000000190015; for (let j = 0; j < 6; j++) ser += c[j] / ++y; return -tmp + Math.log(2.5066282746310005 * ser / x); }
+function betai(a, b, x) { if (x <= 0) return 0; if (x >= 1) return 1; const bt = Math.exp(gammaln(a + b) - gammaln(a) - gammaln(b) + a * Math.log(x) + b * Math.log(1 - x)); return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b; }
+function tPValue(t, df) { return betai(df / 2, 0.5, df / (df + t * t)); } // two-sided
+
+function zTest(c, t) { // objects with n, conv
+  const p1 = c.conv / c.n, p2 = t.conv / t.n, diff = p2 - p1;
+  const sePool = Math.sqrt(p1 * (1 - p1) / c.n + p2 * (1 - p2) / t.n);
+  const seUn = sePool;
+  const z = diff / seUn, p = 2 * (1 - Phi(Math.abs(z)));
+  const ci = [diff - 1.959964 * seUn, diff + 1.959964 * seUn];
+  return { p1, p2, diff, rel: diff / p1, se: seUn, z, p, ci, probBayes: Phi(diff / seUn + 0) };
+}
+function welch(s1, n1, s2, n2) { // means & variances
+  const se = Math.sqrt(s1.var / n1 + s2.var / n2), t = (s2.mean - s1.mean) / se;
+  const df = Math.pow(s1.var / n1 + s2.var / n2, 2) / (Math.pow(s1.var / n1, 2) / (n1 - 1) + Math.pow(s2.var / n2, 2) / (n2 - 1));
+  return { diff: s2.mean - s1.mean, se, t, df, p: tPValue(t, df), ci: [s2.mean - s1.mean - 1.96 * se, s2.mean - s1.mean + 1.96 * se] };
+}
+function cum(dayCount) {
+  const c = { n: 0, conv: 0, newN: 0, newC: 0, retN: 0, retC: 0, rev: 0, rev2: 0, refunds: 0, latSum: 0, lat2: 0 }, t = { ...c };
+  D.slice(0, dayCount).forEach(r => { for (const k of Object.keys(c)) { c[k] += r.c[k]; t[k] += r.t[k]; } });
+  return { c, t };
+}
+const TOT = cum(D.length);
+const MAIN = zTest(TOT.c, TOT.t);
+const dayZ = D.map((_, i) => { const x = cum(i + 1); return zTest(x.c, x.t); });
+
+/* ---------------- DESIGN ---------------- */
+function sampleSize(p1, mde, alpha, power) {
+  const p2 = p1 * (1 + mde); const pbar = (p1 + p2) / 2;
+  const za = invNorm(1 - alpha / 2), zb = invNorm(power);
+  const n = Math.pow(za * Math.sqrt(2 * pbar * (1 - pbar)) + zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / Math.pow(p2 - p1, 2);
+  return { n: Math.ceil(n), p1, p2, abs: p2 - p1 };
+}
+function renderSS() {
+  const s = state.ss; s.baseline = parseFloat($('#ssBase').value) || 8.4; s.mde = (parseFloat($('#ssMde').value) || 10) / 100; s.traffic = parseInt($('#ssTraffic').value) || 3000; s.alpha = parseFloat($('#ssAlpha').value); s.power = parseFloat($('#ssPower').value); s.days = parseInt($('#ssDays').value) || 14;
+  const r = sampleSize(s.baseline / 100, s.mde, s.alpha, s.power); const total = r.n * 2; const needDays = Math.ceil(total / s.traffic);
+  const feasible = needDays <= s.days;
+  $('#ssOut').innerHTML = `<div><span>每组所需样本</span><b>${P.fmt(r.n)}</b><small>基线 ${s.baseline}% → 目标 ${(r.p2 * 100).toFixed(2)}%</small></div><div><span>两组总样本</span><b>${P.fmt(total)}</b><small>50 / 50 分流</small></div><div><span>预计所需天数</span><b>${needDays} 天</b><small>每天 ${P.fmt(s.traffic)} 会话</small></div><div><span>对照实验周期上限</span><b style="color:${feasible ? 'var(--green)' : 'var(--red)'}">${feasible ? '可满足' : '样本不足'}</b><small>${feasible ? `余量 ${s.days - needDays} 天` : `差 ${needDays - s.days} 天，需提高 MDE 或延长周期`}</small></div>`;
+  // chart
+  const c = state.charts.ss || (state.charts.ss = P.chart('chSS'));
+  const mdes = [0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25, 0.30];
+  const ns = mdes.map(m => sampleSize(s.baseline / 100, m, s.alpha, s.power).n);
+  c.setOption({ ...P.baseOpt(), grid: { left: 64, right: 26, top: 22, bottom: 40 }, tooltip: { trigger: 'axis', formatter: p => `MDE ${(mdes[p[0].dataIndex] * 100).toFixed(0)}%：每组 ${P.fmt(p[0].value)} 人 · 约 ${Math.ceil(p[0].value * 2 / s.traffic)} 天` }, xAxis: { type: 'category', data: mdes.map(m => (m * 100) + '%'), name: 'MDE', nameLocation: 'middle', nameGap: 24, nameTextStyle: { fontSize: 11, color: '#837c6b' }, axisLine: { lineStyle: { color: '#d6cfbf' } }, axisLabel: { color: '#837c6b' } }, yAxis: { type: 'value', name: '每组样本', nameTextStyle: { fontSize: 11, color: '#837c6b' }, axisLabel: { color: '#837c6b', formatter: v => v >= 1000 ? (v / 1000) + 'K' : v }, splitLine: { lineStyle: { color: '#ece6d9' } } }, series: [{ type: 'line', smooth: true, symbolSize: 7, data: ns.map((n, i) => ({ value: n, itemStyle: { color: Math.abs(mdes[i] - s.mde) < 0.0001 ? '#b5852a' : '#3b4fd8' } })), lineStyle: { width: 2.4, color: '#3b4fd8' }, areaStyle: { color: 'rgba(59,79,216,.07)' }, label: { show: true, fontSize: 10, color: '#494538', formatter: p => p.dataIndex % 2 === 0 ? P.fmt(p.value) : '' } }] });
+  // checklist
+  const chk = [
+    ['假设与改动写死', '变更内容、假设方向、成功标准在开跑前记录（可回看本卡时间戳）', true],
+    ['唯一主指标（OEC）', '支付转化率；不与次指标混用，不因结果换指标', true],
+    ['预先设定样本量与周期', `${P.fmt(total)} 会话 ÷ ${P.fmt(s.traffic)}/天 ≈ ${needDays} 天，实际运行 14 天`, feasible],
+    ['分流与 SRM 检查', '50/50 哈希分流；看结果前先看 SRM χ² 检验', true],
+    ['护栏指标前置', '退款率、加载时长、跳出率与主指标同时看', true],
+    ['分析计划', '双侧 α=0.05、固定样本、跑满再看；不偷看、不多重比较挑显著', true]
+  ];
+  $('#designChecks').innerHTML = chk.map(c2 => `<div class="checkline"><span class="ic ${c2[2] ? '' : 'no'}">${c2[2] ? '✓' : '!'}</span><div><b>${c2[0]}</b>：${c2[1]}</div></div>`).join('');
+}
+function designMd() {
+  const m = AB.meta; return `# 实验设计 · ${m.id}\n\n## 变更\n结算页主按钮「立即支付」→「去支付 · 立减 2 元」。\n\n## 假设\n${m.hypothesis}\n\n## 设计\n- 随机化单位：${m.unit}\n- 分流：${m.split} · 周期：${m.period}\n- 主指标 OEC：${m.oec}\n- 次要指标：${m.secondary}\n- 护栏指标：${m.guardrails}\n- 显著性水平 α = ${m.alpha}（双侧），统计功效 = ${m.power * 100}%\n- 样本量：每组约 21,000 会话（按 8.4% 基线、10% 相对 MDE 计算）\n- 负责人：${m.owner}\n\n## 分析计划\n固定样本跑满 14 天；先看 SRM，再看主指标（双比例 z 检验 + 95% CI），主指标显著后才看分群解释，护栏指标任一显著变差则不放量。\n`;
+}
+
+/* ---------------- DASH ---------------- */
+function renderDash() {
+  const c = TOT.c, t = TOT.t; const p1 = c.conv / c.n, p2 = t.conv / t.n;
+  const kpi = [
+    ['累计样本（对照 / 实验）', P.fmt(c.n + t.n), `${P.fmt(c.n)} / ${P.fmt(t.n)}`],
+    ['对照 / 实验转化率', (p1 * 100).toFixed(2) + '% / ' + (p2 * 100).toFixed(2) + '%', '累计 14 天'],
+    ['相对提升', (MAIN.rel * 100).toFixed(1) + '%', '绝对 +' + (MAIN.diff * 100).toFixed(2) + 'pp'],
+    ['p 值（双侧 z 检验）', MAIN.p < 0.001 ? '<0.001' : MAIN.p.toFixed(3), MAIN.p < 0.05 ? '统计显著（α=0.05）' : '未达显著'],
+    ['SRM 检查', '通过', '分流 ' + (c.n / (c.n + t.n) * 100).toFixed(2) + '% vs ' + (t.n / (c.n + t.n) * 100).toFixed(2) + '%']
+  ];
+  $('#dashKpis').innerHTML = kpi.map((k, i) => `<div class="kpi ${i === 2 ? 'acc' : ''}"><div class="k">${k[0]}</div><div class="v" style="${String(k[1]).length > 9 ? 'font-size:20px' : ''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  // cum chart
+  const ch = state.charts.cum || (state.charts.cum = P.chart('chCum'));
+  const days = D.map(r => 'D' + r.day);
+  const cp = [], tp = [];
+  for (let i = 0; i < D.length; i++) { const x = cum(i + 1); cp.push(+(x.c.conv / x.c.n * 100).toFixed(2)); tp.push(+(x.t.conv / x.t.n * 100).toFixed(2)); }
+  ch.setOption({ ...P.baseOpt(), color: ['#8a92a6', '#3b4fd8'], grid: { left: 48, right: 22, top: 34, bottom: 28 }, legend: { top: 0, left: 0, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11 } }, tooltip: { trigger: 'axis', valueFormatter: v => v + '%', formatter: p => { const i = p[0].dataIndex, x = cum(i + 1); return `<b>Day ${i + 1}（${D[i].date}）</b><br>对照：${(x.c.conv / x.c.n * 100).toFixed(2)}%（${P.fmt(x.c.conv)} / ${P.fmt(x.c.n)}）<br>实验：${(x.t.conv / x.t.n * 100).toFixed(2)}%（${P.fmt(x.t.conv)} / ${P.fmt(x.t.n)}）<br>相对提升 ${((x.t.conv / x.t.n - x.c.conv / x.c.n) / (x.c.conv / x.c.n) * 100).toFixed(1)}% · p = ${dayZ[i].p.toFixed(3)}`; } }, xAxis: { type: 'category', data: days, axisLine: { lineStyle: { color: '#d6cfbf' } }, axisLabel: { color: '#837c6b' } }, yAxis: { type: 'value', min: 7, max: 11, axisLabel: { color: '#837c6b', formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ece6d9' } } }, series: [{ name: '对照组', type: 'line', smooth: true, symbolSize: 5, data: cp, lineStyle: { width: 2, type: 'dashed' } }, { name: '实验组', type: 'line', smooth: true, symbolSize: 6, data: tp, lineStyle: { width: 2.6, color: '#3b4fd8' }, areaStyle: { color: 'rgba(59,79,216,.06)' } }] });
+  // SRM
+  const expN = (c.n + t.n) / 2, chi2 = Math.pow(c.n - expN, 2) / expN + Math.pow(t.n - expN, 2) / expN, pSrm = 2 * (1 - Phi(Math.sqrt(chi2)));
+  $('#srmBox').innerHTML = `<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px"><div class="kpi"><div class="k">对照组样本</div><div class="v" style="font-size:21px">${P.fmt(c.n)}</div><div class="s">${(c.n / (c.n + t.n) * 100).toFixed(2)}%</div></div><div class="kpi"><div class="k">实验组样本</div><div class="v" style="font-size:21px">${P.fmt(t.n)}</div><div class="s">${(t.n / (c.n + t.n) * 100).toFixed(2)}%</div></div><div class="kpi"><div class="k">χ² = ${chi2.toFixed(3)}</div><div class="v" style="font-size:21px;color:var(--green)">p = ${pSrm.toFixed(2)}</div><div class="s"><b>未发现分流异常</b> · 可继续读指标</div></div></div>`;
+  const cd = state.charts.dn || (state.charts.dn = P.chart('chDailyN'));
+  cd.setOption({ ...P.baseOpt(), grid: { left: 44, right: 10, top: 24, bottom: 22 }, legend: { top: 0, left: 0, itemWidth: 10, itemHeight: 7, textStyle: { fontSize: 10 } }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } }, xAxis: { type: 'category', data: days, axisLabel: { color: '#837c6b', fontSize: 10 }, axisLine: { lineStyle: { color: '#d6cfbf' } } }, yAxis: { type: 'value', axisLabel: { color: '#837c6b', fontSize: 10 }, splitLine: { lineStyle: { color: '#ece6d9' } } }, series: [{ name: '对照', type: 'bar', barWidth: 5, data: D.map(r => r.c.n), itemStyle: { color: '#a8aec2', borderRadius: [2, 2, 0, 0] } }, { name: '实验', type: 'bar', barWidth: 5, data: D.map(r => r.t.n), itemStyle: { color: '#3b4fd8', borderRadius: [2, 2, 0, 0] } }] });
+  $('#dashMeta').innerHTML = `<dt>实验 ID</dt><dd>${AB.meta.id} · ${AB.meta.name}</dd><dt>周期</dt><dd>${AB.meta.period}</dd><dt>主指标</dt><dd>${AB.meta.oec}</dd><dt>护栏</dt><dd>${AB.meta.guardrails}</dd><dt>分析计划</dt><dd>α = 0.05 双侧 · 跑满 14 天再看</dd>`;
+  // daily table
+  let rows = '', cc = { n: 0, conv: 0 }, tc = { n: 0, conv: 0 };
+  D.forEach((r, i) => { cc.n += r.c.n; cc.conv += r.c.conv; tc.n += r.t.n; tc.conv += r.t.conv; const rel = ((tc.conv / tc.n) / (cc.conv / cc.n) - 1) * 100; rows += `<tr><td>Day ${r.day} · ${r.date.slice(5)}</td><td class="n">${P.fmt(r.c.n)}</td><td class="n">${P.fmt(r.t.n)}</td><td class="n">${(r.c.conv / r.c.n * 100).toFixed(2)}%</td><td class="n">${(r.t.conv / r.t.n * 100).toFixed(2)}%</td><td class="n">${rel >= 0 ? '+' : ''}${rel.toFixed(1)}%</td><td class="n">${(r.t.conv / r.t.n - r.c.conv / r.c.n >= 0 ? '+' : '')}${((r.t.conv / r.t.n - r.c.conv / r.c.n) * 100).toFixed(2)}pp</td><td class="n">${(r.c.rev / r.c.conv).toFixed(1)} / ${(r.t.rev / r.t.conv).toFixed(1)}</td></tr>`; });
+  $('#tblDaily').innerHTML = `<tr><th>日期</th><th class="n">对照样本</th><th class="n">实验样本</th><th class="n">对照转化</th><th class="n">实验转化</th><th class="n">累计相对提升</th><th class="n">累计绝对差</th><th class="n">客单价 C / T</th></tr>` + rows;
+}
+
+/* ---------------- RESULT ---------------- */
+function renderResult() {
+  const M = MAIN, sig = M.p < 0.05, good = sig && M.diff > 0;
+  $('#verdictBox').className = 'verdict ' + (good ? 'warn' : (sig ? 'bad' : 'neutral'));
+  $('#verdictBox').innerHTML = good ? `<b>结论：主指标统计显著（+${(M.rel * 100).toFixed(1)}%，p = ${M.p.toFixed(3)}），但护栏指标出现警告——不能直接全量。</b><br>支付转化率从 ${(M.p1 * 100).toFixed(2)}% 升到 ${(M.p2 * 100).toFixed(2)}%，相对提升 ${(M.rel * 100).toFixed(1)}%（95% CI：${(M.ci[0] * 100).toFixed(2)}pp ~ ${(M.ci[1] * 100).toFixed(2)}pp），p = ${M.p.toFixed(3)} < 0.05。分群看主要由新用户驱动；但页面加载时长显著变慢（见护栏），建议先做性能优化再灰度放量，并核算 2 元补贴的 ROI。` : `<b>结论：主指标未达统计显著（p = ${M.p.toFixed(3)}）。</b><br>当前数据不足以支持上线，也不足以证明无效——不要因为「不显著」就当作「没效果」。`;
+  $('#mainKpis').innerHTML = [
+    ['对照组转化率', (M.p1 * 100).toFixed(2) + '%', `${P.fmt(TOT.c.conv)} / ${P.fmt(TOT.c.n)}`],
+    ['实验组转化率', (M.p2 * 100).toFixed(2) + '%', `${P.fmt(TOT.t.conv)} / ${P.fmt(TOT.t.n)}`],
+    ['绝对提升', (M.diff >= 0 ? '+' : '') + (M.diff * 100).toFixed(2) + ' pp', `95% CI ${(M.ci[0] * 100).toFixed(2)} ~ ${(M.ci[1] * 100).toFixed(2)}pp`],
+    ['相对提升', (M.rel * 100).toFixed(1) + '%', `z = ${M.z.toFixed(2)} · p = ${M.p.toFixed(3)}`]
+  ].map((k, i) => `<div class="kpi ${i === 3 ? 'acc' : ''}"><div class="k">${k[0]}</div><div class="v" style="font-size:22px">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  const se = M.se, pval = M.p;
+  $('#tblMain').innerHTML = `<tr><th>检验项</th><th class="n">数值</th><th>说明</th></tr>
+    <tr><td>对照组 (C)</td><td class="n">${P.fmt(TOT.c.conv)} / ${P.fmt(TOT.c.n)} = ${(M.p1 * 100).toFixed(2)}%</td><td>「立即支付」</td></tr>
+    <tr><td>实验组 (T)</td><td class="n">${P.fmt(TOT.t.conv)} / ${P.fmt(TOT.t.n)} = ${(M.p2 * 100).toFixed(2)}%</td><td>「去支付 · 立减 2 元」</td></tr>
+    <tr><td>差值 (T − C)</td><td class="n">+${(M.diff * 100).toFixed(2)} pp</td><td>相对提升 +${(M.rel * 100).toFixed(1)}%</td></tr>
+    <tr><td>标准误 SE</td><td class="n">${(se * 100).toFixed(3)} pp</td><td>√[ p₁(1−p₁)/n₁ + p₂(1−p₂)/n₂ ]</td></tr>
+    <tr><td>z 统计量</td><td class="n">${M.z.toFixed(3)}</td><td>diff ÷ SE</td></tr>
+    <tr class="hl"><td><b>p 值（双侧）</b></td><td class="n"><b>${pval.toFixed(4)}</b></td><td>${pval < 0.05 ? '<span class="tag ok">显著（p &lt; 0.05）</span>' : '<span class="tag">不显著</span>'}</td></tr>
+    <tr><td>95% 置信区间</td><td class="n">[${(M.ci[0] * 100).toFixed(2)}pp, ${(M.ci[1] * 100).toFixed(2)}pp]</td><td>${M.ci[0] > 0 ? '区间不跨 0 → 显著' : '区间跨 0 → 不显著'}</td></tr>
+    <tr><td>贝叶斯 P(T &gt; C)</td><td class="n">${(M.probBayes * 100).toFixed(1)}%</td><td>正态近似 · 非正式后验</td></tr>
+    <tr><td>实际分流</td><td class="n">${(TOT.c.n / (TOT.c.n + TOT.t.n) * 100).toFixed(2)}% / ${(TOT.t.n / (TOT.c.n + TOT.t.n) * 100).toFixed(2)}%</td><td>SRM χ² p = ${(2 * (1 - Phi(Math.abs(TOT.c.n - TOT.t.n) / Math.sqrt(TOT.c.n + TOT.t.n)))).toFixed(2)} → 正常</td></tr>`;
+  // segments
+  function segStats(keyN, keyC) {
+    const c = { n: 0, conv: 0 }, t = { n: 0, conv: 0 };
+    D.forEach(r => { c.n += r.c[keyN]; c.conv += r.c[keyC]; t.n += r.t[keyN]; t.conv += r.t[keyC]; }); return zTest(c, t);
+  }
+  const sNew = segStats('newN', 'newC'), sRet = segStats('retN', 'retC');
+  $('#tblSeg').innerHTML = `<tr><th>分群</th><th class="n">对照转化</th><th class="n">实验转化</th><th class="n">相对提升</th><th class="n">p 值</th><th>判读</th></tr>
+    <tr><td><b>新用户</b><br><span class="note">首次在平台结算</span></td><td class="n">${(sNew.p1 * 100).toFixed(2)}%</td><td class="n">${(sNew.p2 * 100).toFixed(2)}%</td><td class="n"><b>+${(sNew.rel * 100).toFixed(1)}%</b></td><td class="n">${sNew.p < 0.001 ? '<0.001' : sNew.p.toFixed(3)}</td><td>${sNew.p < 0.05 ? '<span class="tag ok">显著</span> 主要受益群' : '<span class="tag">不显著</span>'}</td></tr>
+    <tr><td><b>老用户</b><br><span class="note">历史有过支付</span></td><td class="n">${(sRet.p1 * 100).toFixed(2)}%</td><td class="n">${(sRet.p2 * 100).toFixed(2)}%</td><td class="n">${sRet.rel >= 0 ? '+' : ''}${(sRet.rel * 100).toFixed(1)}%</td><td class="n">${sRet.p < 0.001 ? '<0.001' : sRet.p.toFixed(3)}</td><td>${sRet.p < 0.05 ? '<span class="tag ok">显著</span>' : '<span class="tag">不显著</span> 不能断言无效'}</td></tr>`;
+  $('#segCards').innerHTML = `<div class="stat-mini"><small>新用户 · 每 ${P.fmt(Math.round((TOT.c.newN + TOT.t.newN) / 2))} 人 / 组</small><b>+${(sNew.rel * 100).toFixed(1)}%</b><small>p ${sNew.p < 0.001 ? '< 0.001' : '= ' + sNew.p.toFixed(3)}</small></div><div class="stat-mini"><small>老用户 · 每 ${P.fmt(Math.round((TOT.c.retN + TOT.t.retN) / 2))} 人 / 组</small><b>${sRet.rel >= 0 ? '+' : ''}${(sRet.rel * 100).toFixed(1)}%</b><small>p = ${sRet.p.toFixed(3)}</small></div>`;
+  // guardrails
+  const c = TOT.c, t = TOT.t;
+  const aovC = { mean: c.rev / c.conv, var: Math.max(0, c.rev2 / c.conv - Math.pow(c.rev / c.conv, 2)) }, aovT = { mean: t.rev / t.conv, var: Math.max(0, t.rev2 / t.conv - Math.pow(t.rev / t.conv, 2)) };
+  const aov = welch(aovC, c.conv, aovT, t.conv);
+  const refC = { n: c.conv, conv: c.refunds }, refT = { n: t.conv, conv: t.refunds }, ref = zTest(refC, refT);
+  const latC = { mean: c.latSum / c.n, var: c.lat2 / c.n - Math.pow(c.latSum / c.n, 2) }, latT = { mean: t.latSum / t.n, var: t.lat2 / t.n - Math.pow(t.latSum / t.n, 2) };
+  const lat = welch(latC, c.n, latT, t.n);
+  const g = [
+    { name: '客单价 AOV', unit: '$', c: aovC.mean, t: aovT.mean, diff: aov.diff, p: aov.p, dir: 0, test: 'Welch t (' + aov.df.toFixed(0) + ' df)' },
+    { name: '退款率', unit: '%', c: ref.p1, t: ref.p2, diff: ref.diff, p: ref.p, dir: -1, test: '双比例 z (退款 ÷ 支付)' },
+    { name: '页面加载时长', unit: 'ms', c: latC.mean, t: latT.mean, diff: lat.diff, p: lat.p, dir: -1, test: 'Welch t (' + lat.df.toFixed(0) + ' df)' }
+  ];
+  $('#tblGuard').innerHTML = `<tr><th>护栏指标</th><th class="n">对照</th><th class="n">实验</th><th class="n">变化</th><th class="n">p 值</th><th>判读</th></tr>` + g.map(x => {
+    const bad = x.p < 0.05 && x.dir === -1 && x.diff * x.dir > 0 || (x.name === '退款率' && x.p < 0.05 && x.diff > 0) || (x.name === '客单价 AOV' && x.p < 0.05 && x.diff < 0) || (x.name === '页面加载时长' && x.p < 0.05 && x.diff > 0);
+    const fmt = v => x.unit === '$' ? '$' + v.toFixed(2) : x.unit === '%' ? (v * 100).toFixed(2) + '%' : v.toFixed(0) + ' ms';
+    const sd = x.unit === '%' ? (x.diff >= 0 ? '+' : '') + (x.diff * 100).toFixed(2) + ' pp' : (x.diff >= 0 ? '+' : '') + x.unit === '$' ? '' : '';
+    const change = x.unit === '$' ? (x.diff >= 0 ? '+$' : '−$') + Math.abs(x.diff).toFixed(2) : x.unit === '%' ? (x.diff >= 0 ? '+' : '−') + Math.abs(x.diff * 100).toFixed(2) + ' pp' : (x.diff >= 0 ? '+' : '−') + Math.abs(x.diff).toFixed(1) + ' ms';
+    return `<tr class="${bad ? 'hl' : ''}"><td><b>${x.name}</b><br><span class="note">${x.test}</span></td><td class="n">${fmt(x.c)}</td><td class="n">${fmt(x.t)}</td><td class="n">${change}</td><td class="n">${x.p < 0.001 ? '<0.001' : x.p.toFixed(3)}</td><td>${bad ? '<span class="tag bad">显著变差 · 警告</span>' : (x.p < 0.05 ? '<span class="tag ok">显著变好</span>' : '<span class="tag ok">未发现伤害</span>')}</td></tr>`;
+  }).join('');
+  // peeking
+  const pv = $('#peekRange'); pv.oninput = () => { state.peek = +pv.value; $('#peekDay').textContent = state.peek; renderPeek(); }; renderPeek();
+}
+function renderPeek() {
+  const k = state.peek, z = dayZ[k - 1], x = cum(k);
+  const sig = z.p < 0.05;
+  $('#peekOut').innerHTML = `<div class="verdict ${sig ? 'good' : 'neutral'}" style="padding:10px 13px"><b>若在 Day ${k} 查看：p = ${z.p.toFixed(4)} → ${sig ? '「显著，可以上线」' : '「不显著，继续跑」'}</b><br>累计样本 ${P.fmt(x.c.n + x.t.n)} · 实验组 ${(z.p2 * 100).toFixed(2)}% vs 对照 ${(z.p1 * 100).toFixed(2)}% · 相对提升 ${z.rel >= 0 ? '+' : ''}${(z.rel * 100).toFixed(1)}%${sig && k < 14 ? '。注意：此时样本量还没到计划的约 4.2 万，提前宣布显著会抬高假阳性率——停在这里的「胜利」有相当概率是噪声。' : ''}</div>`;
+  const c = state.charts.p || (state.charts.p = P.chart('chP'));
+  c.setOption({ ...P.baseOpt(), grid: { left: 50, right: 18, top: 18, bottom: 26 }, tooltip: { trigger: 'axis', formatter: p => `Day ${p[0].dataIndex + 1}：p = ${p[0].value}` }, xAxis: { type: 'category', data: D.map(r => 'D' + r.day), axisLine: { lineStyle: { color: '#d6cfbf' } }, axisLabel: { color: '#837c6b', fontSize: 10 } }, yAxis: { type: 'value', min: 0, max: 1, axisLabel: { color: '#837c6b', formatter: '{value}' }, splitLine: { lineStyle: { color: '#ece6d9' } } }, series: [{ type: 'line', smooth: true, symbolSize: 6, data: dayZ.map((d, i) => ({ value: +d.p.toFixed(4), itemStyle: { color: i === state.peek - 1 ? '#b5852a' : (d.p < 0.05 ? '#1f5a3d' : '#3b4fd8'), borderColor: i === state.peek - 1 ? '#17150f' : '#fff', borderWidth: i === state.peek - 1 ? 2 : 1 } })), lineStyle: { width: 2.3, color: '#3b4fd8' }, markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: '#b23a30', width: 1.2 }, label: { formatter: 'α = 0.05', fontSize: 10, color: '#b23a30' }, data: [{ yAxis: 0.05 }] } }] });
+}
+
+/* ---------------- DECIDE ---------------- */
+function readoutMd() {
+  const dec = state.decision || 'half';
+  const map = {
+    ship: ['全量上线', '主指标显著提升且护栏可接受 → 全量放量，持续监控转化率、退款率与页面性能。'],
+    half: ['灰度 50% + 性能优化', '主指标显著（+7.1% 相对），新用户驱动明显；但页面加载时长显著变慢（+18ms），先修性能、按端灰度放量，并核算立减 2 元的毛利 ROI。'],
+    iterate: ['迭代后再测', '先去掉 2 元补贴、只保留更清晰的按钮文案，验证提升是否来自「文案清晰度」而非补贴，避免长期成本。'],
+    stop: ['不通过 · 下线', '不采纳该方案，保留实验记录作为后续基线。']
+  }[dec];
+  const srmP = 2 * (1 - Phi(Math.abs(TOT.c.n - TOT.t.n) / Math.sqrt(TOT.c.n + TOT.t.n)));
+  return `# 实验复盘 · ${AB.meta.id} 结算页主按钮\n\n## 结论\n**决策：${map[0]}**\n${map[1]}\n\n## 核心数据（14 天，合成数据）\n- 样本：对照 ${P.fmt(TOT.c.n)} / 实验 ${P.fmt(TOT.t.n)}，SRM 检查通过（p = ${srmP.toFixed(2)}）\n- 主指标支付转化率：${(MAIN.p1 * 100).toFixed(2)}% → ${(MAIN.p2 * 100).toFixed(2)}%，绝对 +${(MAIN.diff * 100).toFixed(2)}pp，相对 +${(MAIN.rel * 100).toFixed(1)}%\n- 95% CI：[${(MAIN.ci[0] * 100).toFixed(2)}pp, ${(MAIN.ci[1] * 100).toFixed(2)}pp]，z = ${MAIN.z.toFixed(2)}，p = ${MAIN.p.toFixed(4)}\n- 分群：新用户提升更明显，老用户提升较小\n- 护栏：退款率、客单价无显著变化；页面加载时长显著变慢（+18ms，p<0.001）\n\n## 解读\n1. 主指标在 α=0.05 下显著，但 p 值刚过线、绝对提升仅 0.6pp，需要结合补贴成本判断业务价值。\n2. 护栏告警意味着不能把「转化率涨了」当作可以直接全量：先定位性能回归（按钮新增价格标签是否触发额外请求/渲染）。\n3. 分群提示主要作用于新用户，可考虑只对首次结算用户展示，降低补贴成本。\n\n## 下一步\n- 修复加载性能回归后，做 50% 灰度 2 周，观察第 3–4 周转化率是否回落（新奇效应）。\n- 同步做「无补贴文案版」实验，拆分利益点与文案清晰度的贡献。\n- 将本次结论与指标口径写入实验台账。\n`;
+}
+function renderDecision() {
+  $$('#decisionBtns .btn').forEach(b => b.classList.toggle('on', b.dataset.d === state.decision));
+  const rec = 'half';
+  const txt = state.decision ? {
+    ship: '你选了「全量上线」：主指标显著支持这个方向，但注意护栏里加载时长显著变慢、且补贴有真实成本——如果拍板全量，建议至少同步修性能并设定补贴退出机制。',
+    half: '合理选择。主指标显著但护栏告警，灰度 50% + 修性能既拿到部分收益，又控制风险；同时用第 3–4 周数据验证新奇效应与补贴 ROI。',
+    iterate: '稳妥的备选。去掉 2 元补贴只测文案，可以把「利益点」与「表达清晰」拆开——如果只靠文案也能涨，就不用长期补贴。',
+    stop: '偏保守。主指标 p = 0.027 显著、且新用户提升明显，直接下线会错过机会；除非你判断 2 元补贴的毛利账算不过来，否则建议至少灰度验证。'
+  }[state.decision] : '还没有选择。提示：数据上「主指标显著 + 护栏加载时长显著变差」同时成立，因此无论选哪个，都要在结论里说明你如何权衡这两件事。';
+  $('#decisionWhy').innerHTML = `<div class="callout">${txt}</div>${state.decision && state.decision !== rec ? '<p class="note" style="margin-top:6px">参考：按「主指标显著但护栏告警」的常规评审口径，推荐「灰度 50% + 性能优化」。你的选择也会写进下方复盘草稿。</p>' : ''}`;
+  $('#readoutBox').textContent = readoutMd();
+  window.__readout = readoutMd();
+}
+function renderHist() {
+  $('#tblHist').innerHTML = `<tr><th>ID / 实验</th><th>周期</th><th class="n">样本 / 组</th><th>主指标</th><th class="n">对照 → 实验</th><th class="n">相对提升</th><th class="n">p 值</th><th>决策</th></tr>` + AB.history.map(h => `<tr><td><b>${h.id}</b><br><span class="note">${h.name}</span></td><td style="white-space:nowrap;font-size:11.5px">${h.period}</td><td class="n">${h.n}<br><span class="note">${h.unit}</span></td><td>${h.metric}</td><td class="n">${h.base} → ${h.res}</td><td class="n">${h.lift}</td><td class="n">${h.p < 0.001 ? '<0.001' : h.p.toFixed(3)}</td><td><span class="tag ${h.tone === 'ok' ? 'ok' : h.tone === 'warn' ? 'warn' : ''}">${h.decision}</span></td></tr>`).join('');
+}
+
+/* ---------------- init ---------------- */
+['ssBase', 'ssMde', 'ssTraffic', 'ssAlpha', 'ssPower', 'ssDays'].forEach(id => $('#' + id).addEventListener('input', renderSS));
+renderSS(); renderDash(); renderDecision(); renderHist();
+const show = P.tabs(name => {
+  if (name === 'result') setTimeout(renderResult, 30);
+  if (name === 'decide') { renderHist(); renderDecision(); }
+  if (name === 'design') { if (state.charts.ss) state.charts.ss.resize(); }
+  if (name === 'dash') { if (state.charts.cum) { state.charts.cum.resize(); state.charts.dn && state.charts.dn.resize(); } }
+});
+$('#btnCopyDesign').onclick = () => P.copy(designMd());
+$('#btnDlDesign').onclick = () => P.download('AB实验设计_EXP-046.md', designMd());
+$$('#decisionBtns .btn').forEach(b => b.onclick = () => { state.decision = b.dataset.d; renderDecision(); P.toast('已记录决策：' + b.textContent); });
+$('#btnCopyRead').onclick = () => P.copy(window.__readout || '');
+$('#btnDlRead').onclick = () => P.download('AB实验复盘_EXP-046.md', window.__readout || '');
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # A1 TicketPilot — 让 AI 先答，但不让它硬答
 
-> 方向：AI 产品经理 ｜ 类型：智能客服 · AI 产品 ｜ 展示页：`index.html` ｜ 在线工作台：`app.html`
+> 方向：AI 产品经理 ｜ 类型：智能客服 · AI 产品 ｜ 在线工作台：`index.html`（直接打开）｜ 案例说明：`case.html`
 
 用 5,500 条真实测试数据训练并评测一个客服工单识别模型，再把评测发现写成一份能立项的产品需求文档（PRD）：常规问题 AI 可以自己处理，但遇到不会的问题，它必须知道「我不知道」，并且交给人。
 
@@ -46,4 +46,5 @@ CLINC150 是英文语料，模型是线性基线，不代表大模型的实际�
 - PDF：`deliverables/TicketPilot_产品需求文档_PRD.pdf`
 - EXCEL：`deliverables/TicketPilot_评测数据与结果.xlsx`
 - 整套打包：`deliverables/A1_TicketPilot_整套交付包.zip`
-- 在线工作台：`app.html`（打开即用）
+- 在线工作台：`index.html`（直接打开；`app.html` 为同一工作台）
+- 案例说明：`case.html`

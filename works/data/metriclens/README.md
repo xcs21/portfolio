@@ -1,6 +1,6 @@
 # C1 MetricLens — 销售额涨了 52%，利润为什么没跟上？
 
-> 方向：数据分析 / 数据产品 ｜ 类型：经营分析 · 零售数据 ｜ 展示页：`index.html` ｜ 在线工作台：`app.html`
+> 方向：数据分析 / 数据产品 ｜ 类型：经营分析 · 零售数据 ｜ 在线工作台：`index.html`（直接打开）｜ 案例说明：`case.html`
 
 用 9,994 行真实零售订单做一次经营复盘：从四年的年度趋势、2018 年 11 月的单月异动瀑布，到 17 个子品类的增长矩阵，最后落到指标口径与数据质量——每个数字都能用 SQL 和 Excel 复核。
 
@@ -49,4 +49,5 @@
 - SQL 脚本：`sql/retail_analysis.sql`
 - SQL 运行结果：`sql/query_results.md`
 - 整套打包：`deliverables/C1_MetricLens_整套交付包.zip`
-- 在线工作台：`app.html`（打开即用）
+- 在线工作台：`index.html`（直接打开；`app.html` 为同一工作台）
+- 案例说明：`case.html`

@@ -1,6 +1,6 @@
 # B2 VOC Insight — 3.3 万条应用商店评论，先修哪一个问题？
 
-> 方向：用户研究 / 市场调研 ｜ 类型：用户原声 · 评论研究 ｜ 展示页：`index.html` ｜ 在线工作台：`app.html`
+> 方向：用户研究 / 市场调研 ｜ 类型：用户原声 · 评论研究 ｜ 在线工作台：`index.html`（直接打开）｜ 案例说明：`case.html`
 
 把 Google Play 上 33,752 条真实用户评论，变成一份能直接排优先级的问题清单：哪个问题被骂得最多、哪个应用问题最严重、用户原话是什么。每一条建议都能追回到原始评论。
 
@@ -46,4 +46,5 @@
 - PDF：`deliverables/VOC洞察研究报告.pdf`
 - EXCEL：`deliverables/VOC证据库与编码表.xlsx`
 - 整套打包：`deliverables/B2_VOC_Insight_整套交付包.zip`
-- 在线工作台：`app.html`（打开即用）
+- 在线工作台：`index.html`（直接打开；`app.html` 为同一工作台）
+- 案例说明：`case.html`

@@ -7,22 +7,22 @@
 ## 在线访问（手机 / 电脑直接打开）
 
 - **总入口**：<https://xcs21.github.io/portfolio/>
-- 每个项目都有独立链接；打开案例页后点「打开在线工作台 / 打开…」即可交互，也可以直接打开对应 `app.html`。
+- 每个项目的主链接**直接打开在线工作台**（手机 / 电脑打开即用，无需再点一次）；工作台顶部有「案例说明」，可查看背景、发现、边界与文件。
 
-| 编号 | 作品 | 方向 | 案例页（独立链接） | 在线工作台 |
+| 编号 | 作品 | 方向 | 在线工作台（独立链接，直接打开） | 案例说明 |
 |---|---|---|---|---|
-| A1 | TicketPilot | AI 产品经理 | <https://xcs21.github.io/portfolio/works/ai-pm/ticketpilot/> | [工作台](https://xcs21.github.io/portfolio/works/ai-pm/ticketpilot/app.html) |
-| A2 | Req2Spec | AI 产品经理 | <https://xcs21.github.io/portfolio/works/ai-pm/req2spec/> | [工作台](https://xcs21.github.io/portfolio/works/ai-pm/req2spec/app.html) |
-| B1 | SPSS Copilot | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/spss-copilot/> | [工作台](https://xcs21.github.io/portfolio/works/ux-research/spss-copilot/app.html) |
-| B2 | VOC Insight | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/voicelens/> | [工作台](https://xcs21.github.io/portfolio/works/ux-research/voicelens/app.html) |
-| B3 | SurveyForge | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/surveyforge/> | [工作台](https://xcs21.github.io/portfolio/works/ux-research/surveyforge/app.html) |
-| C1 | MetricLens | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/metriclens/> | [工作台](https://xcs21.github.io/portfolio/works/data/metriclens/app.html) |
-| C2 | ABLab | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/ablab/> | [工作台](https://xcs21.github.io/portfolio/works/data/ablab/app.html) |
-| C3 | SQLens | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/sqlens/> | [工作台](https://xcs21.github.io/portfolio/works/data/sqlens/app.html) |
-| D1 | GrowthLoop | AI 产品运营 / 增长运营 | <https://xcs21.github.io/portfolio/works/ops/growthloop/> | [工作台](https://xcs21.github.io/portfolio/works/ops/growthloop/app.html) |
-| D2 | ContentOS | AI 产品运营 / 增长运营 | <https://xcs21.github.io/portfolio/works/ops/contentos/> | [工作台](https://xcs21.github.io/portfolio/works/ops/contentos/app.html) |
-| E1 | CampaignCraft | 市场策划 / 品牌营销 | <https://xcs21.github.io/portfolio/works/marketing/campaigncraft/> | [工作台](https://xcs21.github.io/portfolio/works/marketing/campaigncraft/app.html) |
-| E2 | BrandPulse | 市场策划 / 品牌营销 | <https://xcs21.github.io/portfolio/works/marketing/brandpulse/> | [工作台](https://xcs21.github.io/portfolio/works/marketing/brandpulse/app.html) |
+| A1 | TicketPilot | AI 产品经理 | <https://xcs21.github.io/portfolio/works/ai-pm/ticketpilot/> | [案例说明](https://xcs21.github.io/portfolio/works/ai-pm/ticketpilot/case.html) |
+| A2 | Req2Spec | AI 产品经理 | <https://xcs21.github.io/portfolio/works/ai-pm/req2spec/> | [案例说明](https://xcs21.github.io/portfolio/works/ai-pm/req2spec/case.html) |
+| B1 | SPSS Copilot | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/spss-copilot/> | [案例说明](https://xcs21.github.io/portfolio/works/ux-research/spss-copilot/case.html) |
+| B2 | VOC Insight | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/voicelens/> | [案例说明](https://xcs21.github.io/portfolio/works/ux-research/voicelens/case.html) |
+| B3 | SurveyForge | 用户研究 / 市场调研 | <https://xcs21.github.io/portfolio/works/ux-research/surveyforge/> | [案例说明](https://xcs21.github.io/portfolio/works/ux-research/surveyforge/case.html) |
+| C1 | MetricLens | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/metriclens/> | [案例说明](https://xcs21.github.io/portfolio/works/data/metriclens/case.html) |
+| C2 | ABLab | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/ablab/> | [案例说明](https://xcs21.github.io/portfolio/works/data/ablab/case.html) |
+| C3 | SQLens | 数据分析 / 数据产品 | <https://xcs21.github.io/portfolio/works/data/sqlens/> | [案例说明](https://xcs21.github.io/portfolio/works/data/sqlens/case.html) |
+| D1 | GrowthLoop | AI 产品运营 / 增长运营 | <https://xcs21.github.io/portfolio/works/ops/growthloop/> | [案例说明](https://xcs21.github.io/portfolio/works/ops/growthloop/case.html) |
+| D2 | ContentOS | AI 产品运营 / 增长运营 | <https://xcs21.github.io/portfolio/works/ops/contentos/> | [案例说明](https://xcs21.github.io/portfolio/works/ops/contentos/case.html) |
+| E1 | CampaignCraft | 市场策划 / 品牌营销 | <https://xcs21.github.io/portfolio/works/marketing/campaigncraft/> | [案例说明](https://xcs21.github.io/portfolio/works/marketing/campaigncraft/case.html) |
+| E2 | BrandPulse | 市场策划 / 品牌营销 | <https://xcs21.github.io/portfolio/works/marketing/brandpulse/> | [案例说明](https://xcs21.github.io/portfolio/works/marketing/brandpulse/case.html) |
 
 线上版本由 GitHub Pages 托管（公开仓库 `xcs21/portfolio`）；`_build/`、`_archive/` 与根目录旧个人项目不进入公开仓库，招聘研究附件随站发布。
 
@@ -32,8 +32,8 @@
 |---|---|---|
 | 首页 | `index.html` | 深墨绿封面；3 件代表作大图；12 件全部作品；5 个方向；方法；数据来源逐件声明 |
 | 方向页 ×5 | `roles/<role>/index.html` | 把 130+ 条招聘要求翻译成人话：最常被要求的 5 件事（占比 + 含义 + 对应作品）、本方向作品、招聘方原话、完整统计折叠区 |
-| 案例页 ×12 | `works/<role>/<project>/index.html` | 背景与问题 → 怎么做的 → 发现了什么 → 翻开看看（报告 / 图表 / 主视觉）→ 边界与说明 → 文件与源数据；顶部为在线演示截图 |
-| 在线工作台 ×12 | `works/<role>/<project>/app.html` | 可交互的纯前端工具（双击可用） |
+| 在线工作台 ×12（项目独立入口） | `works/<role>/<project>/index.html`（`app.html` 为同一页面） | 打开即用；纯前端可交互工具，手机 / 电脑均可用；项目主链接直接进入工作台 |
+| 案例说明 ×12 | `works/<role>/<project>/case.html` | 背景与问题 → 怎么做的 → 发现了什么 → 翻开看看 → 边界与说明 → 文件与源数据；从工作台顶部「案例说明」进入 |
 | 招聘研究 | `research/<role>/{report.md,jds.json,analysis.json}` | 5 个方向、654 条真实招聘启事全文与统计（去重 247 家公司） |
 
 设计语言：墨绿 `#1F3D33` / 象牙纸 `#F3F0E9` / 黄铜细线 `#AD8E5C`；字体：中文统一 MiSans（小米字体），英文与数字统一 Times New Roman（本地字体文件位于 `works/shared/fonts/`，`works/shared/fonts.css` 提供 @font-face，并已安装到本机 Windows 字体）。首页、方向页不依赖 JavaScript；案例页仅有图片放大与外部打开的小脚本。
@@ -109,7 +109,7 @@
 - `showcase_roles.py`、`showcase_cases.py`：方向页与 12 个案例页的全部文案（平实中文）。
 - `gen_showcase.py`：生成 `index.html`、5 个方向页、12 个案例页；`gen_showcase_readmes.py` 同步各作品目录的 `README.md`。
 - `clean_xlsx.py`：重建 11 个工作簿的「摘要」工作表并跑重算校验、生成预览图（`previews/xlsx-01.png`）；C3 SQLens 的 Excel 由 `build_sqlens_xlsx.py` 直接生成「摘要」三段式。
-- `verify_site.py`：Playwright + 本机 Chrome 全站校验（30 个页面 × 桌面 1440px / 手机 390px = 60 项）：JS 错误、横向溢出、全部本地链接是否存在。
+- `verify_site.py`：Playwright + 本机 Chrome 全站校验（42 个页面 × 桌面 1440px / 手机 390px = 84 项）：JS 错误、横向溢出、全部本地链接是否存在。
 - `build_sqlens_core.py` / `build_sqlens_docs.py` / `build_sqlens_xlsx.py` / `sqlens_queries.py`：C3 SQLens 的 24 条查询、报告、汇报与 Excel 生成。
 - 其余 `build_*.py`、`deckkit.py`、`reportkit.py`、`docxkit.py`、`chartkit.py`、`kit.py` 用于生成各作品的报告（PDF / Word）、汇报（PPTX / PDF）、图表与校验；`works/shared/showcase.css` 为展示版样式。
 
@@ -120,8 +120,9 @@
 ├─ index.html                     # 首页（作品集 · 展示版）
 ├─ roles/<role>/index.html        # 5 个方向页
 ├─ works/<role>/<project>/
-│    ├─ index.html                # 案例页
-│    ├─ app.html                  # 在线演示
+│    ├─ index.html                # 在线工作台（项目独立入口）
+│    ├─ app.html                  # 同一工作台副本
+│    ├─ case.html                 # 案例说明（从工作台顶部进入）
 │    ├─ README.md                 # 与案例页一致的文字版
 │    ├─ deliverables/             # 报告 / 汇报 / Excel / 整套 ZIP
 │    ├─ previews/ report_pages/ charts/ …  # 页面与案例页用图
@@ -135,7 +136,7 @@
 
 ## 验证
 
-- `python _build/verify_site.py`：30 个页面（首页 + 5 个方向页 + 12 个案例页 + 12 个在线工作台）× 1440px / 390px 两档 = 60 项，0 JS 错误、0 资源加载失败、0 横向溢出、0 死链（2026-12-21 复核通过）。
+- `python _build/verify_site.py`：42 个页面（首页 + 5 个方向页 + 12 个工作台入口 + 12 个 app.html + 12 个案例说明页）× 1440px / 390px 两档 = 84 项，0 JS 错误、0 资源加载失败、0 横向溢出、0 死链（2026-12-21 复核通过）。
 - 12 个 Excel 工作簿 verify 全部 pass（合计 10,162 个公式，0 错误；SQLens 2,270 个公式，11 项复算校验全部「通过」）；SQLens 的 PDF / DOCX / PPTX 字体核验为 MiSans + Times New Roman；SQLens 工作台在桌面 / 手机端 0 报错、0 横向溢出，在线试跑库 8,000 单可实时执行。
 - 11 个旧工作簿由 `python _build/clean_xlsx.py` 重建并校验；C3 SQLens 由 `_build/build_sqlens_xlsx.py` 生成后跑 LibreOffice 重算与 verify。
 - 目检截图：首页（桌面 / 手机）、方向页（AI 产品 / 用户研究 / 数据 / 运营 / 市场）、案例页（含 C3 SQLens）、11 个在线工作台共 41 个图表画布逐张截图、SQLens 17 页报告、12 页汇报、Excel 摘要预览。

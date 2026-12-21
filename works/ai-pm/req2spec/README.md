@@ -1,6 +1,6 @@
 # A2 Req2Spec — 把一段口语需求，写成能评审、能验收的 PRD
 
-> 方向：AI 产品经理 ｜ 类型：需求分析 · PRD 工作台 ｜ 展示页：`index.html` ｜ 在线工作台：`app.html`
+> 方向：AI 产品经理 ｜ 类型：需求分析 · PRD 工作台 ｜ 在线工作台：`index.html`（直接打开）｜ 案例说明：`case.html`
 
 业务方只说了两句话，怎么变成研发能排期、测试能验收的文档？Req2Spec 把需求拆解固定成 7 个问题、12 项自检，交付三份完整样例 PRD，以及一个可以当场粘贴需求试拆的网页工具。
 
@@ -44,4 +44,5 @@ Req2Spec 把这件事拆成一条固定路径：不管什么需求，都按同�
 - PDF：`deliverables/Req2Spec_产品方案与需求拆解方法.pdf`
 - PPT：`deliverables/Req2Spec_产品方案与需求拆解方法.pptx`
 - 整套打包：`deliverables/A2_Req2Spec_整套交付包.zip`
-- 在线工作台：`app.html`（打开即用）
+- 在线工作台：`index.html`（直接打开；`app.html` 为同一工作台）
+- 案例说明：`case.html`

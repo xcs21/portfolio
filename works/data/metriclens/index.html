@@ -3,82 +3,451 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MetricLens — 销售额涨了 52%，利润为什么没跟上？ · 作品集</title>
-<link rel="stylesheet" href="../../shared/showcase.css">
+<title>MetricLens · 经营指标看板与异动归因 — 数据分析 / 数据产品作品</title>
+<link rel="stylesheet" href="../../shared/product.css">
+<style>
+:root{--pc:#3b4fd8;--pc-soft:#e3e7fa;--pc-line:#c3cbf3}
+.hact .tag.pc{background:#e3e7fa;color:#3b4fd8}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ylist{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.sig{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.alert{border:1px solid var(--line);border-left:3px solid var(--amber);background:var(--panel);border-radius:0 10px 10px 0;padding:9px 12px;font-size:12.5px;line-height:1.65;margin-bottom:8px;cursor:pointer;text-align:left;width:100%;display:block;color:var(--ink)}
+.alert:hover{border-color:var(--pc);border-left-color:var(--pc);background:var(--panel-2)}
+.alert.on{border-color:var(--pc);border-left-color:var(--pc);background:var(--pc-soft)}
+.alert b{display:block;font-size:12.5px}
+.alert small{color:var(--muted);font-size:11px;display:block}
+.alert.bad{border-left-color:var(--red)}
+.alert.good{border-left-color:var(--green)}
+.insight{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--pc);border-radius:0 12px 12px 0;padding:13px 16px;font-size:13px;line-height:1.8;color:var(--ink-2)}
+.insight b{color:var(--ink)}
+.insight .big{font-family:var(--num);font-size:17px;color:var(--pc);font-weight:700;margin:0 2px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.ctrl label.f{min-width:132px}
+.legend-inline{display:flex;gap:14px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.legend-inline i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.chk-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quad div{background:var(--panel-2);border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.6}
+.quad b{display:block;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media(max-width:1080px){.sig{grid-template-columns:minmax(0,1fr)}.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.kpis.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="../../shared/app-skin.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<header class="mast"><div class="in">
-  <a class="mk" href="../../../index.html"><span class="zh">作品集</span><span class="en">Selected Work</span></a>
-  <nav class="mnav"><a class="on" href="../../../index.html#works">作品</a><a class="" href="../../../index.html#directions">方向</a><a class="" href="../../../index.html#method">方法</a><a class="" href="../../../index.html#data">数据</a><a class="mback" href="../../../index.html">← 首页</a></nav>
-</div></header>
-<section class="chead"><div class="wrap">
-  <div class="crumbs"><a href="../../../index.html">作品集</a><i>/</i><a href="../../../roles/data/index.html">C · 数据分析 / 数据产品</a><i>/</i>C1 MetricLens</div>
-  <div class="eyebrow">作品 C1 · 数据分析 / 数据产品 · 经营分析 · 零售数据</div>
-  <h1>销售额涨了 52%，<br>利润为什么没跟上？</h1>
-  <p class="lead">用 9,994 行真实零售订单做一次经营复盘：从四年的年度趋势、2018 年 11 月的单月异动瀑布，到 17 个子品类的增长矩阵，最后落到指标口径与数据质量——每个数字都能用 SQL 和 Excel 复核。</p>
-  <div class="meta"><span><b>数据</b>Sample Superstore 真实订单 9,994 行（原始 10,800 行）</span><span><b>岗位</b>数据分析 / 数据产品</span><span><b>形式</b>经营分析报告 · 8 条 SQL · 公式模型 · 在线看板</span></div>
-</div></section>
+<header class="pbar">
+  <span class="mk">ML</span>
+  <div class="nm">MetricLens<small>经营指标看板 · 异动归因 · 品类矩阵 · 指标口径</small></div>
+  <span class="pill">数据分析 / 数据产品 · 作品 C1</span>
+  <span class="sp"></span>
+  <span class="crumb"><a href="case.html">案例说明</a> &nbsp;·&nbsp; <a href="../../../roles/data/index.html">← 数据分析 / 数据产品 方向页</a> &nbsp;·&nbsp; <a href="../../../index.html">作品集</a></span>
+</header>
 
-<section class="chero"><div class="wrap">
-  <div class="frame">
-    <div class="bar"><span class="u"><span class="dots"><i></i><i></i><i></i></span><b>MetricLens · 在线工作台</b></span><a href="app.html">打开在线工作台 ↗</a></div>
-    <img src="previews/app.png" alt="MetricLens 在线工作台界面">
+<main class="pwrap">
+  <div class="phead">
+    <div>
+      <div class="eyebrow">C1 · 零售经营分析 · 从看板到归因、口径</div>
+      <h1>MetricLens · 销售额涨了，利润为什么没跟上？</h1>
+      <p>用 GitHub 开源的 Sample Superstore 真实零售订单（原始 10,800 行，去重后 9,994 行，2015-01 至 2018-12 共 48 个月）：按年份看总览，任意月份一键拆到品类 / 地区 / 客户群，看 17 个子品类的增长质量，最后把数据质量与指标口径摊开讲清楚。</p>
+    </div>
   </div>
-  <div class="cap">在线工作台界面截图 · C1 MetricLens — 经营分析 · 零售数据</div>
-  <div class="cfigs"><div class="cf"><b>9,994<small>行</small></b><span>真实订单明细</span><i>去重后 48 个月、5,009 个订单、793 个客户</i></div><div class="cf"><b>$2.30M<small></small></b><span>四年累计销售额</span><i>利润 $286.4K，整体利润率 12.5%</i></div><div class="cf"><b>1.4<small>%</small></b><span>Furniture 2018 利润率</span><i>销售额 $215K，利润仅 $3.0K</i></div><div class="cf"><b>+52.3<small>%</small></b><span>2018 年 11 月销售环比</span><i>增加 $40,671，但利润只增长 4.5%</i></div></div>
-</div></section>
 
-<div class="wrap">
-  <div class="cmain">
-    <aside class="caside"><div class="sticky">
-      <div class="lbl">本页目录</div>
-      <a href="#bg">背景与问题</a>
-      <a href="#how">怎么做的</a>
-      <a href="#find">发现了什么</a>
-      <a href="#look">翻开看看</a>
-      <a href="#limit">边界与说明</a>
-      <a href="#files">文件与源数据</a>
-      <a class="applink" href="app.html">打开经营分析看板 →</a>
-    </div></aside>
-    <main>
-      <section class="csec" id="bg"><span class="k">01 — CONTEXT</span><h2>为什么做这件作品</h2><p class="lead-p">这是一份典型的零售经营复盘。公司四年销售额 230 万美元，但管理层感觉「越卖越忙，利润没见涨」。数据里其实藏着答案：增长质量在分化，有的品类卖得多却不赚钱，有的月份冲得很高但利润没跟上。</p><p class="">数据来自公开的 Sample Superstore：2015 年 1 月到 2018 年 12 月的订单商品行。原始 10,800 行按 Row ID 去重后是 9,994 行，金额单位美元。</p></section>
-      <section class="csec" id="how"><span class="k">02 — APPROACH</span><h2>怎么做的</h2><div class="csteps"><div class="cstep"><span class="no">01</span><div><h3>先清洗，再定口径</h3><p>检查主键、关键字段缺失和异常值，去重后保留 9,994 行；所有比率都按「先汇总、再相除」计算，避免把比率的平均当成整体比率。导出一张 SQLite 表和一份清洗后的 CSV。</p></div></div><div class="cstep"><span class="no">02</span><div><h3>写 8 条 SQL 回答问题</h3><p>年度核心指标、品类利润率、地区利润率、月度环比（窗口函数 LAG）、2018 年 11 月异动归因、子品类增长、折扣与负利润、数据质量检查——全部在 SQLite 实跑，结果写进 SQL 结果文档。</p></div></div><div class="cstep"><span class="no">03</span><div><h3>用瀑布图拆解单月异动</h3><p>2018 年 11 月销售额比 10 月多了 $40,671。拆成三类客户群：Consumer +$26,596、Corporate +$19,767、Home Office −$5,692；再看 12 月为什么立刻跌回去。</p></div></div><div class="cstep"><span class="no">04</span><div><h3>落到行动与口径治理</h3><p>17 个子品类按「规模、增速、利润率」放到一张矩阵里；建立指标字典（每个指标的口径、公式、负责人）和数据质量检查清单；Excel 模型用公式重算全部结论。</p></div></div></div></section>
-      <section class="csec" id="find"><span class="k">03 — FINDINGS</span><h2>发现了什么</h2><div class="cfind"><div><h3>2018 年销售创新高，但利润率反而下降了</h3><p>四年销售额：484,248 → 470,533 → 609,206 → 733,215 美元；利润：49,544 → 61,619 → 81,795 → 93,439 美元。2018 年利润率 12.7%，低于 2017 年的 13.4%——增长是靠折扣和低毛利品类换来的。</p></div><div class="ev"><div><b>12.7%<small></small></b><span>2018 年利润率（2017 为 13.4%）</span></div></div></div><div class="cfind"><div><h3>2018 年 11 月的爆发，被折扣吃掉了利润</h3><p>11 月销售额环比 +52.3%（+$40,671），但利润只增长 4.5%；12 月销售额立刻回落 29.2%（减少 $34.6K）。这不像可持续增长，更像一次促销透支。</p></div><div class="ev"><div><b>+4.5%<small></small></b><span>11 月利润环比（销售 +52.3%）</span></div><div><b>−29.2%<small></small></b><span>12 月销售环比</span></div></div></div><div class="cfind"><div><h3>Furniture 是利润黑洞，地区分化同样明显</h3><p>2018 年 Furniture 销售额 $215K，占公司 29%，利润只有 $3.0K，利润率 1.4%；同期 Technology 利润率 18.7%、Office Supplies 16.1%。地区看，West 17.5%、East 15.6%，而 South 只有 7.2%、Central 5.1%。子品类里，Copiers 四年年复合增长 79.6%、Appliances 41.0%，Machines −11.1%。</p></div><div class="ev"><div><b>1.4%<small></small></b><span>Furniture 2018 利润率</span></div><div><b>17.5% vs 5.1%<small></small></b><span>West 与 Central 的利润率</span></div></div></div><blockquote class="cquote">这份数据里最值钱的不是「销售额 +51%」，而是「增长质量在分化」。先修 Furniture 的毛利，再谈规模。<small>经营分析报告 · 核心结论</small></blockquote></section>
-      <section class="csec" id="look"><span class="k">04 — INSIDE</span><h2>翻开看看</h2><div class="cgal"><figure><div class="im " data-cap="报告 · 四个核心判断 · 先给结论，再给证据：增长质量、利润黑洞与地区分化"><img src="report_pages/page_02.png" alt="报告 · 四个核心判断 · 先给结论，再给证据：增长质量、利润黑洞与地区分化"></div><figcaption><b>报告 · 四个核心判断</b><span>先给结论，再给证据：增长质量、利润黑洞与地区分化</span></figcaption></figure><figure><div class="im chart" data-cap="2018 年 11 月销售环比归因 · Consumer 与 Corporate 拉起增量，Home Office 拖累 $5,692"><img src="charts/c_waterfall.png" alt="2018 年 11 月销售环比归因 · Consumer 与 Corporate 拉起增量，Home Office 拖累 $5,692"></div><figcaption><b>2018 年 11 月销售环比归因</b><span>Consumer 与 Corporate 拉起增量，Home Office 拖累 $5,692</span></figcaption></figure><figure><div class="im " data-cap="报告 · SQL 示例 · 用窗口函数 LAG 算月度环比，查询可直接运行"><img src="report_pages/page_05.png" alt="报告 · SQL 示例 · 用窗口函数 LAG 算月度环比，查询可直接运行"></div><figcaption><b>报告 · SQL 示例</b><span>用窗口函数 LAG 算月度环比，查询可直接运行</span></figcaption></figure><figure><div class="im " data-cap="报告 · 品类销售额与利润 · Furniture 销售额 $215K，利润仅 $3.0K"><img src="report_pages/page_06.png" alt="报告 · 品类销售额与利润 · Furniture 销售额 $215K，利润仅 $3.0K"></div><figcaption><b>报告 · 品类销售额与利润</b><span>Furniture 销售额 $215K，利润仅 $3.0K</span></figcaption></figure><figure><div class="im " data-cap="报告 · 子品类增长矩阵 · Copiers 年复合 +79.6%，Machines −11.1%"><img src="report_pages/page_09.png" alt="报告 · 子品类增长矩阵 · Copiers 年复合 +79.6%，Machines −11.1%"></div><figcaption><b>报告 · 子品类增长矩阵</b><span>Copiers 年复合 +79.6%，Machines −11.1%</span></figcaption></figure><figure><div class="im " data-cap="报告 · 行动建议 · Furniture 专项毛利诊断 + 负利润订单审批阈值"><img src="report_pages/page_10.png" alt="报告 · 行动建议 · Furniture 专项毛利诊断 + 负利润订单审批阈值"></div><figcaption><b>报告 · 行动建议</b><span>Furniture 专项毛利诊断 + 负利润订单审批阈值</span></figcaption></figure></div></section>
-      <section class="csec" id="limit"><span class="k">05 — SCOPE</span><h2>边界与说明</h2><div class="climit"><b>数据与适用范围</b>数据集不含成本、退货和营销费用，归因只能基于看得到的字段（折扣、品类、客户群、地区）；9,994 行里有 18.7% 的订单行利润为负，需要业务确认是真实退货还是录入问题。所有金额为美元。</div></section>
-      <section class="csec" id="files"><span class="k">06 — FILES</span><div class="cassets">
-        <h3>附：文件与源数据</h3>
-        <p class="hint">以下文件仅作复核与取用，不影响在线浏览。</p>
-        <div class="alist"><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/MetricLens_经营分析汇报.pdf" download>MetricLens_经营分析汇报.pdf</a></span></div><div class="arow"><span class="ty">PPT</span><span><a href="deliverables/MetricLens_经营分析汇报.pptx" download>MetricLens_经营分析汇报.pptx</a></span></div><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/零售经营分析报告_2015-2018.docx" download>零售经营分析报告_2015-2018.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/零售经营分析报告_2015-2018.pdf" download>零售经营分析报告_2015-2018.pdf</a></span></div><div class="arow"><span class="ty">EXCEL</span><span><a href="deliverables/零售经营分析模型.xlsx" download>零售经营分析模型.xlsx</a></span></div><div class="arow"><span class="ty">清洗数据</span><span><a href="data/superstore_clean.csv" download>data/superstore_clean.csv</a></span></div><div class="arow"><span class="ty">SQL 脚本</span><span><a href="sql/retail_analysis.sql" download>sql/retail_analysis.sql</a></span></div><div class="arow"><span class="ty">SQL 运行结果</span><span><a href="sql/query_results.md" download>sql/query_results.md</a></span></div><div class="arow"><span class="ty">在线工作台</span><span><a href="app.html">打开经营分析看板</a></span></div></div>
-        <div class="zipline">整套文件：<a href="deliverables/C1_MetricLens_整套交付包.zip" download>C1_MetricLens_整套交付包.zip</a></div>
-      </div></section>
-    </main>
+  <nav class="tabs">
+    <button data-view="overview" class="on">经营总览</button>
+    <button data-view="attr">异动归因</button>
+    <button data-view="matrix">品类矩阵</button>
+    <button data-view="dq">数据质量与口径</button>
+  </nav>
+
+  <!-- ================= 经营总览 ================= -->
+  <section class="view on" id="v-overview">
+    <div class="ylist">
+      <span class="note" style="margin-right:2px">统计范围</span>
+      <div class="seg" id="yearSeg">
+        <button data-y="all" class="on">全周期 2015–2018</button>
+        <button data-y="2015">2015</button>
+        <button data-y="2016">2016</button>
+        <button data-y="2017">2017</button>
+        <button data-y="2018">2018</button>
+      </div>
+      <span class="note" id="yearNote"></span>
+    </div>
+    <div class="kpis five" id="ovKpis"></div>
+    <div class="card mb">
+      <div class="card-hd"><h3>月度销售额与利润率</h3><span class="r" id="trendR"></span></div>
+      <div class="chart" id="chTrend" style="height:300px"></div>
+      <p class="note">柱 = 月销售额（左轴）；线 = 月利润率 = 月利润 ÷ 月销售额（右轴）。季节性是主线：<b>9 / 11 / 12 月是峰，1 / 2 月是谷</b>；利润率波动比销售额更剧烈——2015-07、2016-01 出现单月亏损。</p>
+    </div>
+    <div class="g2 mb">
+      <div class="card">
+        <div class="card-hd"><h3>分品类利润率趋势</h3><span class="r">利润 ÷ 销售额 · 2015–2018</span></div>
+        <div class="chart" id="chMargin" style="height:270px"></div>
+        <p class="note"><b>最值得讲的一个发现：</b>Furniture 销售额不低（2018 年 $21.5 万，占 29%），但利润率常年在 1%–4% 徘徊，2018 年仅 <b>1.4%</b>；Technology 与 Office Supplies 都在 14%–19%。「卖得多」不等于「赚得到」。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>分地区销售额（按年）</h3><span class="r">East / West 是增长引擎</span></div>
+        <div class="chart" id="chRegion" style="height:270px"></div>
+        <p class="note">West 与 East 四年持续增长，2018 合计贡献约 <b>63%</b> 销售额；Central 销售额不低但 2018 利润率只有 <b>5.1%</b>（2017 年为 13.5%），South 仅 7.2%——增长质量明显弱于东西部。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>年度经营总表</h3><span class="r">金额单位：美元（数据集原币种）</span></div>
+      <div class="tscroll"><table class="tbl" id="tblYear"></table></div>
+      <p class="note" style="margin-top:8px">读法：四年销售额 +51.4%（$48.4 万 → $73.3 万），利润 +88.6%（$4.95 万 → $9.34 万），利润率从 10.2% 升到 12.7% 后 2018 年回落到 12.7%（与 2017 的 13.4% 比略降）；订单量 +74%，客单价从 $499.6 降到 $434.6——<b>增长主要靠单量，不靠客单价</b>。</p>
+    </div>
+  </section>
+
+  <!-- ================= 异动归因 ================= -->
+  <section class="view" id="v-attr">
+    <div class="sig">
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd"><h3>异动分析器 · 选月份、基准、维度与指标</h3><span class="r">数据：48 个月 × 3 个维度真实汇总</span></div>
+          <div class="ctrl">
+            <label class="f">目标月份<select id="aMonth"></select></label>
+            <label class="f">对比基准<select id="aBase"><option value="mom">上月（环比 MoM）</option><option value="yoy">去年同月（同比 YoY）</option></select></label>
+            <label class="f">拆分维度<select id="aDim"><option value="segment">客户群（3 类）</option><option value="category">品类（3 类）</option><option value="region">地区（4 类）</option></select></label>
+            <label class="f">分析指标<select id="aMetric"><option value="s">销售额</option><option value="p">利润</option></select></label>
+          </div>
+          <div id="attrInsight" class="insight" style="margin-bottom:12px"></div>
+          <div class="card-hd" style="margin-top:6px"><h3>瀑布图 · 从基期到目标期的变化拆解</h3><span class="r" id="wfR"></span></div>
+          <div class="chart" id="chWaterfall" style="height:300px"></div>
+          <p class="note">瀑布图口径：左端为基期值，中间每根柱是某成员带来的变化额（正为拉动、负为拖累），右端为目标期值；各成员变化额之和严格等于总变化额。</p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>贡献拆解表</h3><span class="r" id="attrTblR"></span></div>
+          <div class="tscroll"><table class="tbl" id="tblAttr"></table></div>
+          <p class="note" style="margin-top:8px">「贡献占比」= 该成员变化额 ÷ 总变化额（同一符号为拉动，反号为拖累）；换基准 / 换维度后会自动重算。</p>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd"><h3>异动信号（自动扫描 48 个月）</h3><span class="r">点一条直接分析</span></div>
+          <div id="alerts"></div>
+          <p class="note" style="margin:6px 0 0">扫描规则：① 单月利润为负（亏损）；② 销售额环比波动 ≥ ±25%；③ 单月利润率较 12 个月均值偏离 ≥ 6 个百分点。点击任意一条会把它设为当前目标月份。</p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>归因结论写法 · 怎么讲给业务听</h3></div>
+          <ol style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.8;color:var(--ink-2)">
+            <li><b>先给事实：</b>目标月销售额 / 利润是多少，比基期变化多少、幅度多少；</li>
+            <li><b>再给拆解：</b>哪个维度拆出来的前 1–2 个成员贡献了主要变化（看瀑布图最长柱）；</li>
+            <li><b>反常识点：</b>如果销售额增长但利润没跟上（或相反），点出结构原因（例如利润被某品类 / 某地区拖累）；</li>
+            <li><b>下一步动作：</b>只给 1–2 个可验证动作，例如「复查 11 月 Technology 大单折扣」「排查 Central 2018 利润率下滑的订单」。</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 品类矩阵 ================= -->
+  <section class="view" id="v-matrix">
+    <div class="g2 mb">
+      <div class="card">
+        <div class="card-hd"><h3>17 个子品类：规模 vs 增速</h3><span class="r">横轴 4 年 CAGR · 纵轴 2018 销售额 · 气泡大小 = 2018 销售额</span></div>
+        <div class="chart" id="chMatrix" style="height:360px"></div>
+        <p class="note">右上 = 规模大且增长快（优先加投入）；右下 = 增长快但盘子小（孵化 / 验证）；左上 = 基本盘但增速慢（守份额、提毛利）；左下 = 边缘 / 收缩（减 SKU、提价或退出）。</p>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd"><h3>增长质量结论（按当前数据自动生成）</h3></div>
+          <div id="matrixConcl" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>口径</h3></div>
+          <p class="note" style="margin:0">CAGR = (2018 销售额 ÷ 2015 销售额)<sup>1/3</sup> − 1（3 个复合增长期）。子品类归属：家具（Chairs / Tables / Bookcases / Furnishings）、办公用品（Appliances / Art / Binders / Envelopes / Fasteners / Labels / Paper / Storage / Supplies）、科技（Accessories / Copiers / Machines / Phones），为 Superstore 公开数据集的通用归类。<b>注意：</b>本数据只有销售额，没有子品类利润字段，故子品类层面不做利润判断；品类层面利润见「经营总览」。</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>子品类增长与规模明细（按 2018 销售额降序）</h3><span class="r">17 个子品类 · 2015 → 2018</span></div>
+      <div class="tscroll"><table class="tbl" id="tblMatrix"></table></div>
+      <p class="note" style="margin-top:8px">标签规则：<span class="tag ok">核心增长</span> 2018 ≥ $4 万且 CAGR ≥ 20%；<span class="tag info">潜力孵化</span> 2018 &lt; $4 万且 CAGR ≥ 20%；<span class="tag warn">增长停滞</span> CAGR &lt; 5%；其余为 <span class="tag">稳健基本盘</span>。阈值是示例用的经验值，真实业务应结合毛利与战略调整。</p>
+    </div>
+  </section>
+
+  <!-- ================= 数据质量与口径 ================= -->
+  <section class="view" id="v-dq">
+    <div class="kpis five">
+      <div class="kpi"><div class="k">原始数据行</div><div class="v">10,800</div><div class="s">Sample Superstore 原始 CSV</div></div>
+      <div class="kpi acc"><div class="k">去重后可用行</div><div class="v">9,994</div><div class="s">剔除 799 条重复 Row ID</div></div>
+      <div class="kpi"><div class="k">订单 / 客户 / 产品</div><div class="v" style="font-size:21px">5,009 / 793 / 1,862</div><div class="s">一行 = 一个订单商品行</div></div>
+      <div class="kpi"><div class="k">负利润订单行</div><div class="v">18.7<small>%</small></div><div class="s">1,871 行；最高折扣 80%</div></div>
+      <div class="kpi"><div class="k">时间覆盖</div><div class="v" style="font-size:21px">48<small>个月</small></div><div class="s">2015-01-03 → 2018-12-30</div></div>
+    </div>
+    <div class="g2 mb">
+      <div class="card">
+        <div class="card-hd"><h3>数据质量检查（DQ Checklist）</h3><span class="r">分析前必须先跑一遍</span></div>
+        <div class="tscroll"><table class="tbl" id="tblDq"></table></div>
+        <p class="note" style="margin-top:8px">处理记录：按 Row ID 去重（10,800 → 9,994）；Order Date / Sales / Profit 三个关键字段 0 缺失；其余缺失集中在 Postal Code 等非关键字段（共 15,325 个单元格，未做填充）；日期字段统一为日期类型后按月聚合，共 48 个月。<b>负利润行不删除</b>——它们是「折扣是否过度」的信号，删掉会把利润率算虚高。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>年度销售额 vs 利润率（口径 sanity check）</h3><span class="r">销售额左轴 · 利润率右轴</span></div>
+        <div class="chart" id="chSanity" style="height:300px"></div>
+        <p class="note">2015 → 2018：销售额 $484,248 → $733,215（+51.4%），利润 $49,544 → $93,439（+88.6%），利润率 10.2% → 12.7%。2018 相比 2017（13.4%）略降：增长是真实的，但边际在变差，需要看是折扣加深还是品类结构变化——本数据集没有 Cost 字段，无法直接归因到成本，这是口径局限。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>指标字典（Metric Dictionary）</h3><span class="r">每个指标：公式 · 口径 · Owner</span></div>
+      <div class="tscroll"><table class="tbl" id="tblDict"></table></div>
+      <p class="note" style="margin-top:8px">为什么要有指标字典：同一个「利润率」可以按 SUM(Profit)/SUM(Sales) 算，也可以按各行利润率的算术平均——前者是加权口径，后者会被小订单放大。本产品全部用<b>加权口径</b>（先汇总再相除）。</p>
+    </div>
+  </section>
+
+  <div class="srcfoot">
+    <b>数据来源：</b>Sample Superstore 零售订单数据集（原始 10,800 行），经 GitHub <a href="https://github.com/leonism/sample-superstore" target="_blank" rel="noopener">leonism/sample-superstore</a> 获取；本页所有数字由该数据集去重后 9,994 行在本机用 Python 聚合生成（月度 / 品类 / 地区 / 客户群 / 子品类 / 年度），不是手工编造。<br>
+    <b>口径说明：</b>金额单位为美元；月度订单数按 Order ID 逐月去重（订单不跨月）；利润率 = SUM(Profit) ÷ SUM(Sales)，非各行利润率平均；原始数据的时间范围是 2015-01-03 至 2018-12-30。数据清洗、异动扫描、瀑布图与结论文字为本作品分析逻辑。
   </div>
-  <nav class="pn"><a href="../../ux-research/surveyforge/index.html"><div class="s">← 上一件 · B3</div><div class="t">SurveyForge — 不用装 SPSS，在浏览器里做完问卷统计</div></a><a class="n" href="../../data/ablab/index.html"><div class="s">下一件 · C2 →</div><div class="t">ABLab — 转化率涨了 7%，为什么结论是「先别全量」？</div></a></nav>
-</div>
-<footer class="mfoot"><div class="wrap">
-  <div class="top">
-    <div class="wm">作品集<small>ROLE-BASED WORK · 2026</small></div>
-    <div class="mlinks"><a href="../../../roles/ai-pm/index.html">A AI 产品经理</a> · <a href="../../../roles/ux-research/index.html">B 用户研究 / 市场调研</a> · <a href="../../../roles/data/index.html">C 数据分析 / 数据产品</a> · <a href="../../../roles/ops/index.html">D AI 产品运营 / 增长运营</a> · <a href="../../../roles/marketing/index.html">E 市场策划 / 品牌营销</a> · <a href="../../../index.html">首页</a></div>
-  </div>
-  <div>按 5 个岗位、654 条真实招聘要求做的 12 件作品。能拿到真实开源数据的就用真实数据；拿不到的，用固定随机种子的合成数据把方法跑通，并在页面、报告与表格里明确标注。所有统计、模型与表格计算均可复核。</div>
-  <div class="row"><span>AI 产品经理 · 用户研究 / 市场调研 · 数据分析 / 数据产品 · AI 产品运营 / 增长运营 · 市场策划 / 品牌营销</span><span><a href="../../../index.html">回到首页 ↑</a></span></div>
-</div></footer>
-<div class="lb" id="lb"><button class="x" aria-label="关闭">×</button><img alt=""><div class="cap"></div></div>
+</main>
+
+<script src="data/metriclens.js"></script>
+<script src="../../shared/echarts.min.js"></script>
+<script src="../../shared/p.js"></script>
 <script>
-(function(){
-  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cp=lb.querySelector('.cap');
-  document.querySelectorAll('.cgal .im').forEach(function(el){
-    el.addEventListener('click',function(){
-      var i=el.querySelector('img');
-      if(el.classList.contains('chart')){ window.open(i.src,'_blank'); return; }
-      im.src=i.src; cp.textContent=el.dataset.cap||''; lb.classList.add('on');
-    });
+const M = window.ML;
+const $ = P.$, $$ = P.$$;
+const months = M.meta.months, YEARS = ['2015', '2016', '2017', '2018'];
+const SUBCAT_GROUP = { Bookcases: 'Furniture', Chairs: 'Furniture', Furnishings: 'Furniture', Tables: 'Furniture', Appliances: 'Office Supplies', Art: 'Office Supplies', Binders: 'Office Supplies', Envelopes: 'Office Supplies', Fasteners: 'Office Supplies', Labels: 'Office Supplies', Paper: 'Office Supplies', Storage: 'Office Supplies', Supplies: 'Office Supplies', Accessories: 'Technology', Copiers: 'Technology', Machines: 'Technology', Phones: 'Technology' };
+const CAT_COLOR = { Furniture: '#2F4A6B', 'Office Supplies': '#1F3D33', Technology: '#AD8E5C' };
+const state = { year: 'all', attr: { month: '2018-11', base: 'mom', dim: 'segment', metric: 's' }, charts: {} };
+
+const money = (v, d = 0) => (v < 0 ? '−$' : '$') + P.fmt(Math.abs(v), d);
+const moneyK = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? '$' + (v / 1e3).toFixed(1) + 'K' : money(v);
+const signedMoney = (v, d = 0) => (v >= 0 ? '+' : '−') + '$' + P.fmt(Math.abs(v), d);
+const signedPct = v => (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%';
+const pct1 = v => (v * 100).toFixed(1) + '%';
+
+/* ============ OVERVIEW ============ */
+function sumRange(arr, a, b) { let s = 0; for (let i = a; i <= b; i++) s += arr[i] || 0; return s; }
+function rangeOf(year) { if (year === 'all') return [0, 47]; const i = YEARS.indexOf(year) * 12; return [i, i + 11]; }
+function agg(year) {
+  const [a, b] = rangeOf(year);
+  let s = 0, p = 0, o = 0, q = 0;
+  for (let i = a; i <= b; i++) { s += M.monthly[i].s; p += M.monthly[i].p; o += M.monthly[i].o; q += M.monthly[i].q; }
+  return { s, p, o, q, margin: p / s, aov: s / o };
+}
+function renderOverview() {
+  const year = state.year, [a, b] = rangeOf(year), cur = agg(year);
+  const kpi = [
+    ['销售额', moneyK(cur.s), year === 'all' ? '4 年合计 · 5,009 单' : year + ' 全年 · ' + P.fmt(cur.o) + ' 单'],
+    ['利润', moneyK(cur.p), '利润率 ' + pct1(cur.margin)],
+    ['利润率', pct1(cur.margin), year === 'all' ? '加权口径 SUM(P)/SUM(S)' : '对比全周期 12.5%'],
+    ['订单量', P.fmt(cur.o), '客单价 ' + money(cur.aov, 0)],
+    ['客单价 AOV', money(cur.aov, 0), '2015 全年 $499.6 → 2018 $434.6']
+  ];
+  $('#ovKpis').innerHTML = kpi.map((k, i) => `<div class="kpi ${i === 0 ? 'acc' : ''}"><div class="k">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  $('#yearNote').textContent = year === 'all' ? '48 个月全量' : `${year}-01 至 ${year}-12（12 个月）`;
+
+  // trend
+  const c1 = state.charts.trend || (state.charts.trend = P.chart('chTrend'));
+  const ym = months.slice(a, b + 1);
+  const sv = M.monthly.slice(a, b + 1);
+  c1.setOption({ ...P.baseOpt(), color: ['#1F3D33', '#AD8E5C'],
+    grid: { left: 62, right: 62, top: 54, bottom: 38 },
+    legend: { top: 4, left: 0, itemWidth: 14, itemHeight: 8, itemGap: 22, textStyle: { fontSize: 11.5, color: '#3B3832' }, data: ['销售额（左轴 · 美元）', '利润率（右轴 · %）'] },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const m = sv[p[0].dataIndex]; return `<b>${m.ym}</b><br>销售额 ${money(m.s)}<br>利润 ${money(m.p)} · 利润率 ${pct1(m.p / m.s)}<br>订单 ${m.o} 单 · 客单价 ${money(m.s / m.o, 0)}`; } },
+    xAxis: { type: 'category', data: ym, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10, margin: 10, interval: year === 'all' ? 3 : 0, formatter: v => year === 'all' ? v.slice(2) : (+v.slice(5)) + '月' } },
+    yAxis: [
+      { type: 'value', min: 0, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10, formatter: v => v >= 1000 ? (v / 1000) + 'K' : v }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+      { type: 'value', min: -20, max: 35, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10, formatter: '{value}%' }, splitLine: { show: false } }
+    ],
+    series: [
+      { name: '销售额（左轴 · 美元）', type: 'bar', barWidth: year === 'all' ? 8 : 18, data: sv.map(m => +m.s.toFixed(0)), itemStyle: { color: '#1F3D33', opacity: .82, borderRadius: [2, 2, 0, 0] }, emphasis: { itemStyle: { opacity: 1 } } },
+      { name: '利润率（右轴 · %）', type: 'line', yAxisIndex: 1, smooth: false, symbol: 'circle', symbolSize: 5, showSymbol: false, data: sv.map(m => +(m.p / m.s * 100).toFixed(1)), lineStyle: { width: 2, color: '#AD8E5C' }, itemStyle: { color: '#AD8E5C' }, connectNulls: true }
+    ] });
+  $('#trendR').textContent = year === 'all' ? '48 个月 · 3 个旺季规律明显' : `${year} · 旺季 ${year}-11 与 12 月`;
+
+  // margin trend by category
+  const c2 = state.charts.margin || (state.charts.margin = P.chart('chMargin'));
+  const _cats = ['Furniture','Office Supplies','Technology'];
+  const _mv = Object.fromEntries(_cats.map(cat => [cat, YEARS.map(y => +(M.byYear.category[cat][y].p / M.byYear.category[cat][y].s * 100).toFixed(1))]));
+  const _col = { Furniture: '#2F4A6B', 'Office Supplies': '#1F3D33', Technology: '#AD8E5C' };
+  c2.setOption({ ...P.baseOpt(), grid: { left: 50, right: 26, top: 56, bottom: 28 },
+    legend: { top: 6, left: 0, itemWidth: 14, itemHeight: 8, itemGap: 16, textStyle: { fontSize: 11, color: '#3B3832' }, data: _cats },
+    tooltip: { trigger: 'axis', valueFormatter: v => v + '%' },
+    xAxis: { type: 'category', data: YEARS, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisTick: { show: false }, axisLabel: { color: '#3B3832', fontSize: 11 } },
+    yAxis: { type: 'value', min: 0, max: 24, interval: 4, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', fontSize: 10.5, formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+    series: _cats.map(cat => ({ name: cat, type: 'line', smooth: false, symbol: 'circle', symbolSize: 6, lineStyle: { width: 2.4, color: _col[cat] }, itemStyle: { color: _col[cat] },
+      label: { show: true, distance: 8, fontSize: 10, color: cat === 'Technology' ? '#8A6D3B' : _col[cat], formatter: p => Number(p.value).toFixed(1) },
+      labelLayout: { hideOverlap: true },
+      data: _mv[cat].map((v, i) => ({ value: v, label: { position: cat === 'Furniture' ? 'top' : (cat === 'Office Supplies' ? (v >= _mv.Technology[i] ? 'top' : 'bottom') : (v >= _mv['Office Supplies'][i] ? 'top' : 'bottom')) } })) })) });
+
+  // region bars by year
+  const c3 = state.charts.region || (state.charts.region = P.chart('chRegion'));
+  const regions = Object.keys(M.byYear.region);
+  c3.setOption({ ...P.baseOpt(), color: ['#C9D2C5', '#8FA898', '#4C7464', '#1F3D33'],
+    grid: { left: 58, right: 16, top: 44, bottom: 30 },
+    legend: { top: 6, left: 0, itemWidth: 14, itemHeight: 8, itemGap: 16, textStyle: { fontSize: 11, color: '#3B3832' } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => moneyK(v) },
+    xAxis: { type: 'category', data: regions, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisTick: { show: false }, axisLabel: { color: '#3B3832' } },
+    yAxis: { type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', formatter: v => v >= 1000 ? (v / 1000) + 'K' : v }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+    series: YEARS.map(y => ({ name: y, type: 'bar', barGap: '18%', barWidth: 12, itemStyle: { borderRadius: [2, 2, 0, 0] }, data: regions.map(r => +M.byYear.region[r][y].s.toFixed(0)) })) });
+
+  // annual table
+  let rows = '', prevS = null;
+  YEARS.forEach((y, i) => {
+    const d = agg(y), prevP = i ? agg(YEARS[i - 1]).s : null;
+    const yoyS = prevP ? (d.s - prevP) / prevP : null, yoyP = i ? (d.p - agg(YEARS[i - 1]).p) / agg(YEARS[i - 1]).p : null;
+    rows += `<tr class="${y === year ? 'hl' : ''}"><td><b>${y}</b></td><td class="n">${money(d.s)}</td><td class="n">${money(d.p)}</td><td class="n">${pct1(d.margin)}</td><td class="n">${P.fmt(d.o)}</td><td class="n">${money(d.aov, 1)}</td><td class="n">${yoyS == null ? '—' : signedPct(yoyS)}</td><td class="n">${yoyP == null ? '—' : signedPct(yoyP)}</td></tr>`;
   });
-  lb.addEventListener('click',function(e){ if(e.target!==im) lb.classList.remove('on'); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
-})();
+  const all = agg('all');
+  rows += `<tr><td><b>全周期</b></td><td class="n"><b>${money(all.s)}</b></td><td class="n"><b>${money(all.p)}</b></td><td class="n"><b>${pct1(all.margin)}</b></td><td class="n"><b>${P.fmt(all.o)}</b></td><td class="n"><b>${money(all.aov, 1)}</b></td><td class="n">—</td><td class="n">—</td></tr>`;
+  $('#tblYear').innerHTML = `<tr><th>年份</th><th class="n">销售额</th><th class="n">利润</th><th class="n">利润率</th><th class="n">订单量</th><th class="n">客单价</th><th class="n">销售额同比</th><th class="n">利润同比</th></tr>` + rows;
+}
+
+/* ============ ATTRIBUTION ============ */
+function attrData() {
+  const a = state.attr; const ti = months.indexOf(a.month);
+  const bi = a.base === 'mom' ? ti - 1 : ti - 12;
+  return { ti, bi, valid: bi >= 0 };
+}
+function renderAttrControls() {
+  $('#aMonth').innerHTML = months.slice(1).map((m, i) => `<option value="${m}">${m}</option>`).join('');
+  $('#aMonth').value = state.attr.month;
+  $('#aBase').value = state.attr.base; $('#aDim').value = state.attr.dim; $('#aMetric').value = state.attr.metric;
+  $('#aMonth').onchange = e => { state.attr.month = e.target.value; renderAttr(); };
+  $('#aBase').onchange = e => { state.attr.base = e.target.value; renderAttr(); };
+  $('#aDim').onchange = e => { state.attr.dim = e.target.value; renderAttr(); };
+  $('#aMetric').onchange = e => { state.attr.metric = e.target.value; renderAttr(); };
+}
+function renderAlerts() {
+  const list = [];
+  M.monthly.forEach((m, i) => {
+    const pm = i ? m.p / m.s : 0, ym = m.p / m.s;
+    if (m.p < 0) list.push({ ym: m.ym, tone: 'bad', t: `${m.ym} 单月亏损 ${money(m.p)}`, d: '销售额 ' + moneyK(m.s) + ' · 利润率 ' + pct1(pm) + '；建议检查当月高折扣订单' });
+    else if (i && Math.abs(m.s / M.monthly[i - 1].s - 1) >= 0.25) list.push({ ym: m.ym, tone: m.s > M.monthly[i - 1].s ? 'good' : '', t: `${m.ym} 销售额环比 ${signedPct(m.s / M.monthly[i - 1].s - 1)}`, d: `${moneyK(M.monthly[i - 1].s)} → ${moneyK(m.s)}（${signedMoney(m.s - M.monthly[i - 1].s)}）；点击拆解贡献` });
+    else if (i >= 12) { const avg = M.monthly.slice(i - 12, i).reduce((s, x) => s + x.p / x.s, 0) / 12; if (ym - avg >= 0.06) list.push({ ym: m.ym, tone: 'good', t: `${m.ym} 利润率异常偏高 ${pct1(ym)}`, d: `高于前 12 个月均值 ${(ym * 100 - avg * 100).toFixed(1)} 个百分点；核对是否有一次性大单或低折扣订单` }); else if (avg - ym >= 0.06) list.push({ ym: m.ym, tone: '', t: `${m.ym} 利润率异常偏低 ${pct1(ym)}`, d: `低于前 12 个月均值 ${(avg * 100 - ym * 100).toFixed(1)} 个百分点；点击拆解利润变化` }); }
+  });
+  list.sort((a, b) => b.ym.localeCompare(a.ym));
+  $('#alerts').innerHTML = list.slice(0, 9).map(x => `<button class="alert ${x.tone} ${x.ym === state.attr.month ? 'on' : ''}" data-ym="${x.ym}"><b>${P.esc(x.t)}</b><small>${P.esc(x.d)}</small></button>`).join('');
+  $$('#alerts .alert').forEach(b => b.onclick = () => { state.attr.month = b.dataset.ym; state.attr.base = 'mom'; $('#aMonth').value = state.attr.month; $('#aBase').value = 'mom'; renderAttr(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+function renderAttr() {
+  const a = state.attr, { ti, bi, valid } = attrData();
+  const cur = M.monthly[ti], base = M.monthly[bi];
+  const metric = a.metric, label = metric === 'p' ? '利润' : '销售额';
+  const curDim = M.byMonth[a.dim]; const keys = Object.keys(curDim);
+  const parts = keys.map(k => ({ k, base: curDim[k][metric][bi], cur: curDim[k][metric][ti] }));
+  parts.forEach(p => { p.delta = p.cur - p.base; p.rate = p.base === 0 ? null : p.delta / Math.abs(p.base); });
+  const totalCur = cur[metric], totalBase = base[metric], totalDelta = totalCur - totalBase, totalRate = totalDelta / Math.abs(totalBase);
+  // insight text
+  const sorted = [...parts].sort((x, y) => y.delta - x.delta);
+  const pos = sorted.filter(p => p.delta > 0), neg = sorted.filter(p => p.delta < 0).sort((x, y) => x.delta - y.delta);
+  const dimZh = { segment: '客户群', category: '品类', region: '地区' }[a.dim];
+  const baseZh = a.base === 'mom' ? '上月' : '去年同月';
+  const keyName = { s: '销售额', p: '利润' }, other = metric === 's' ? 'p' : 's';
+  const oDelta = cur[other] - base[other], oRate = oDelta / Math.abs(base[other]);
+  let txt = `<b>${cur.ym} · ${label}</b> ${moneyK(totalCur)}，较${baseZh}（${base.ym}）<span class="big">${signedMoney(totalDelta)}（${signedPct(totalRate)}）</span>。按${dimZh}拆分：`;
+  if (totalDelta >= 0) {
+    txt += (pos.length ? pos.slice(0, 2).map(p => `<b>${p.k}</b> ${signedMoney(p.delta)}（贡献 ${(p.delta / totalDelta * 100).toFixed(0)}%）`).join('、') : '各成员均未正贡献') + ' 是主要拉动';
+    if (neg.length) txt += `，<b>${neg[0].k}</b> ${signedMoney(neg[0].delta)} 形成拖累`;
+  } else {
+    txt += (neg.length ? neg.slice(0, 2).map(p => `<b>${p.k}</b> ${signedMoney(p.delta)}（占总降幅 ${(p.delta / totalDelta * 100).toFixed(0)}%）`).join('、') : '各成员均未拖累') + ' 是主要拖累';
+    if (pos.length) txt += `，仅 <b>${pos[0].k}</b> ${signedMoney(pos[0].delta)} 逆势增长`;
+  }
+  txt += `。同期${other === 'p' ? '利润' : '销售额'} ${signedMoney(oDelta)}（${signedPct(oRate)}）`;
+  if (metric === 's' && totalDelta > 0 && oDelta <= 0) txt += '——<b>增收不增利</b>，需要看折扣与品类结构';
+  else if (metric === 's' && totalDelta > 0 && oRate < totalRate * 0.5) txt += '——利润增速明显慢于收入，增长质量偏弱';
+  else if (metric === 's' && totalDelta < 0 && oRate < totalRate) txt += '——利润跌得比收入更狠，检查高毛利品类是否失守';
+  txt += '。';
+  $('#attrInsight').innerHTML = txt;
+
+  // waterfall
+  const items = [...parts].sort((x, y) => y.delta - x.delta);
+  const wfCats = [`基期 ${base.ym}`, ...items.map(p => p.k), `目标 ${cur.ym}`];
+  const placeholder = [Math.min(0, totalBase)], deltas = [Math.abs(totalBase)];
+  let cum = totalBase;
+  items.forEach(p => { const next = cum + p.delta; placeholder.push(Math.min(cum, next)); deltas.push(Math.abs(p.delta)); cum = next; });
+  placeholder.push(Math.min(0, totalCur)); deltas.push(Math.abs(totalCur));
+  const c = state.charts.wf || (state.charts.wf = P.chart('chWaterfall'));
+  c.setOption({ ...P.baseOpt(), grid: { left: 64, right: 24, top: 30, bottom: 44 },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => { const i = p[0].dataIndex; if (i === 0) return `基期 ${base.ym}：${money(totalBase)}`; if (i === wfCats.length - 1) return `目标 ${cur.ym}：${money(totalCur)}`; const it = items[i - 1]; return `<b>${it.k}</b><br>${base.ym}：${money(it.base)} → ${cur.ym}：${money(it.cur)}<br>变化 ${signedMoney(it.delta)}（${it.rate == null ? '—' : signedPct(it.rate)}）<br>对总变化贡献 ${totalDelta === 0 ? '—' : (it.delta / totalDelta * 100).toFixed(1) + '%'}`; } },
+    xAxis: { type: 'category', data: wfCats, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisTick: { show: false }, axisLabel: { color: '#3B3832', fontSize: 11, interval: 0, hideOverlap: true, margin: 12 } },
+    yAxis: { type: 'value', name: label + '（美元）', nameTextStyle: { fontSize: 10.5, color: '#6B665B', align: 'left', padding: [0, 0, 0, -44] }, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', formatter: v => Math.abs(v) >= 1000 ? (v / 1000).toFixed(0) + 'K' : v }, splitLine: { lineStyle: { color: '#ECE7DB' } } },
+    series: [
+      { name: '占位', type: 'bar', stack: 'w', silent: true, itemStyle: { color: 'transparent' }, emphasis: { itemStyle: { color: 'transparent' } }, data: placeholder },
+      { name: label, type: 'bar', stack: 'w', barWidth: '44%', data: deltas.map((v, i) => { const isEnd = i === 0 || i === wfCats.length - 1; const col = isEnd ? '#1F3D33' : (items[i - 1].delta >= 0 ? '#2E6B52' : '#A8402F'); return { value: v, itemStyle: { color: col, borderRadius: isEnd ? [2, 2, 0, 0] : 0 }, label: { color: col } }; }), label: { show: true, position: 'top', distance: 7, fontSize: 11, fontWeight: 600, formatter: p => { const i = p.dataIndex; if (i === 0) return moneyK(totalBase); if (i === wfCats.length - 1) return moneyK(totalCur); const d = items[i - 1].delta; return (d >= 0 ? '+' : '−') + moneyK(Math.abs(d)); } } }
+    ] });
+  $('#wfR').textContent = `${base.ym} → ${cur.ym} · 合计 ${signedMoney(totalDelta)}`;
+
+  // table
+  const maxAbs = Math.max(...parts.map(p => Math.abs(p.delta)), 1);
+  $('#tblAttr').innerHTML = `<tr><th>${dimZh}成员</th><th class="n">基期 ${base.ym}</th><th class="n">目标期 ${cur.ym}</th><th class="n">变化额</th><th class="n">变化率</th><th class="n">贡献占比</th><th style="width:120px">方向</th></tr>` + items.map(p => {
+    const share = totalDelta === 0 ? 0 : p.delta / totalDelta;
+    return `<tr><td><b>${P.esc(p.k)}</b></td><td class="n">${money(p.base)}</td><td class="n">${money(p.cur)}</td><td class="n" style="color:${p.delta >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:700">${signedMoney(p.delta)}</td><td class="n">${p.rate == null ? '—' : signedPct(p.rate)}</td><td class="n">${(share * 100).toFixed(1)}%</td><td><div style="height:8px;background:var(--panel-2);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${Math.round(Math.abs(p.delta) / maxAbs * 100)}%;background:${p.delta >= 0 ? 'var(--green)' : 'var(--red)'}"></i></div></td></tr>`;
+  }).join('') + `<tr class="hl"><td><b>合计</b></td><td class="n"><b>${money(totalBase)}</b></td><td class="n"><b>${money(totalCur)}</b></td><td class="n"><b>${signedMoney(totalDelta)}</b></td><td class="n"><b>${signedPct(totalRate)}</b></td><td class="n"><b>100%</b></td><td></td></tr>`;
+  $('#attrTblR').textContent = `${dimZh} · ${items.length} 个成员 · 合计等于总变化`;
+  renderAlerts();
+}
+
+/* ============ MATRIX ============ */
+function subcatRows() {
+  const rows = Object.keys(M.subcat).map(k => {
+    const s15 = M.subcat[k]['2015'], s18 = M.subcat[k]['2018'], delta = s18 - s15, cagr = Math.pow(s18 / s15, 1 / 3) - 1;
+    const tag = s18 >= 40000 && cagr >= .2 ? ['核心增长', 'ok'] : s18 < 40000 && cagr >= .2 ? ['潜力孵化', 'info'] : cagr < .05 ? ['增长停滞', 'warn'] : ['稳健基本盘', ''];
+    return { k, group: SUBCAT_GROUP[k] || '', s15, s18, delta, cagr, tag };
+  });
+  const tot18 = rows.reduce((s, r) => s + r.s18, 0);
+  rows.forEach(r => r.share = r.s18 / tot18);
+  return rows.sort((a, b) => b.s18 - a.s18);
+}
+let matrixInit = false;
+function renderMatrix() {
+  const rows = subcatRows();
+  const c = state.charts.matrix || (state.charts.matrix = P.chart('chMatrix'));
+  const med = rows.map(r => r.s18).sort((a, b) => a - b)[Math.floor(rows.length / 2)];
+  const _lblPos = { Phones: 'top', Chairs: 'bottom', Binders: 'top', Storage: 'left', Copiers: 'left', Tables: 'bottom', Accessories: 'right', Machines: 'bottom', Appliances: 'right', Bookcases: 'left', Furnishings: 'right', Paper: 'bottom', Supplies: 'left', Art: 'top', Labels: 'right', Envelopes: 'top', Fasteners: 'left' };
+  c.setOption({ ...P.baseOpt(), grid: { left: 56, right: 26, top: 34, bottom: 42 },
+    tooltip: { formatter: p => { const r = rows[p.dataIndex]; return `<b>${r.k}</b>（${r.group}）<br>2015：${money(r.s15)} → 2018：${money(r.s18)}<br>CAGR ${signedPct(r.cagr)} · 增量 ${signedMoney(r.delta)}<br>2018 份额 ${pct1(r.share)} · ${r.tag[0]}`; } },
+    xAxis: { type: 'value', min: -20, max: 95, interval: 20, name: '4 年 CAGR %', nameLocation: 'middle', nameGap: 26, nameTextStyle: { fontSize: 11, color: '#837c6b' }, axisLabel: { color: '#837c6b', formatter: '{value}%' }, splitLine: { lineStyle: { color: '#ece6d9' } } },
+    yAxis: { type: 'value', min: 0, max: 120000, interval: 20000, name: '2018 销售额', nameTextStyle: { fontSize: 11, color: '#837c6b' }, axisLabel: { color: '#837c6b', formatter: v => v >= 1000 ? (v / 1000) + 'K' : v }, splitLine: { lineStyle: { color: '#ece6d9' } } },
+    series: [{
+      type: 'scatter', symbolSize: d => 10 + Math.sqrt(d[2]) / 14,
+      data: rows.map(r => ({ value: [+(r.cagr * 100).toFixed(1), r.s18, r.s18], name: r.k, label: { position: _lblPos[r.k] || 'right' } })),
+      itemStyle: { color: p => ({ Furniture: '#3b4fd8', 'Office Supplies': '#1f5a3d', Technology: '#b5852a' }[rows[p.dataIndex].group] || '#3b4fd8'), opacity: .78, borderColor: '#fffdf8', borderWidth: 1.5 },
+      label: { show: true, position: 'right', fontSize: 10.2, color: '#494538', formatter: p => rows[p.dataIndex].k },
+      labelLayout: { moveOverlap: 'shiftY' },
+      markLine: { silent: true, symbol: 'none', lineStyle: { type: 'dashed', color: '#b8ae98', width: 1 }, label: { fontSize: 10, color: '#837c6b' }, data: [{ xAxis: 20, label: { formatter: 'CAGR 20%', position: 'end' } }, { yAxis: med, label: { formatter: '中位规模 ' + moneyK(med), position: 'insideEndBottom' } }] }
+    }] });
+  // conclusions
+  const g = rows.filter(r => r.tag[0] === '核心增长').sort((a, b) => b.cagr - a.cagr);
+  const p = rows.filter(r => r.tag[0] === '潜力孵化').sort((a, b) => b.cagr - a.cagr);
+  const s = rows.filter(r => r.tag[0] === '增长停滞').sort((a, b) => a.cagr - b.cagr);
+  const big = rows.slice(0, 2);
+  const tot18 = rows.reduce((x, r) => x + r.s18, 0);
+  const conc = [
+    ['规模最大', `${big.map(r => `<b>${r.k}</b> ${moneyK(r.s18)}（${pct1(r.share)}，CAGR ${signedPct(r.cagr)}）`).join('、')}：前两名合计占 ${pct1((big[0].s18 + big[1].s18) / tot18)}，但增速${big[0].cagr < .12 ? '偏慢，是「守」而不是「攻」' : '一快一慢，需分开管理'}。`],
+    ['增长最快', g.slice(0, 3).map(r => `<b>${r.k}</b> ${signedPct(r.cagr)}`).join('、') + `。核心增长里 ${g.length} 个子品类 CAGR ≥ 20% 且规模 ≥ $4 万，可优先加库存与投放。`],
+    ['潜力孵化', p.length ? p.slice(0, 4).map(r => `<b>${r.k}</b>（${moneyK(r.s18)}，${signedPct(r.cagr)}）`).join('、') + '：增速快但盘子小，适合小步验证而非重仓。' : '本期无符合「小规模 + 高增速」的子品类。'],
+    ['收缩 / 停滞', s.length ? s.map(r => `<b>${r.k}</b>（${signedPct(r.cagr)}）`).join('、') + '：增长停滞或下滑，检查折扣、SKU 数与竞品，必要时收缩。' : '没有 CAGR < 5% 的子品类。']
+  ];
+  $('#matrixConcl').innerHTML = conc.map(c2 => `<div style="font-size:12.5px;line-height:1.75;color:var(--ink-2)"><span class="tag pc">${c2[0]}</span><div style="margin-top:4px">${c2[1]}</div></div>`).join('');
+  $('#tblMatrix').innerHTML = `<tr><th>#</th><th>子品类</th><th>所属品类</th><th class="n">2015 销售额</th><th class="n">2018 销售额</th><th class="n">4 年增量</th><th class="n">CAGR</th><th class="n">2018 份额</th><th>判断</th></tr>` + rows.map((r, i) => `<tr><td class="n">${i + 1}</td><td><b>${r.k}</b></td><td><span class="dot" style="background:${CAT_COLOR[r.group]}"></span>${r.group}</td><td class="n">${money(r.s15)}</td><td class="n">${money(r.s18)}</td><td class="n" style="color:${r.delta >= 0 ? 'var(--green)' : 'var(--red)'}">${signedMoney(r.delta)}</td><td class="n"><b>${signedPct(r.cagr)}</b></td><td class="n">${pct1(r.share)}</td><td><span class="tag ${r.tag[1]}">${r.tag[0]}</span></td></tr>`).join('');
+}
+
+/* ============ DQ ============ */
+function renderDq() {
+  $('#tblDq').innerHTML = `<tr><th>检查项</th><th>结果</th><th>状态</th></tr>` + M.dq.checks.map(c => `<tr><td>${P.esc(c.item)}</td><td>${P.esc(c.result)}</td><td>${c.status === 'ok' ? '<span class="tag ok">通过</span>' : c.status === 'warn' ? '<span class="tag warn">需关注</span>' : '<span class="tag info">提示</span>'}</td></tr>`).join('');
+  $('#tblDict').innerHTML = `<tr><th>指标</th><th>公式</th><th>口径说明</th><th>Owner</th></tr>` + M.dict.map(d => `<tr><td><b>${P.esc(d.metric)}</b></td><td><code style="font-family:Consolas,monospace;font-size:11.5px;background:var(--panel-2);padding:1px 5px;border-radius:4px">${P.esc(d.formula)}</code></td><td>${P.esc(d.desc)}</td><td>${P.esc(d.owner || '经营分析')}</td></tr>`).join('');
+  const c = state.charts.sanity || (state.charts.sanity = P.chart('chSanity'));
+  const ys = YEARS.map(y => agg(y));
+  c.setOption({ ...P.baseOpt(), grid: { left: 60, right: 58, top: 54, bottom: 30 },
+    legend: { top: 4, left: 0, itemWidth: 14, itemHeight: 8, itemGap: 22, textStyle: { fontSize: 11, color: '#3B3832' }, data: ['销售额（左轴 · 美元）', '利润率（右轴 · %）'] },
+    tooltip: { trigger: 'axis', formatter: p => { const i = p[0].dataIndex, d = ys[i]; return `<b>${YEARS[i]}</b><br>销售额 ${money(d.s)}<br>利润 ${money(d.p)}<br>利润率 ${pct1(d.margin)}<br>订单 ${P.fmt(d.o)} 单 · 客单价 ${money(d.aov, 1)}`; } },
+    xAxis: { type: 'category', data: YEARS, axisLine: { lineStyle: { color: '#CFC8B8' } }, axisTick: { show: false }, axisLabel: { color: '#3B3832' } },
+    yAxis: [{ type: 'value', axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', formatter: v => (v / 1000) + 'K' }, splitLine: { lineStyle: { color: '#ECE7DB' } } }, { type: 'value', min: 0, max: 20, interval: 5, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: '#6B665B', formatter: '{value}%' }, splitLine: { show: false } }],
+    series: [{ name: '销售额（左轴 · 美元）', type: 'bar', barWidth: 34, itemStyle: { color: '#1F3D33', borderRadius: [3, 3, 0, 0] }, label: { show: true, position: 'top', fontSize: 10.5, color: '#3B3832', formatter: p => moneyK(p.value) }, labelLayout: { hideOverlap: true }, data: ys.map(d => +d.s.toFixed(0)) }, { name: '利润率（右轴 · %）', type: 'line', yAxisIndex: 1, symbol: 'circle', symbolSize: 7, lineStyle: { width: 2.2, color: '#AD8E5C' }, itemStyle: { color: '#AD8E5C' }, label: { show: true, position: 'top', fontSize: 10.5, color: '#8A6D3B', formatter: p => p.value + '%' }, labelLayout: { hideOverlap: true }, data: ys.map(d => +(d.margin * 100).toFixed(1)) }] });
+}
+
+/* ============ init ============ */
+$$('#yearSeg button').forEach(b => b.onclick = () => { state.year = b.dataset.y; $$('#yearSeg button').forEach(x => x.classList.toggle('on', x === b)); renderOverview(); });
+renderOverview();
+const show = P.tabs(name => {
+  if (name === 'attr') { if (!$('#aMonth').options.length) renderAttrControls(); renderAttr(); }
+  if (name === 'matrix') setTimeout(renderMatrix, 30);
+  if (name === 'dq') renderDq();
+});
+renderAttrControls();
 </script>
 </body>
 </html>

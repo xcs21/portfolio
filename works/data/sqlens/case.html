@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLens — 用 24 条 SQL，把 9.9 万单电商拆开看 · 作品集</title>
+<link rel="stylesheet" href="../../shared/showcase.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3D33'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23AD8E5C' font-family='serif'%3EP%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="mast"><div class="in">
+  <a class="mk" href="../../../index.html"><span class="zh">作品集</span><span class="en">Selected Work</span></a>
+  <nav class="mnav"><a class="on" href="../../../index.html#works">作品</a><a class="" href="../../../index.html#directions">方向</a><a class="" href="../../../index.html#method">方法</a><a class="" href="../../../index.html#data">数据</a><a class="mback" href="../../../index.html">← 首页</a></nav>
+</div></header>
+<section class="chead"><div class="wrap">
+  <div class="crumbs"><a href="../../../index.html">作品集</a><i>/</i><a href="../../../roles/data/index.html">C · 数据分析 / 数据产品</a><i>/</i>C3 SQLens</div>
+  <div class="eyebrow">作品 C3 · 数据分析 / 数据产品 · 电商 SQL 分析 · 数据工作台</div>
+  <h1>用 24 条 SQL，<br>把 9.9 万单电商拆开看</h1>
+  <p class="lead">基于 Olist 巴西电商 99,441 笔真实订单（已完成 96,478 笔），用 24 条 SQLite 查询回答五个经营问题：增长靠什么、区域与品类怎么分布、支付与履约卡在哪、复购为什么弱、卖家集中风险在哪。每条查询都给出 SQL、结果与业务判断，并能在网页里对 8,000 单在线试跑库自由写 SQL。</p>
+  <div class="meta"><span><b>数据</b>Olist 公开数据 · 99,441 笔订单 / 已完成 96,478 笔</span><span><b>岗位</b>数据分析 / 数据产品</span><span><b>形式</b>SQL 查询库 · 分析报告 · 汇报 PPT · Excel 模型 · 在线工作台</span></div>
+</div></section>
+
+<section class="chero"><div class="wrap">
+  <div class="frame">
+    <div class="bar"><span class="u"><span class="dots"><i></i><i></i><i></i></span><b>SQLens · 在线工作台</b></span><a href="app.html">打开在线工作台 ↗</a></div>
+    <img src="previews/app.png" alt="SQLens 在线工作台界面">
+  </div>
+  <div class="cap">在线工作台界面截图 · C3 SQLens — 电商 SQL 分析 · 数据工作台</div>
+  <div class="cfigs"><div class="cf"><b>1,541.98<small>万元</small></b><span>已完成订单 GMV</span><i>96,478 单 · 客单价 159.83 元</i></div><div class="cf"><b>24<small>条</small></b><span>SQLite 查询实跑</span><i>5 类语法：JOIN / CTE / 窗口 / 递归</i></div><div class="cf"><b>143.4<small>%</small></b><span>2018 年 1–8 月 GMV 同比</span><i>订单量 +139.9%，客单价仅 +1.4%</i></div><div class="cf"><b>3.0<small>%</small></b><span>复购客户占比</span><i>2,801 人 · 贡献 5.6% GMV</i></div></div>
+</div></section>
+
+<div class="wrap">
+  <div class="cmain">
+    <aside class="caside"><div class="sticky">
+      <div class="lbl">本页目录</div>
+      <a href="#bg">背景与问题</a>
+      <a href="#how">怎么做的</a>
+      <a href="#find">发现了什么</a>
+      <a href="#look">翻开看看</a>
+      <a href="#limit">边界与说明</a>
+      <a href="#files">文件与源数据</a>
+      <a class="applink" href="app.html">打开 SQL 工作台 →</a>
+    </div></aside>
+    <main>
+      <section class="csec" id="bg"><span class="k">01 — CONTEXT</span><h2>为什么做这件作品</h2><p class="lead-p">电商分析师面试最常被考的不是背语法，而是给一个业务问题，能不能用 SQL 把口径写对、把结果跑出来、把结论讲清楚。Olist 是公开的真实巴西电商订单数据，表结构完整（订单、明细、客户、商品、卖家、支付、评价），适合把这类问题一次做透。</p><p class="">我们围绕五个经营问题写了 24 条查询：基础聚合、多表连接、CTE、窗口函数与递归 CTE；所有结果都从 99,441 笔订单的 SQLite 完整库实跑。另做了一份 8,000 单在线试跑库，读者可以在网页里改 SQL、立刻看结果。</p></section>
+      <section class="csec" id="how"><span class="k">02 — APPROACH</span><h2>怎么做的</h2><div class="csteps"><div class="cstep"><span class="no">01</span><div><h3>清洗口径，先解决四个数据坑</h3><p>评价表 547 个订单有多条评价 → 按订单取最新一条；8 笔已完成订单缺签收时间 → 延迟率分母 96,470；2016 / 2018 数据不完整 → 跨年统一 1–8 月同窗口；9,803 笔一单多行 → 先汇总到订单级再算 GMV 与客单价。</p></div></div><div class="cstep"><span class="no">02</span><div><h3>24 条查询分成 5 组</h3><p>基础聚合 Q01–Q04 看月度、州、品类、支付；多表连接 Q05–Q08 看晚到评价、州延迟、卖家地域、品类口碑；CTE Q09–Q12 看客单基准、复购贡献、新老客、高客单；窗口函数 Q13–Q19 看环比、同比、每组 Top 3、份额、RFM、复购间隔、帕累托；高级 SQL Q20–Q24 看递归月历、队列留存、州增速、卖家集中度、差评归因。</p></div></div><div class="cstep"><span class="no">03</span><div><h3>把结果写成业务判断</h3><p>每条查询都配一句可执行判断。例如晚到订单差评率 54.0% vs 准时 9.2%，但差评中 66.3% 不是晚到；复购间隔均值 79.1 天里 28.5% 是同日拆单，剔除后正间隔均值 110.7 天。</p></div></div><div class="cstep"><span class="no">04</span><div><h3>做成可复核的交付物</h3><p>分析报告 PDF / Word、汇报 PPT / PDF、带 11 项公式复算校验的 Excel 模型，以及在线工作台：查询库看完整库标准结果，SQL 自由查询在 8,000 单试跑库里实时运行。</p></div></div></div></section>
+      <section class="csec" id="find"><span class="k">03 — FINDINGS</span><h2>发现了什么</h2><div class="cfind"><div><h3>增长来自单量与大促，不来自提价</h3><p>2018 年 1–8 月同窗口 GMV 845.16 万，同比 +143.4%；订单 52,783 单（+139.9%），客单价只从 157.87 升到 160.12 元；2017-11 黑五环比 +53.6% 至 115.34 万，2017-12 立刻回落 −26.9%。</p></div><div class="ev"><div><b>+143.4%<small></small></b><span>2018 年 1–8 月 GMV 同比</span></div><div><b>+53.6%<small></small></b><span>2017-11 黑五环比</span></div></div></div><div class="cfind"><div><h3>晚到是口碑第一杠杆，但只解释三分之一差评</h3><p>晚到订单（7,655 单有评价）差评率 54.0%、平均 2.57 分；准时订单（88,169 单）差评率 9.2%、平均 4.29 分。差评订单中 33.7% 为晚到（好评订单仅 3.5%），但仍有 66.3% 差评不是晚到造成。全站延迟率 8.1%，MA 19.7%、CE 15.3%、BA 14.0% 最高，SP 5.9%。</p></div><div class="ev"><div><b>54.0% vs 9.2%<small></small></b><span>晚到 vs 准时差评率</span></div><div><b>33.7%<small></small></b><span>差评订单中晚到占比</span></div></div></div><div class="cfind"><div><h3>复购弱、客户长尾、供给集中</h3><p>复购客户只占 3.0%、贡献 5.6% GMV，客单价 145.95 元还低于一次性客户 160.73 元；17 个首购月队列次月复购率 0.18%–0.72%。80% GMV 需要 48.85% 的客户（45,605 人），Top 1% 只贡献 10.35%。computers 74.7%、office_furniture 64.0% 收入靠单一卖家。</p></div><div class="ev"><div><b>3.0%<small></small></b><span>复购客户占比</span></div><div><b>74.7%<small></small></b><span>computers 头号卖家占比</span></div></div></div></section>
+      <section class="csec" id="look"><span class="k">04 — INSIDE</span><h2>翻开看看</h2><div class="cgal"><figure><div class="im " data-cap="在线工作台 · 24 条查询与结果 · 查询库查看完整库结果与图表；SQL 自由查询可在 8,000 单试跑库实时运行"><img src="previews/app.png" alt="在线工作台 · 24 条查询与结果 · 查询库查看完整库结果与图表；SQL 自由查询可在 8,000 单试跑库实时运行"></div><figcaption><b>在线工作台 · 24 条查询与结果</b><span>查询库查看完整库结果与图表；SQL 自由查询可在 8,000 单试跑库实时运行</span></figcaption></figure><figure><div class="im " data-cap="Excel 模型 · 摘要页 · 核心结论 / 工作表怎么读 / 数据说明；11 项公式复算校验全部通过"><img src="previews/xlsx-01.png" alt="Excel 模型 · 摘要页 · 核心结论 / 工作表怎么读 / 数据说明；11 项公式复算校验全部通过"></div><figcaption><b>Excel 模型 · 摘要页</b><span>核心结论 / 工作表怎么读 / 数据说明；11 项公式复算校验全部通过</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 结论摘要 · 五个关键发现与对应动作，数字均来自 24 条 SQL 实跑"><img src="report_pages/page_02.png" alt="分析报告 · 结论摘要 · 五个关键发现与对应动作，数字均来自 24 条 SQL 实跑"></div><figcaption><b>分析报告 · 结论摘要</b><span>五个关键发现与对应动作，数字均来自 24 条 SQL 实跑</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 复购与队列留存 · 17 个首购月队列次月复购率 0.18%–0.72%"><img src="report_pages/page_12.png" alt="分析报告 · 复购与队列留存 · 17 个首购月队列次月复购率 0.18%–0.72%"></div><figcaption><b>分析报告 · 复购与队列留存</b><span>17 个首购月队列次月复购率 0.18%–0.72%</span></figcaption></figure><figure><div class="im " data-cap="汇报 PPT · 区域与高客单 · SP 占 GMV 37.42%；远端州高客单，但延迟率也高"><img src="previews/deck-04.png" alt="汇报 PPT · 区域与高客单 · SP 占 GMV 37.42%；远端州高客单，但延迟率也高"></div><figcaption><b>汇报 PPT · 区域与高客单</b><span>SP 占 GMV 37.42%；远端州高客单，但延迟率也高</span></figcaption></figure><figure><div class="im " data-cap="汇报 PPT · 卖家集中度 · computers 74.7%、office_furniture 64.0% 收入靠单一卖家"><img src="previews/deck-08.png" alt="汇报 PPT · 卖家集中度 · computers 74.7%、office_furniture 64.0% 收入靠单一卖家"></div><figcaption><b>汇报 PPT · 卖家集中度</b><span>computers 74.7%、office_furniture 64.0% 收入靠单一卖家</span></figcaption></figure></div></section>
+      <section class="csec" id="limit"><span class="k">05 — SCOPE</span><h2>边界与说明</h2><div class="climit"><b>数据与适用范围</b>Olist 是 2016–2018 年巴西电商的脱敏公开数据，不含成本、广告费、退货与库存，本作品谈 GMV、履约与口碑，不推断净利润；RFM 的 F 仅按是否复购分两档；在线自由查询使用 8,000 单试跑库，24 条标准结果全部取自 99,441 单完整库。</div></section>
+      <section class="csec" id="files"><span class="k">06 — FILES</span><div class="cassets">
+        <h3>附：文件与源数据</h3>
+        <p class="hint">以下文件仅作复核与取用，不影响在线浏览。</p>
+        <div class="alist"><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/SQLens_SQL分析汇报.pdf" download>SQLens_SQL分析汇报.pdf</a></span></div><div class="arow"><span class="ty">PPT</span><span><a href="deliverables/SQLens_SQL分析汇报.pptx" download>SQLens_SQL分析汇报.pptx</a></span></div><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/SQLens_电商SQL分析报告.docx" download>SQLens_电商SQL分析报告.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/SQLens_电商SQL分析报告.pdf" download>SQLens_电商SQL分析报告.pdf</a></span></div><div class="arow"><span class="ty">EXCEL</span><span><a href="deliverables/SQLens_电商SQL分析模型.xlsx" download>SQLens_电商SQL分析模型.xlsx</a></span></div><div class="arow"><span class="ty">24 条 SQL 文件</span><span><a href="sql/olist_analysis.sql" download>sql/olist_analysis.sql</a></span></div><div class="arow"><span class="ty">SQL 运行结果</span><span><a href="sql/query_results.md" download>sql/query_results.md</a></span></div><div class="arow"><span class="ty">完整库（约 98 MB）</span><span><a href="data/olist.sqlite" download>data/olist.sqlite</a></span></div><div class="arow"><span class="ty">在线试跑库（8,000 单）</span><span><a href="data/olist_demo.sqlite" download>data/olist_demo.sqlite</a></span></div><div class="arow"><span class="ty">在线工作台</span><span><a href="app.html">打开 SQL 工作台</a></span></div></div>
+        <div class="zipline">整套文件：<a href="deliverables/C3_SQLens_整套交付包.zip" download>C3_SQLens_整套交付包.zip</a></div>
+      </div></section>
+    </main>
+  </div>
+  <nav class="pn"><a href="../../data/ablab/index.html"><div class="s">← 上一件 · C2</div><div class="t">ABLab — 转化率涨了 7%，为什么结论是「先别全量」？</div></a><a class="n" href="../../ops/growthloop/index.html"><div class="s">下一件 · D1 →</div><div class="t">GrowthLoop — 6,000 名用户里，谁在真正赚钱？</div></a></nav>
+</div>
+<footer class="mfoot"><div class="wrap">
+  <div class="top">
+    <div class="wm">作品集<small>ROLE-BASED WORK · 2026</small></div>
+    <div class="mlinks"><a href="../../../roles/ai-pm/index.html">A AI 产品经理</a> · <a href="../../../roles/ux-research/index.html">B 用户研究 / 市场调研</a> · <a href="../../../roles/data/index.html">C 数据分析 / 数据产品</a> · <a href="../../../roles/ops/index.html">D AI 产品运营 / 增长运营</a> · <a href="../../../roles/marketing/index.html">E 市场策划 / 品牌营销</a> · <a href="../../../index.html">首页</a></div>
+  </div>
+  <div>按 5 个岗位、654 条真实招聘要求做的 12 件作品。能拿到真实开源数据的就用真实数据；拿不到的，用固定随机种子的合成数据把方法跑通，并在页面、报告与表格里明确标注。所有统计、模型与表格计算均可复核。</div>
+  <div class="row"><span>AI 产品经理 · 用户研究 / 市场调研 · 数据分析 / 数据产品 · AI 产品运营 / 增长运营 · 市场策划 / 品牌营销</span><span><a href="../../../index.html">回到首页 ↑</a></span></div>
+</div></footer>
+<div class="lb" id="lb"><button class="x" aria-label="关闭">×</button><img alt=""><div class="cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cp=lb.querySelector('.cap');
+  document.querySelectorAll('.cgal .im').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      if(el.classList.contains('chart')){ window.open(i.src,'_blank'); return; }
+      im.src=i.src; cp.textContent=el.dataset.cap||''; lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(e){ if(e.target!==im) lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>

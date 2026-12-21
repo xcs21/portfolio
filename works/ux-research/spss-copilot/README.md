@@ -1,6 +1,6 @@
 # B1 SPSS Copilot — 让 AI 帮你跑 SPSS：一句中文需求，变成可复现的统计结果
 
-> 方向：用户研究 / 市场调研 ｜ 类型：统计分析 · 研究工具 ｜ 展示页：`index.html` ｜ 在线工作台：`app.html`
+> 方向：用户研究 / 市场调研 ｜ 类型：统计分析 · 研究工具 ｜ 在线工作台：`index.html`（直接打开）｜ 案例说明：`case.html`
 
 针对「既要会 SPSS、又要会写报告」的招聘要求：做了一个 SPSS 扩展包和一台在线统计工作台。输入一句中文分析指令，就能生成 SPSS 语法、执行或复算，并输出一份 12 页的问卷分析报告。
 
@@ -53,4 +53,5 @@
 - 离线命令行：`aispss_cli.py`
 - 变量字典：`data/codebook.xlsx`
 - 整套打包：`deliverables/B1_SPSS_Copilot_整套交付包.zip`
-- 在线工作台：`app.html`（打开即用）
+- 在线工作台：`index.html`（直接打开；`app.html` 为同一工作台）
+- 案例说明：`case.html`
