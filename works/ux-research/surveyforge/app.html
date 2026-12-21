@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SurveyForge · 问卷设计、样本与统计分析工作台 — 用户研究作品</title>
+<link rel="stylesheet" href="../../shared/product.css">
+<style>
+:root{--pc:#0e6172;--pc-soft:#ddeff3;--pc-line:#b5dce5}
+.kpis.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.qblock{border:1px solid var(--line-2);border-radius:11px;padding:12px 14px;margin-bottom:10px;background:var(--panel)}
+.qblock .qk{font-size:10.5px;letter-spacing:.12em;color:var(--pc);font-weight:700;margin-bottom:4px}
+.qblock .qt{font-size:13.5px;font-weight:600;margin-bottom:6px}
+.qopt{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-2);margin:2px 14px 2px 0}
+.qopt i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--muted);display:inline-block}
+.lk{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,38px);gap:0 6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:12.5px}
+.lk:last-child{border-bottom:0}
+.lk .lk-h{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.35}
+.lk .cc{text-align:center;color:var(--muted);font-size:11px}
+.lk .cc.sel{color:var(--pc);font-weight:700}
+.ct-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.ct-table{display:inline-block;border-collapse:collapse;font-size:12.5px}
+.ct-table th,.ct-table td{border:1px solid var(--line);padding:6px 12px;text-align:right;white-space:nowrap}
+.ct-table th{background:var(--panel-2);font-weight:600;color:var(--ink-2)}
+.ct-table td:first-child,.ct-table th:first-child{text-align:left}
+.ct-res{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.ct-res div{background:var(--panel-2);border-radius:9px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.ct-res b{display:block;font-family:var(--num);font-size:19px;color:var(--ink)}
+.openq{border-left:2px solid var(--pc-line);padding:4px 0 4px 10px;margin-bottom:9px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+.openq small{display:block;color:var(--muted);font-size:11px}
+.report{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 28px;max-width:960px;margin:0 auto}
+.report h2{font-family:var(--serif);font-size:21px;margin:0 0 6px}
+.report h3{font-family:var(--serif);font-size:16px;margin:20px 0 6px}
+.report p,.report li{font-size:13px;line-height:1.85;color:var(--ink-2)}
+.report table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+.report th{text-align:left;font-size:11px;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
+.report td{padding:6px 8px;border-bottom:1px solid var(--line-2)}
+.report .rmeta{font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.kpi.neg .v{color:var(--red)}
+@media(max-width:1080px){.lk{grid-template-columns:minmax(0,1fr) repeat(5,32px)}}
+</style>
+<link rel="stylesheet" href="../../shared/app-skin.css">
+</head>
+<body>
+<header class="pbar">
+  <span class="mk">SF</span>
+  <div class="nm">SurveyForge<small>问卷设计 · 样本与统计检验 · 研究报告工作台</small></div>
+  <span class="pill">用户研究 / 市场调研 · 作品 B3</span>
+  <span class="sp"></span>
+  <span class="crumb"><a href="../../../roles/ux-research/index.html">← 用户研究 / 市场调研 方向页</a> &nbsp;·&nbsp; <a href="../../../index.html">作品集</a></span>
+</header>
+
+<main class="pwrap">
+  <div class="phead">
+    <div>
+      <div class="eyebrow">B3 · 在线问卷统计 · 信度、相关、回归与检验</div>
+      <h1>SurveyForge · 不用装 SPSS，在浏览器里做完问卷统计</h1>
+      <p>一份完整的量化研究：研究模型（有用性 / 易用性 / 信任 → 使用意愿 → 满意度）→ 17 题问卷 → 312 份样本 → 信度、相关、回归、t 检验、可交互卡方检验 → 自动生成研究报告。所有统计在浏览器里实时计算，与 SPSS 分析报告使用同一份数据。</p>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button data-view="quest" class="on">问卷设计</button>
+    <button data-view="sample">样本与描述</button>
+    <button data-view="stats">统计检验</button>
+    <button data-view="report">研究报告</button>
+  </nav>
+
+  <!-- 问卷 -->
+  <section class="view on" id="v-quest">
+    <div class="g12">
+      <div class="stack">
+        <div class="card">
+          <div class="card-hd"><h3>研究模型</h3><span class="r">TAM 技术接受模型 + 信任</span></div>
+          <div id="model" style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px 0 4px"></div>
+          <p class="note">研究问题：哪些因素影响员工使用 AI 办公助手的意愿？假设：H1 感知有用性 → 使用意愿；H2 感知易用性 → 使用意愿；H3 信任 → 使用意愿；H4 使用意愿 → 满意度。每个构念用 2–3 个 5 级 Likert 题项测量。</p>
+        </div>
+        <div class="card">
+          <div class="card-hd"><h3>问卷设计说明</h3><span class="r">17 题 · 预计作答 4 分钟</span></div>
+          <div class="tscroll"><table class="tbl">
+            <tr><th>部分</th><th>内容</th><th>题型</th></tr>
+            <tr><td>甄别与样本</td><td>身份、城市线级、AI 工具使用频率</td><td>单选 3 题</td></tr>
+            <tr><td>核心构念</td><td>PU（3）· PEOU（3）· TR（2）· BI（3）· SAT（2）</td><td>5 级 Likert，矩阵题</td></tr>
+            <tr><td>结果指标</td><td>NPS 推荐意愿（0–10）、付费意愿（30 元/月）</td><td>量表 + 单选</td></tr>
+            <tr><td>开放题</td><td>最担心什么 / 最希望改进什么</td><td>选填文本</td></tr>
+          </table></div>
+          <p class="note">设计原则：① 每个构念 ≥ 2 题便于计算信度；② 题项使用行为化表述（“能帮我节省写纪要的时间”）而非学术词；③ 先问体验、后问付费，避免锚定；④ 设 1 题注意力检测（正式版）。</p>
+        </div>
+      </div>
+      <div class="stack" id="qpaper"></div>
+    </div>
+  </section>
+
+  <!-- 样本 -->
+  <section class="view" id="v-sample">
+    <div class="kpis five">
+      <div class="kpi"><div class="k">有效样本</div><div class="v">312<small>份</small></div><div class="s">线上问卷 · 便利抽样</div></div>
+      <div class="kpi"><div class="k">高频用户</div><div class="v">215<small>人</small></div><div class="s">每天 / 每周数次使用 · 68.9%</div></div>
+      <div class="kpi neg"><div class="k">NPS 净推荐值</div><div class="v">−21.8</div><div class="s">推荐者 74 · 被动 96 · 贬损 142</div></div>
+      <div class="kpi"><div class="k">愿意付费（30 元/月）</div><div class="v">31.4<small>%</small></div><div class="s">不确定 40.1% · 不愿意 28.5%</div></div>
+      <div class="kpi"><div class="k">使用意愿 BI 均值</div><div class="v">3.33</div><div class="s">5 级 Likert · SD 0.82</div></div>
+    </div>
+    <div class="g3 mb">
+      <div class="card"><div class="card-hd"><h3>样本构成 · 身份</h3><span class="r">n=312</span></div><div class="chart sm" id="chSeg"></div></div>
+      <div class="card"><div class="card-hd"><h3>AI 工具使用频率</h3><span class="r">决定分组检验</span></div><div class="chart sm" id="chFreq"></div></div>
+      <div class="card"><div class="card-hd"><h3>付费意愿（30 元/月）</h3><span class="r">价格敏感度初探</span></div><div class="chart sm" id="chPay"></div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="card-hd"><h3>NPS 分布（0–10）</h3><span class="r">净推荐值 = (推荐者 − 贬损者) ÷ 样本</span></div><div class="chart" id="chNps"></div><p class="note">0–6 为贬损者（142 人，45.5%），7–8 为被动者（96 人），9–10 为推荐者（74 人，23.7%）。净推荐值 −21.8：吐槽多于推荐，产品体验还有明显短板。</p></div>
+      <div class="card"><div class="card-hd"><h3>五个构念均值对比</h3><span class="r">1–5 分 · 越高越正面</span></div><div class="chart" id="chCons"></div><p class="note">使用意愿（3.33）与感知有用性（3.28）略高于中点，但满意度只有 3.11 分——「觉得有用」还没有转化为「用得满意」。</p></div>
+    </div>
+  </section>
+
+  <!-- 统计 -->
+  <section class="view" id="v-stats">
+    <div class="g2 mb">
+      <div class="card">
+        <div class="card-hd"><h3>信度分析 · Cronbach's α</h3><span class="r">≥ 0.7 可接受；0.6–0.7 探索阶段可接受</span></div>
+        <div class="tscroll"><table class="tbl" id="tblRel"></table></div>
+        <p class="note">总体 α 均可接受；满意度只 2 题、α = 0.666 偏低，正式研究应补到 3 题。校正后项总相关（item-total r）0.50–0.65，没有需要删除的题项。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>构念相关矩阵（Pearson r）</h3><span class="r">n=312</span></div>
+        <div class="chart" id="chCorr"></div>
+        <p class="note">使用意愿与感知有用性相关最高（r = 0.58），其次为满意度（0.54）与感知易用性（0.49）——初步支持 H1–H3。</p>
+      </div>
+    </div>
+    <div class="g2 mb">
+      <div class="card">
+        <div class="card-hd"><h3>回归分析：BI ~ PU + PEOU + TR</h3><span class="r">OLS · n=312 · R² = 0.432</span></div>
+        <div class="tscroll"><table class="tbl" id="tblReg"></table></div>
+        <p class="note">三个变量共同解释使用意愿 43.2% 的方差；<b>感知有用性 β = 0.453（t = 9.2）</b>是第一驱动因素，感知易用性 β = 0.309 次之，信任 β = 0.107（p = 0.02）。</p>
+      </div>
+      <div class="card">
+        <div class="card-hd"><h3>组间差异：高频 vs 低频用户</h3><span class="r">Welch t 检验 · 因变量 BI</span></div>
+        <div id="ttestBox" style="padding:6px 0"></div>
+        <p class="note">高频用户（每天 / 每周数次，n=215）使用意愿 3.43，显著高于低频用户（n=97）的 3.13：t = 3.04，p = 0.0027。<b>先让用户高频用起来，意愿会自我强化</b>——这是运营激活策略的依据。</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hd"><h3>交叉分析 · 点选两个变量，实时算卡方检验</h3><span class="r">行 × 列 · Pearson χ² + Cramér's V</span></div>
+      <div class="ct-grid">
+        <label class="f">行变量<select id="ctRow"></select></label>
+        <label class="f">列变量<select id="ctCol"></select></label>
+        <span class="note" id="ctNote"></span>
+      </div>
+      <div class="tscroll" id="ctOut"></div>
+    </div>
+    <p class="note" style="margin-top:10px">口径：Likert 5 级按 1–5 计分；构念得分为题项均值；t 检验不假设方差齐性（Welch）；回归为普通最小二乘；卡方检验 p 值用不完全伽马函数计算。变量：身份 / 城市线级 / 使用频率 / 付费意愿 / NPS 分组 / 高频分组。</p>
+  </section>
+
+  <!-- 报告 -->
+  <section class="view" id="v-report">
+    <div class="toolbar">
+      <span class="tag pc">研究报告 · 自动生成</span>
+      <span class="note">统计数字来自本页样本（n=312，演练合成数据）；结论按固定句式整理</span>
+      <span class="sp"></span>
+      <button class="btn sm" id="repCopy">复制 Markdown</button>
+      <button class="btn sm pri" id="repDl">下载 .md</button>
+    </div>
+    <div class="report" id="repBox"></div>
+  </section>
+
+  <div class="srcfoot">
+    <b>数据声明：</b>本页问卷、312 份样本与开放题回答为<b>演练用合成数据</b>（按 TAM 研究假设设定相关关系，可复现随机种子），不是真实调研结果；问卷结构、统计口径（Cronbach's α、Pearson 相关、OLS 回归、Welch t 检验、χ² 检验与 Cramér's V）与报告写法为真实方法。正式项目应替换为实际回收样本并复核前提假设（正态性、方差齐性、期望频数 ≥ 5）。<br>
+    方法参照：Davis (1989) TAM · Nunnally (1978) 信度标准 · Cohen (1988) 效应量 · 开源统计栈 Python scikit-learn / scipy / pandas。
+  </div>
+</main>
+
+<script src="data/survey.js"></script>
+<script src="../../shared/echarts.min.js"></script>
+<script src="../../shared/p.js"></script>
+<script>
+const S = window.SURVEY; const R = S.rows; const N = S.meta.n;
+const SCALE = ['非常不同意', '不同意', '一般', '同意', '非常同意'];
+const CONS = S.constructs;
+const MEAN = {}; CONS.forEach(c => MEAN[c.code] = c.mean);
+
+/* ---------- questionnaire view ---------- */
+function renderQuestionnaire() {
+  const model = [['PU 感知有用性', '3 题'], ['PEOU 感知易用性', '3 题'], ['TR 信任', '2 题'], ['BI 使用意愿', '3 题'], ['SAT 满意度', '2 题']];
+  P.$('#model').innerHTML = model.map((m, i) => `<span class="tag ${i === 3 ? 'pc' : ''}" style="font-size:12px;line-height:24px;padding:2px 10px">${m[0]} · ${m[1]}</span>${i < model.length - 1 ? '<span class="muted">→</span>' : ''}`).join('');
+  // paper: demographics, Likert matrix, NPS, open
+  let lik = '';
+  CONS.forEach(c => c.items.forEach((it, i) => {
+    const q = S.questions.find(x => x.code === it) || { text: it };
+    lik += `<div class="lk"><div>${P.esc(q.text)}</div>${[1, 2, 3, 4, 5].map(v => `<span class="cc">${v}</span>`).join('')}</div>`;
+  }));
+  const open = S.open.slice(0, 4);
+  P.$('#qpaper').innerHTML = `<div class="card"><div class="card-hd"><h3>${P.esc(S.meta.title)}</h3><span class="r">n = ${N} · ${P.esc(S.meta.method)}</span></div>
+    <p class="note" style="margin-bottom:10px">您好，我们正在研究 AI 办公助手的使用体验。问卷约 4 分钟、匿名填写，结果仅用于产品改进。${P.esc(S.meta.fieldDate)}。</p>
+    <div class="qblock"><div class="qk">PART 1 · 甄别与样本</div>
+      ${S.questions.filter(q => q.type === 'single').map(q => `<div class="qt">${P.esc(q.text)}</div><div>${q.options.map(o => `<span class="qopt"><i></i>${P.esc(o)}</span>`).join('')}</div>`).join('<div style="height:6px"></div>')}
+    </div>
+    <div class="qblock"><div class="qk">PART 2 · 使用体验（矩阵题 · 5 级 Likert）</div>
+      <div class="lk" style="border-bottom:1px solid var(--line)"><div class="muted" style="font-size:11px">您对以下说法的同意程度（统计口径：1–5 分）</div>${SCALE.map(s => `<span class="lk-h">${s.slice(0, 2)}<br>${['1', '2', '3', '4', '5'][SCALE.indexOf(s)]}</span>`).join('')}</div>
+      ${lik}
+    </div>
+    <div class="qblock"><div class="qk">PART 3 · 推荐与付费</div>
+      <div class="qt">您有多大可能向同事或朋友推荐 AI 办公助手？（0–10 分，10 = 非常愿意）</div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 10px">${Array.from({ length: 11 }, (_, i) => `<span style="border:1px solid var(--line);border-radius:6px;width:30px;text-align:center;font-family:var(--num);font-size:12.5px;padding:2px 0;${i <= 6 ? 'background:var(--red-soft);color:var(--red)' : i <= 8 ? 'background:var(--panel-2);color:var(--ink-2)' : 'background:var(--green-soft);color:var(--green)'}">${i}</span>`).join('')}</div>
+      <div class="qt">如果付费版每月 30 元，您的付费意愿？</div><div>${['愿意', '不确定', '不愿意'].map(o => `<span class="qopt"><i></i>${o}</span>`).join('')}</div>
+    </div>
+    <div class="qblock"><div class="qk">PART 4 · 开放题（选填）</div>
+      <div class="qt">您最担心什么？最希望改进什么？</div>
+      ${open.map(o => `<div class="openq">“${P.esc(o.text)}”<small>样本 #${o.id} · ${P.esc(o.tag)} · ${P.esc(S.rows.find(r => r.id === o.id)?.seg || '')}</small></div>`).join('')}
+      <p class="note">开放题已按主题编码（隐私与信任 / 准确率 / 功能需求 / 价格 / 性能 / 易用性）。</p>
+    </div>
+  </div>`;
+}
+
+/* ---------- charts helpers ---------- */
+const palette = ['#0e6172', '#1f5a3d', '#b5852a', '#2f5fa8', '#b23a30', '#7a5c9e', '#3d8f8a', '#c58b5c'];
+function barH(id, labels, vals, fmt, color) {
+  const c = P.chart(id);
+  c.setOption({ ...P.baseOpt(), grid: { left: 96, right: 52, top: 8, bottom: 24 }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: p => `${p[0].name}：${fmt(p[0].value)}` }, xAxis: { type: 'value', splitLine: { lineStyle: { color: '#ece6d9' } }, axisLabel: { color: '#837c6b' } }, yAxis: { type: 'category', inverse: true, data: labels, axisLabel: { fontSize: 11, color: '#494538' }, axisLine: { lineStyle: { color: '#d6cfbf' } } }, series: [{ type: 'bar', barWidth: 13, data: vals, itemStyle: { color: color || '#0e6172', borderRadius: [0, 3, 3, 0] }, label: { show: true, position: 'right', formatter: p => fmt(p.value), fontSize: 11, color: '#494538' } }] });
+}
+function pie(id, data, colors) {
+  const c = P.chart(id);
+  c.setOption({ ...P.baseOpt(), color: colors || palette, tooltip: { trigger: 'item', formatter: '{b}：{c} 人（{d}%）' }, legend: { bottom: 0, itemWidth: 9, itemHeight: 9, textStyle: { fontSize: 10.5 } }, series: [{ type: 'pie', radius: ['48%', '72%'], center: ['50%', '43%'], label: { show: false }, itemStyle: { borderColor: '#fffdf8', borderWidth: 2 }, data }] });
+}
+let sampleInit = false;
+function initSample() {
+  if (sampleInit) return; sampleInit = true;
+  pie('chSeg', S.freq.seg.map(x => ({ name: x.k, value: x.n })));
+  pie('chFreq', S.freq.freq.map(x => ({ name: x.k, value: x.n })), ['#1f5a3d', '#4f8f76', '#b5852a', '#c9a15a']);
+  pie('chPay', S.freq.pay.map(x => ({ name: x.k, value: x.n })), ['#1f5a3d', '#b5852a', '#b23a30']);
+  // NPS distribution
+  const npsCount = Array(11).fill(0); R.forEach(r => npsCount[r.nps]++);
+  const c = P.chart('chNps');
+  c.setOption({ ...P.baseOpt(), grid: { left: 40, right: 16, top: 16, bottom: 30 }, tooltip: { trigger: 'axis', formatter: p => `${p[0].name} 分：${p[0].value} 人` }, xAxis: { type: 'category', data: npsCount.map((_, i) => i), axisLabel: { color: '#494538' }, axisLine: { lineStyle: { color: '#d6cfbf' } } }, yAxis: { type: 'value', splitLine: { lineStyle: { color: '#ece6d9' } }, axisLabel: { color: '#837c6b' } }, series: [{ type: 'bar', barWidth: '56%', data: npsCount.map((v, i) => ({ value: v, itemStyle: { color: i <= 6 ? '#b23a30' : i <= 8 ? '#b5852a' : '#1f5a3d', borderRadius: [3, 3, 0, 0] } })), label: { show: true, position: 'top', fontSize: 10, color: '#494538' } }] });
+  // construct means
+  barH('chCons', CONS.map(x => x.name + '（' + x.code + '）'), CONS.map(x => x.mean), v => v.toFixed(2), '#0e6172');
+}
+
+/* ---------- stats ---------- */
+function renderStats() {
+  // reliability table
+  P.$('#tblRel').innerHTML = `<tr><th>构念</th><th>题项</th><th class="n">α</th><th class="n">均值</th><th class="n">SD</th><th class="n">项总相关范围</th></tr>` + CONS.map(c => {
+    const rs = Object.values(c.itemTotal); return `<tr><td><b>${P.esc(c.name)}</b> <code>${c.code}</code></td><td>${c.items.join(' / ')}</td><td class="n"><b style="color:${c.alpha >= .7 ? 'var(--green)' : 'var(--amber)'}">${c.alpha.toFixed(3)}</b></td><td class="n">${c.mean.toFixed(2)}</td><td class="n">${c.sd.toFixed(2)}</td><td class="n">${Math.min(...rs).toFixed(2)} – ${Math.max(...rs).toFixed(2)}</td></tr>`;
+  }).join('');
+  // corr heatmap
+  const codes = S.corr.codes, names = S.corr.names, m = S.corr.matrix;
+  const data = []; m.forEach((row, i) => row.forEach((v, j) => data.push([j, i, v])));
+  const c = P.chart('chCorr');
+  c.setOption({ ...P.baseOpt(), grid: { left: 76, right: 24, top: 18, bottom: 56 }, tooltip: { formatter: p => `${names[p.value[1]]} × ${names[p.value[0]]}：r = ${p.value[2]}` }, xAxis: { type: 'category', data: codes, axisLabel: { color: '#494538', fontSize: 11 }, splitArea: { show: false } }, yAxis: { type: 'category', data: codes, axisLabel: { color: '#494538', fontSize: 11 } }, visualMap: { min: 0, max: 1, calculable: false, orient: 'horizontal', left: 'center', bottom: 4, itemWidth: 10, itemHeight: 70, inRange: { color: ['#f4f8f8', '#b5dce5', '#0e6172'] }, textStyle: { fontSize: 10, color: '#837c6b' } }, series: [{ type: 'heatmap', data, label: { show: true, fontSize: 10.5, color: '#17150f' }, itemStyle: { borderColor: '#fffdf8', borderWidth: 2 } }] });
+  // regression
+  P.$('#tblReg').innerHTML = `<tr><th>变量</th><th class="n">β</th><th class="n">SE</th><th class="n">t</th><th class="n">p</th><th>结论</th></tr>` + S.regression.terms.map(t => `<tr><td>${P.esc(t.term)}</td><td class="n"><b>${t.beta.toFixed(3)}</b></td><td class="n">${t.se.toFixed(3)}</td><td class="n">${t.t.toFixed(2)}</td><td class="n">${t.p < 0.001 ? '&lt;0.001' : t.p.toFixed(3)}</td><td>${t.term === '截距' ? '—' : (t.p < 0.05 ? '<span class="tag ok">显著</span>' : '<span class="tag">不显著</span>')}</td></tr>`).join('') + `<tr><td colspan="6" class="note">R² = ${S.regression.r2} · n = ${S.regression.n} · 因变量：使用意愿 BI（构念均值）</td></tr>`;
+  // ttest box
+  const tt = S.ttest;
+  P.$('#ttestBox').innerHTML = `<div class="g2" style="gap:10px"><div class="met"><b>高频用户（n=${tt.hi_n}）</b><div class="def">每天 / 每周数次使用 AI 工具</div><div class="tg">BI 均值 ${tt.hi_mean.toFixed(2)}</div></div><div class="met"><b>低频用户（n=${tt.lo_n}）</b><div class="def">偶尔 / 几乎不用</div><div class="tg" style="color:var(--muted)">BI 均值 ${tt.lo_mean.toFixed(2)}</div></div></div>
+    <div class="callout" style="margin-top:10px">差异 <b>${(tt.hi_mean - tt.lo_mean).toFixed(2)} 分</b> · t = <b>${tt.t}</b> · p = <b>${tt.p}</b> · 显著（p &lt; 0.01）。高频用户的推荐与持续使用意愿显著更高。</div>`;
+  initCrosstab();
+}
+/* chi-square p via regularized upper incomplete gamma Q(a,x) */
+function gammaln(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5]; let y = x, tmp = x + 5.5; tmp -= (x + 0.5) * Math.log(tmp); let ser = 1.000000000190015; for (let j = 0; j < 6; j++) ser += c[j] / ++y; return -tmp + Math.log(2.5066282746310005 * ser / x); }
+function gammq(a, x) { if (x < 0 || a <= 0) return NaN; if (x < a + 1) { let ap = a, sum = 1 / a, del = sum; for (let n = 0; n < 200; n++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-12) break; } return 1 - sum * Math.exp(-x + a * Math.log(x) - gammaln(a)); } let b = x + 1 - a, c = 1e30, d = 1 / b, h = d; for (let i = 1; i < 200; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-30) d = 1e-30; c = b + an / c; if (Math.abs(c) < 1e-30) c = 1e-30; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-12) break; } return Math.exp(-x + a * Math.log(x) - gammaln(a)) * h; }
+const VARS = [
+  ['seg', '身份', r => r.seg], ['city', '城市线级', r => r.city], ['freq', '使用频率', r => r.freq],
+  ['pay', '付费意愿', r => r.pay], ['npsg', 'NPS 分组', r => r.nps >= 9 ? '推荐者(9–10)' : r.nps >= 7 ? '被动者(7–8)' : '贬损者(0–6)'], ['hifreq', '是否高频用户', r => (r.freq === '每天' || r.freq === '每周数次') ? '高频' : '低频']
+];
+function initCrosstab() {
+  const rs = P.$('#ctRow'), cs = P.$('#ctCol');
+  if (rs.options.length) return;
+  rs.innerHTML = VARS.map(v => `<option value="${v[0]}">${v[1]}</option>`).join('');
+  cs.innerHTML = VARS.map(v => `<option value="${v[0]}">${v[1]}</option>`).join('');
+  rs.value = 'seg'; cs.value = 'pay'; rs.onchange = cs.onchange = renderCrosstab; renderCrosstab();
+}
+function renderCrosstab() {
+  const rv = VARS.find(v => v[0] === P.$('#ctRow').value), cv = VARS.find(v => v[0] === P.$('#ctCol').value);
+  const rowsL = [...new Set(R.map(rv[2]))], colsL = [...new Set(R.map(cv[2]))];
+  const M = rowsL.map(() => colsL.map(() => 0));
+  R.forEach(r => { M[rowsL.indexOf(rv[2](r))][colsL.indexOf(cv[2](r))]++; });
+  const rt = M.map(row => row.reduce((a, b) => a + b, 0)), ct = colsL.map((_, j) => M.reduce((a, row) => a + row[j], 0));
+  const n = N, E = M.map((row, i) => row.map((_, j) => rt[i] * ct[j] / n));
+  let chi2 = 0, minE = Infinity, low = 0; M.forEach((row, i) => row.forEach((v, j) => { const e = E[i][j]; chi2 += (v - e) ** 2 / Math.max(e, 1e-9); minE = Math.min(minE, e); if (e < 5) low++; }));
+  const df = (rowsL.length - 1) * (colsL.length - 1); const p = df > 0 ? gammq(df / 2, chi2 / 2) : NaN;
+  const V = Math.sqrt(chi2 / (n * Math.max(1, Math.min(rowsL.length - 1, colsL.length - 1))));
+  let html = `<table class="ct-table"><tr><th>${rv[1]} ＼ ${cv[1]}</th>${colsL.map(c => `<th>${P.esc(c)}（${ct[colsL.indexOf(c)]}）</th>`).join('')}<th>合计</th></tr>`;
+  M.forEach((row, i) => { html += `<tr><th>${P.esc(rowsL[i])}（${rt[i]}）</th>` + row.map((v, j) => `<td>${v}<br><span style="color:var(--muted);font-size:10.5px">${(v / rt[i] * 100).toFixed(1)}% · 期望 ${E[i][j].toFixed(1)}</span></td>`).join('') + `<td>${rt[i]}</td></tr>`; });
+  html += '</table>';
+  html += `<div class="ct-res"><div>χ²<b>${chi2.toFixed(2)}</b></div><div>自由度 df<b>${df}</b></div><div>p 值<b>${isNaN(p) ? '—' : (p < 0.001 ? '&lt;0.001' : p.toFixed(3))}</b></div><div>Cramér's V<b>${V.toFixed(3)}</b></div><div>最小期望频数<b>${minE.toFixed(2)}</b></div></div>`;
+  html += `<p class="note" style="margin-top:10px">${df === 0 ? '行、列变量相同，无法做卡方检验。' : p < 0.05 ? `<b>结论：</b>在 α=0.05 水平下，${rv[1]}与${cv[1]}存在显著关联（p ${p < 0.001 ? '< 0.001' : '= ' + p.toFixed(3)}）；效应量 Cramér's V = ${V.toFixed(2)}（${V < 0.1 ? '极弱' : V < 0.3 ? '弱' : V < 0.5 ? '中等' : '强'}关联）。` : `<b>结论：</b>在 α=0.05 水平下，未发现 ${rv[1]} 与 ${cv[1]} 的显著关联（p = ${p.toFixed(3)}）。`}${low > 0 ? ` 有 <b>${low}</b> 个格子的期望频数 &lt; 5（最小 ${minE.toFixed(2)}），卡方近似可能不可靠，建议合并类别或做 Fisher 精确检验。` : ''}</p>`;
+  P.$('#ctOut').innerHTML = html;
+  P.$('#ctNote').textContent = `n=${n} · ${rowsL.length}×${colsL.length} 列联表（括号内为边际合计）`;
+}
+
+/* ---------- report ---------- */
+function buildReport() {
+  const reg = S.regression.terms; const tt = S.ttest;
+  let md = `# ${S.meta.title} · 研究报告\n\n> SurveyForge · 用户研究作品 B3 · n=${N} · ${S.meta.fieldDate}\n\n`;
+  md += `## 1. 研究背景与问题\n\n公司计划面向职场人群推出 AI 办公助手（会议纪要、文档总结、待办提取）。在加大投入之前，需要回答：员工是否愿意用、什么因素决定了使用意愿、谁最可能成为高频用户、对付费与推荐的态度如何。\n\n`;
+  md += `## 2. 研究方法\n\n- **模型**：技术接受模型（TAM）+ 信任：感知有用性（PU）、感知易用性（PEOU）、信任（TR）→ 使用意愿（BI）→ 满意度（SAT）。\n- **问卷**：17 题，3 题人口与使用频率 + 13 题 5 级 Likert 矩阵 + NPS（0–10）+ 付费意愿 + 开放题；作答约 4 分钟。\n- **样本**：线上问卷便利抽样，有效样本 ${N} 份（企业员工 124 / 学生 94 / 自由职业 57 / 管理者 37）。\n- **分析**：Cronbach's α 信度、Pearson 相关、OLS 回归、Welch t 检验、Pearson χ² 检验与 Cramér's V。\n- **声明**：本报告为作品演练，样本为合成数据（按研究假设生成），统计方法为真实计算。\n\n`;
+  md += `## 3. 样本概况\n\n| 维度 | 构成 |\n|---|---|\n`;
+  md += `| 身份 | ${S.freq.seg.map(x => x.k + ' ' + x.pct + '%').join(' · ')} |\n| 城市线级 | ${S.freq.city.map(x => x.k + ' ' + x.pct + '%').join(' · ')} |\n| 使用频率 | ${S.freq.freq.map(x => x.k + ' ' + x.pct + '%').join(' · ')} |\n| 付费意愿（30 元/月） | ${S.freq.pay.map(x => x.k + ' ' + x.pct + '%').join(' · ')} |\n\n`;
+  md += `NPS = ${S.nps.score}（推荐者 ${S.nps.promoters} 人 / 被动者 ${S.nps.passives} 人 / 贬损者 ${S.nps.detractors} 人）。\n\n`;
+  md += `## 4. 信度与效度\n\n| 构念 | 题项 | Cronbach's α | 均值 | SD |\n|---|---|---:|---:|---:|\n`;
+  S.constructs.forEach(c => md += `| ${c.name}（${c.code}） | ${c.items.join('、')} | ${c.alpha.toFixed(3)} | ${c.mean.toFixed(2)} | ${c.sd.toFixed(2)} |\n`);
+  md += `\nα 均在 0.67–0.79 之间：PU、BI、PEOU、TR 达到 0.7 以上，满意度仅 2 题（α=0.666）偏低，下一轮补到 3 题。\n\n`;
+  md += `## 5. 关键发现\n\n`;
+  md += `### 5.1 使用意愿主要由「有用」驱动，而非「容易」或「信任」\n\n回归（BI ~ PU + PEOU + TR）R² = ${S.regression.r2}：${reg.filter(t => t.term !== '截距').map(t => `${t.term} β=${t.beta.toFixed(3)}（t=${t.t.toFixed(2)}，p=${t.p < 0.001 ? '<0.001' : t.p.toFixed(3)}）`).join('；')}。感知有用性是第一驱动因素（β=${reg[1].beta.toFixed(3)}），说明产品首先要让用户「真的省时间」；易用性（β=${reg[2].beta.toFixed(3)}）是第二抓手；信任显著但效应较小。\n\n`;
+  md += `### 5.2 高频用户的使用意愿显著更高\n\n高频用户（每天/每周数次，n=${tt.hi_n}）BI 均值 ${tt.hi_mean.toFixed(2)}，低频用户（n=${tt.lo_n}）${tt.lo_mean.toFixed(2)}；Welch t = ${tt.t}，p = ${tt.p}。差异显著，提示「先让用户用起来」的激活策略可能形成正反馈。\n\n`;
+  md += `### 5.3 净推荐值为 ${S.nps.score}，付费意愿偏谨慎\n\n贬损者占 ${(S.nps.detractors / N * 100).toFixed(1)}%，高于推荐者 ${(S.nps.promoters / N * 100).toFixed(1)}%；仅 31.4% 明确愿意为 30 元/月付费，40.1% 不确定。开放题的高频担忧是隐私与数据安全、会议方言识别准确率、免费额度太少。\n\n`;
+  md += `### 5.4 满意度（3.11）落后于有用性（3.28）与使用意愿（3.33）\n\n用户「觉得有用、愿意用」，但「用得还不满意」——差距指向具体体验短板（识别准确率、移动端卡顿、导出格式），而不是价值主张不成立。\n\n`;
+  md += `## 6. 建议与下一步\n\n1. **把「真的省时间」做成可感知的首次体验（P0）**：新用户首次使用即自动生成一份真实会议纪要，并展示节省时间估算；围绕 PU 做增长实验。\n2. **降低关键场景的操作门槛（P1）**：模板化入口、三步内完成录音→纪要→待办；提升 PEOU。\n3. **补齐信任资产（P1）**：数据存储与权限说明、本地/私有化选项、敏感信息脱敏；回应开放题中的隐私担忧。\n4. **高频优先的激活策略（P1）**：把「每周 3 次使用」设为目标行为，围绕周报、例会等固定场景做提醒与工作流集成。\n5. **价格与套餐待验证（P2）**：40.1% 不确定，属于可转化人群；用价格测试（19/29/39 元）与免费额度调整进一步验证。\n6. **研究下一步**：补 3 题满意度题项与 1 题注意力检测；随机抽样升级为配额抽样（按身份/城市），并做 6–8 位深访验证因果。\n\n`;
+  md += `## 7. 局限\n\n便利抽样、合成样本（仅演练方法）；横截面数据不能做因果推断；Likert 构念当连续变量处理；回归未纳入交互项与共同方法偏差检验。\n`;
+  return md;
+}
+function renderReport() {
+  const md = buildReport(); window.__md = md;
+  const inline = s => P.esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+  let html = '', inTable = false, first = false;
+  for (const ln of md.split('\n')) {
+    if (ln.startsWith('|')) {
+      const cells = ln.split('|').slice(1, -1).map(c => c.trim());
+      if (cells.every(c => /^-+:?$/.test(c))) continue;
+      if (!inTable) { html += '<table>'; inTable = true; first = true; }
+      const tag = first ? 'th' : 'td'; html += '<tr>' + cells.map(c => `<${tag}>${inline(c)}</${tag}>`).join('') + '</tr>'; first = false; continue;
+    } else if (inTable) { html += '</table>'; inTable = false; }
+    if (ln.startsWith('### ')) html += `<h3>${inline(ln.slice(4))}</h3>`;
+    else if (ln.startsWith('## ')) html += `<h2>${inline(ln.slice(3))}</h2>`;
+    else if (ln.startsWith('# ')) html += `<h2>${inline(ln.slice(2))}</h2>`;
+    else if (ln.startsWith('- ')) html += `<p style="padding-left:12px">• ${inline(ln.slice(2))}</p>`;
+    else if (/^\d+\.\s/.test(ln)) html += `<p style="padding-left:12px">${inline(ln)}</p>`;
+    else if (ln.trim()) html += `<p>${inline(ln)}</p>`;
+  }
+  if (inTable) html += '</table>';
+  P.$('#repBox').innerHTML = html;
+}
+/* ---------- init ---------- */
+renderQuestionnaire();
+const showView = P.tabs(name => {
+  if (name === 'sample') setTimeout(initSample, 30);
+  if (name === 'stats') setTimeout(renderStats, 30);
+  if (name === 'report') renderReport();
+});
+P.$('#repCopy').onclick = () => P.copy(window.__md || '');
+P.$('#repDl').onclick = () => P.download('量化研究报告_SurveyForge.md', window.__md || '');
+renderReport();
+</script>
+</body>
+</html>

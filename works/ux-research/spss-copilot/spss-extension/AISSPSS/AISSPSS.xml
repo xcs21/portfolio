@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AISSPSS — AI SPSS Copilot 扩展命令（IBM SPSS Statistics 扩展语法规范）
+  安装：SPSS → 扩展(Utilities/Extensions) → 安装本地扩展包 → 选择 AISSPSS.spe
+  用法：AISSPSS '比较高频和低频用户的使用意愿差异' /OPTIONS MODE=BOTH.
+-->
+<Command xmlns="http://xml.spss.com/extension"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         Name="AISSPSS" Language="Python" LanguageVersion="3">
+  <Subcommand Name="" IsArbitrary="False" Occurrence="Optional">
+    <Parameter Name="PROMPT" ParameterType="TokenList"/>
+  </Subcommand>
+  <Subcommand Name="OPTIONS" Occurrence="Optional">
+    <Parameter Name="MODE" ParameterType="Keyword"/>
+  </Subcommand>
+</Command>

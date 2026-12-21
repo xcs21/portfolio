@@ -1,0 +1,29 @@
+* Encoding: UTF-8.
+* ============================================================
+* 01 描述统计与 NPS
+* ============================================================.
+GET FILE='survey_ai_office_clean.sav'.
+DATASET NAME ai_clean WINDOW=FRONT.
+
+* ---- 样本结构 ----.
+FREQUENCIES VARIABLES=SEG CITY FREQ PAY
+  /ORDER=ANALYSIS.
+
+* ---- 5 个构念的描述统计 ----.
+DESCRIPTIVES VARIABLES=PU_MEAN PEOU_MEAN TR_MEAN BI_MEAN SAT_MEAN
+  /STATISTICS=MEAN STDDEV MIN MAX
+  /MISSING=VARIABLE.
+
+* ---- 题项层面描述 ----.
+DESCRIPTIVES VARIABLES=PU1 PU2 PU3 PEOU1 PEOU2 PEOU3 TR1 TR2 BI1 BI2 BI3 SAT1 SAT2
+  /STATISTICS=MEAN STDDEV MIN MAX.
+
+* ---- NPS：推荐者占比 − 贬损者占比 ----.
+FREQUENCIES VARIABLES=NPS /FORMAT=NOTABLE /STATISTICS=NONE.
+CROSSTABS TABLES=NPS_GROUP BY FREQ_GROUP
+  /STATISTICS=CHISQ PHI
+  /CELLS=COUNT COLUMN.
+
+* ---- 构念均值与 NPS 的关系（按付费意愿） ----.
+MEANS TABLES=BI_MEAN PU_MEAN SAT_MEAN NPS BY PAY
+  /CELLS=MEAN COUNT STDDEV.

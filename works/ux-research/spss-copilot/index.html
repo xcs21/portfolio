@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPSS Copilot — 让 AI 帮你跑 SPSS：一句中文需求，变成可复现的统计结果 · 作品集</title>
+<link rel="stylesheet" href="../../shared/showcase.css">
+</head>
+<body>
+<header class="mast"><div class="in">
+  <a class="mk" href="../../../index.html"><span class="zh">作品集</span><span class="en">Selected Work</span></a>
+  <nav class="mnav"><a class="on" href="../../../index.html#works">作品</a><a class="" href="../../../index.html#directions">方向</a><a class="" href="../../../index.html#method">方法</a><a class="" href="../../../index.html#data">数据</a><a class="mback" href="../../../index.html">← 首页</a></nav>
+</div></header>
+<section class="chead"><div class="wrap">
+  <div class="crumbs"><a href="../../../index.html">作品集</a><i>/</i><a href="../../../roles/ux-research/index.html">B · 用户研究 / 市场调研</a><i>/</i>B1 SPSS Copilot</div>
+  <div class="eyebrow">作品 B1 · 用户研究 / 市场调研 · 统计分析 · 研究工具</div>
+  <h1>让 AI 帮你跑 SPSS：<br>一句中文需求，变成可复现的统计结果</h1>
+  <p class="lead">针对「既要会 SPSS、又要会写报告」的招聘要求：做了一个 SPSS 扩展包和一台在线统计工作台。输入一句中文分析指令，就能生成 SPSS 语法、执行或复算，并输出一份 12 页的问卷分析报告。</p>
+  <div class="meta"><span><b>数据</b>312 份问卷（固定随机种子合成，带标签 .sav）</span><span><b>岗位</b>用户研究 / 市场调研</span><span><b>形式</b>SPSS 扩展包 · .sps 语法 · 分析报告 · 数据附录 · 在线工作台</span></div>
+</div></section>
+
+<section class="chero"><div class="wrap">
+  <div class="frame">
+    <div class="bar"><span class="u"><span class="dots"><i></i><i></i><i></i></span><b>SPSS Copilot · 在线工作台</b></span><a href="app.html">打开在线工作台 ↗</a></div>
+    <img src="previews/app.png" alt="SPSS Copilot 在线工作台界面">
+  </div>
+  <div class="cap">在线工作台界面截图 · B1 SPSS Copilot — 统计分析 · 研究工具</div>
+  <div class="cfigs"><div class="cf"><b>312<small>份</small></b><span>有效问卷</span><i>5 个维度、13 道题、0 缺失</i></div><div class="cf"><b>0.793<small></small></b><span>最高信度 α</span><i>使用意愿；满意度 0.666 偏低（只有 2 道题）</i></div><div class="cf"><b>0.875<small></small></b><span>KMO 效度检验</span><i>Bartlett 球形检验 χ²=1338.8，p&lt;0.001</i></div><div class="cf"><b>0.432<small></small></b><span>回归解释度 R²</span><i>有用性、易用性、信任共同解释使用意愿 43.2%</i></div></div>
+</div></section>
+
+<div class="wrap">
+  <div class="cmain">
+    <aside class="caside"><div class="sticky">
+      <div class="lbl">本页目录</div>
+      <a href="#bg">背景与问题</a>
+      <a href="#how">怎么做的</a>
+      <a href="#find">发现了什么</a>
+      <a href="#look">翻开看看</a>
+      <a href="#limit">边界与说明</a>
+      <a href="#files">文件与源数据</a>
+      <a class="applink" href="app.html">打开 SPSS 风格工作台 →</a>
+    </div></aside>
+    <main>
+      <section class="csec" id="bg"><span class="k">01 — CONTEXT</span><h2>为什么做这件作品</h2><p class="lead-p">用户研究岗位的招聘要求里，「SPSS」和「写报告」几乎总是一起出现。但实际工作里这两件事是断开的：懂统计的人手动点 SPSS 菜单，再花半天把输出搬进 Word；不太懂统计的人拿到数据，不知道从哪问起。</p><p class="">这份作品的设问是：能不能把「一句分析需求」直接变成「可审计的 SPSS 语法 + 结果 + 报告」？我们选了员工对 AI 办公助手的使用意愿与体验调查作为示例数据。</p></section>
+      <section class="csec" id="how"><span class="k">02 — APPROACH</span><h2>怎么做的</h2><div class="csteps"><div class="cstep"><span class="no">01</span><div><h3>定义 10 类常见分析意图</h3><p>描述统计、Cronbach&#x27;s α 信度、KMO 与因子效度、独立样本 t 检验、单因素方差分析、卡方检验、相关、回归、NPS、自动报告。每类都配一句日常中文说法。</p></div></div><div class="cstep"><span class="no">02</span><div><h3>写规则引擎 aispss_core.py</h3><p>把中文指令映射成 SPSS 语法（可审计、可修改），同时给出 Python 等价计算。扩展包没有安装时，用离线命令行 aispss_cli.py 也能跑出同样结果。</p></div></div><div class="cstep"><span class="no">03</span><div><h3>打包 SPSS 扩展 AISSPSS.spe</h3><p>安装后 SPSS 里新增 AISSPSS 命令，例如 AISSPSS &#x27;比较高频和低频用户的使用意愿差异&#x27; /OPTIONS MODE=BOTH，就会自动生成并执行语法。</p></div></div><div class="cstep"><span class="no">04</span><div><h3>在线工作台与报告</h3><p>浏览器里输入一句中文（或点示例）就能识别 10 类分析意图、生成可粘贴到 SPSS 的语法，并现场算出结果；56 条不同说法的语法自检 56/56 通过，α、t、R²、KMO、χ²、F 与 Python 复算逐项一致。数据视图可逐行查看全部 312 × 27 个数据格。另附 12 页分析报告与 3,569 个公式的 Excel 附录。</p></div></div></div></section>
+      <section class="csec" id="find"><span class="k">03 — FINDINGS</span><h2>发现了什么</h2><div class="cfind"><div><h3>整体信度可接受，满意度需要补题</h3><p>五个维度的信度：感知有用性 0.793、使用意愿 0.780、感知易用性 0.708、信任 0.702，都达到 0.7；满意度只有 0.666，因为它只问了 2 道题。报告没有藏这个数字，而是建议下一轮补题后再看。</p></div><div class="ev"><div><b>0.793<small></small></b><span>感知有用性 α（最高）</span></div><div><b>0.666<small></small></b><span>满意度 α（仅 2 题，偏低）</span></div></div></div><div class="cfind"><div><h3>效度结果有两种口径，我们都如实写了</h3><p>KMO=0.875、Bartlett 检验 p&lt;0.001，适合做因子分析。按默认规则（特征值大于 1）抽出 3 个因子，累计解释 57.9%；按理论设定抽 5 个因子，累计解释 70.9%。前者会丢掉「信任」维度，所以报告采用 5 因子并注明差异。</p></div><div class="ev"><div><b>0.875<small></small></b><span>KMO 值</span></div><div><b>70.9%<small></small></b><span>5 个因子累计解释方差</span></div></div></div><div class="cfind"><div><h3>真正决定「愿不愿意用」的是有用性</h3><p>回归分析解释了使用意愿 43.2% 的变化：感知有用性（标准化系数 0.439）&gt; 感知易用性（0.293）&gt; 信任（0.106）。高频用户的使用意愿显著高于低频用户（3.43 vs 3.13，t=3.04，p=0.0027）；而不同身份（员工 / 管理者 / 学生 / 自由职业）之间没有显著差异（F=0.56，p=0.642）。</p></div><div class="ev"><div><b>0.439<small></small></b><span>感知有用性的标准化系数（最强）</span></div><div><b>p=0.0027<small></small></b><span>高频 vs 低频使用意愿差异</span></div></div></div><blockquote class="cquote">「三分」靠演示，真正决定员工用不用的是它能不能省时间——所以产品第一版应该让人一眼看到「省时」，而不是堆功能。<small>问卷分析报告 · 行动建议</small></blockquote></section>
+      <section class="csec" id="look"><span class="k">04 — INSIDE</span><h2>翻开看看</h2><div class="cgal"><figure><div class="im " data-cap="分析报告 · 研究方法与样本 · n=312、5 个维度、13 道题，清洗口径写清楚"><img src="report_pages/page_04.png" alt="分析报告 · 研究方法与样本 · n=312、5 个维度、13 道题，清洗口径写清楚"></div><figcaption><b>分析报告 · 研究方法与样本</b><span>n=312、5 个维度、13 道题，清洗口径写清楚</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 信度与效度 · α、KMO、Bartlett 与 5 因子载荷表"><img src="report_pages/page_06.png" alt="分析报告 · 信度与效度 · α、KMO、Bartlett 与 5 因子载荷表"></div><figcaption><b>分析报告 · 信度与效度</b><span>α、KMO、Bartlett 与 5 因子载荷表</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 均值比较 · 高频用户的使用意愿和易用性显著更高"><img src="report_pages/page_07.png" alt="分析报告 · 均值比较 · 高频用户的使用意愿和易用性显著更高"></div><figcaption><b>分析报告 · 均值比较</b><span>高频用户的使用意愿和易用性显著更高</span></figcaption></figure><figure><div class="im " data-cap="分析报告 · 回归 · 有用性是第一驱动，解释 43.2% 的变化"><img src="report_pages/page_10.png" alt="分析报告 · 回归 · 有用性是第一驱动，解释 43.2% 的变化"></div><figcaption><b>分析报告 · 回归</b><span>有用性是第一驱动，解释 43.2% 的变化</span></figcaption></figure></div></section>
+      <section class="csec" id="limit"><span class="k">05 — SCOPE</span><h2>边界与说明</h2><div class="climit"><b>数据与适用范围</b>问卷与 312 份样本为固定随机种子的合成数据；统计量为真实计算。SPSS 扩展包按 IBM 扩展命令规范编写，本机没有安装 IBM SPSS，因此未在 SPSS 内实机执行；离线命令行与扩展包共用同一规则引擎，已运行并留下记录。</div></section>
+      <section class="csec" id="files"><span class="k">06 — FILES</span><div class="cassets">
+        <h3>附：文件与源数据</h3>
+        <p class="hint">以下文件仅作复核与取用，不影响在线浏览。</p>
+        <div class="alist"><div class="arow"><span class="ty">记录</span><span><a href="deliverables/AISSPSS_CLI_运行记录.txt" download>AISSPSS_CLI_运行记录.txt</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/SPSS_Copilot_方案汇报.pdf" download>SPSS_Copilot_方案汇报.pdf</a></span></div><div class="arow"><span class="ty">PPT</span><span><a href="deliverables/SPSS_Copilot_方案汇报.pptx" download>SPSS_Copilot_方案汇报.pptx</a></span></div><div class="arow"><span class="ty">WORD</span><span><a href="deliverables/SPSS问卷数据分析报告.docx" download>SPSS问卷数据分析报告.docx</a></span></div><div class="arow"><span class="ty">PDF</span><span><a href="deliverables/SPSS问卷数据分析报告.pdf" download>SPSS问卷数据分析报告.pdf</a></span></div><div class="arow"><span class="ty">EXCEL</span><span><a href="deliverables/问卷数据与统计结果附录.xlsx" download>问卷数据与统计结果附录.xlsx</a></span></div><div class="arow"><span class="ty">SPSS 数据</span><span><a href="data/survey_ai_office.sav" download>data/survey_ai_office.sav</a></span></div><div class="arow"><span class="ty">SPSS 扩展包</span><span><a href="spss-extension/AISSPSS.spe" download>spss-extension/AISSPSS.spe</a></span></div><div class="arow"><span class="ty">SPSS 语法</span><span><a href="syntax/99_run_all.sps" download>syntax/99_run_all.sps</a></span></div><div class="arow"><span class="ty">规则引擎</span><span><a href="aispss_core.py" download>aispss_core.py</a></span></div><div class="arow"><span class="ty">离线命令行</span><span><a href="aispss_cli.py" download>aispss_cli.py</a></span></div><div class="arow"><span class="ty">变量字典</span><span><a href="data/codebook.xlsx" download>data/codebook.xlsx</a></span></div><div class="arow"><span class="ty">在线工作台</span><span><a href="app.html">打开 SPSS 风格工作台</a></span></div></div>
+        <div class="zipline">整套文件：<a href="deliverables/B1_SPSS_Copilot_整套交付包.zip" download>B1_SPSS_Copilot_整套交付包.zip</a></div>
+      </div></section>
+    </main>
+  </div>
+  <nav class="pn"><a href="../../ai-pm/req2spec/index.html"><div class="s">← 上一件 · A2</div><div class="t">Req2Spec — 把一段口语需求，写成能评审、能验收的 PRD</div></a><a class="n" href="../../ux-research/voicelens/index.html"><div class="s">下一件 · B2 →</div><div class="t">VOC Insight — 3.3 万条应用商店评论，先修哪一个问题？</div></a></nav>
+</div>
+<footer class="mfoot"><div class="wrap">
+  <div class="top">
+    <div class="wm">作品集<small>ROLE-BASED WORK · 2026</small></div>
+    <div class="mlinks"><a href="../../../roles/ai-pm/index.html">A AI 产品经理</a> · <a href="../../../roles/ux-research/index.html">B 用户研究 / 市场调研</a> · <a href="../../../roles/data/index.html">C 数据分析 / 数据产品</a> · <a href="../../../roles/ops/index.html">D AI 产品运营 / 增长运营</a> · <a href="../../../roles/marketing/index.html">E 市场策划 / 品牌营销</a> · <a href="../../../index.html">首页</a></div>
+  </div>
+  <div>按 5 个岗位、654 条真实招聘要求做的 12 件作品。能拿到真实开源数据的就用真实数据；拿不到的，用固定随机种子的合成数据把方法跑通，并在页面、报告与表格里明确标注。所有统计、模型与表格计算均可复核。</div>
+  <div class="row"><span>AI 产品经理 · 用户研究 / 市场调研 · 数据分析 / 数据产品 · AI 产品运营 / 增长运营 · 市场策划 / 品牌营销</span><span><a href="../../../index.html">回到首页 ↑</a></span></div>
+</div></footer>
+<div class="lb" id="lb"><button class="x" aria-label="关闭">×</button><img alt=""><div class="cap"></div></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), im=lb.querySelector('img'), cp=lb.querySelector('.cap');
+  document.querySelectorAll('.cgal .im').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=el.querySelector('img');
+      if(el.classList.contains('chart')){ window.open(i.src,'_blank'); return; }
+      im.src=i.src; cp.textContent=el.dataset.cap||''; lb.classList.add('on');
+    });
+  });
+  lb.addEventListener('click',function(e){ if(e.target!==im) lb.classList.remove('on'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
